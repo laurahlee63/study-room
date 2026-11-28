@@ -45,18 +45,24 @@
   }
   .nav-tabs {
     display: flex;
-    gap: 18px;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
+  .nav-tabs::-webkit-scrollbar { display: none; }
   .nav-btn {
     background: none;
     border: none;
     border-bottom: 2px solid transparent;
-    padding: 13px 2px 11px;
+    padding: 13px 1px 11px;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 14px;
     color: var(--muted);
     cursor: pointer;
     font-weight: 500;
+    white-space: nowrap;
+    flex: none;
   }
   .nav-btn.active {
     color: var(--ink);
@@ -371,9 +377,15 @@
 <body>
 <nav class="topbar" aria-label="공부방 이동">
   <div class="topbar-inner">
-    <div class="nav-tabs">
-      <button class="nav-btn active" data-target="view-roadmap">전체 로드맵 (7장)</button>
-      <button class="nav-btn" data-target="view-ch01">1장 · 숨 쉬고 피가 도는 몸</button>
+    <div class="nav-tabs" id="nav-tabs">
+      <button class="nav-btn active" data-target="view-roadmap">로드맵</button>
+      <button class="nav-btn" data-target="view-ch01" title="1장 · 숨 쉬고 피가 도는 몸">1장 호흡</button>
+      <button class="nav-btn" data-target="view-ch02" title="2장 · 밥 먹고 힘 나는 몸">2장 대사</button>
+      <button class="nav-btn" data-target="view-ch03" title="3장 · 짜고 붓고 땀 나는 몸">3장 배설</button>
+      <button class="nav-btn" data-target="view-ch04" title="4장 · 느끼고 움직이고 생각하는 몸">4장 신경</button>
+      <button class="nav-btn" data-target="view-ch05" title="5장 · 아프고 낫는 몸">5장 면역</button>
+      <button class="nav-btn" data-target="view-ch06" title="6장 · 닮고 자라고 고치는 몸">6장 유전</button>
+      <button class="nav-btn" data-target="view-ch07" title="7장 · 세포 하나가 사람이 되기까지">7장 발생</button>
     </div>
     <button class="toc-top-btn" id="jump-toc">목차 ↑</button>
   </div>
@@ -441,6 +453,7 @@
     <div class="principles">
       <p><strong>1. 줌인 순서</strong> 눈에 보이는 몸의 현상 → 세포·생리 → 생화학 → 일반·유기화학 미시 원리 순서로 내려갑니다.</p>
       <p><strong>2. 누락 제로</strong> 최근 7개년 기출 비중(S·A·B)과 20개 공식 출제 단원을 맨 아래 표에서 1:1로 검증했습니다.</p>
+      <p><strong>3. 레슨 완결</strong> 1~7장 모두 본문 레슨 · 소단원별 <strong>실제 시험엔 이렇게 나와요</strong> · 확인 퀴즈가 붙어 있습니다. 위쪽 장 이름을 누르거나 각 장 카드의 링크로 들어갑니다.</p>
     </div>
 
     <article class="chapter" id="md-ch1">
@@ -462,7 +475,7 @@
         </ul>
       </div>
       <div class="inline-jump">
-        <button class="jump-link" data-open="view-ch01">1장 · 숨 쉬고 피가 도는 몸 첫 레슨 바로 읽기 →</button>
+        <button class="jump-link" data-open="view-ch01">1장 · 숨 쉬고 피가 도는 몸 레슨 바로 읽기 →</button>
       </div>
     </article>
 
@@ -484,6 +497,9 @@
           <li><strong>유기 · 작용기의 반응 입문</strong> <span class="tier">[S · 5.0문항 중 생체축]</span> — 에스터·아마이드 가수분해와 알코올·카보닐 산화환원.</li>
         </ul>
       </div>
+      <div class="inline-jump">
+        <button class="jump-link" data-open="view-ch02">2장 · 밥 먹고 힘 나는 몸 레슨 바로 읽기 →</button>
+      </div>
     </article>
 
     <article class="chapter" id="md-ch3">
@@ -496,6 +512,9 @@
           <li>네프론, ADH·알도스테론, 세포막 인지질 이중층과 <strong>삼투·능동수송</strong>.</li>
           <li><strong>용액의 성질 [S]</strong>(삼투압 Π = MRT, 증기압 내림), <strong>화학 결합 [A · 2.0문항]</strong>(수소결합·소수성 상호작용), <strong>유기 · 구조·명명·물리적 성질 [A · 3.0문항]</strong>(pKa와 흡수).</li>
         </ul>
+      </div>
+      <div class="inline-jump">
+        <button class="jump-link" data-open="view-ch03">3장 · 짜고 붓고 땀 나는 몸 레슨 바로 읽기 →</button>
       </div>
     </article>
 
@@ -510,6 +529,9 @@
           <li><strong>원자 구조와 주기적 성질 [A · 2.0문항]</strong>(Na⁺/K⁺ 수화 반지름), <strong>전기화학 심화 [A]</strong>(네른스트 식과 막전위), <strong>유기 카보닐/아민 반응 [S]</strong>.</li>
         </ul>
       </div>
+      <div class="inline-jump">
+        <button class="jump-link" data-open="view-ch04">4장 · 느끼고 움직이고 생각하는 몸 레슨 바로 읽기 →</button>
+      </div>
     </article>
 
     <article class="chapter" id="md-ch5">
@@ -522,6 +544,9 @@
           <li><strong>면역 [A · 3.3문항]</strong>(선천/후천, B/T세포, 항체, MHC) · <strong>원핵세포와 바이러스 [B · 1.6문항]</strong>.</li>
           <li><strong>혼성·공명·분자 오비탈 [A]</strong>(펩타이드 공명, β-락탐 고리) · <strong>유기 핵심 반응 [S]</strong>(SN1/SN2, E1/E2, 첨가, 방향족).</li>
         </ul>
+      </div>
+      <div class="inline-jump">
+        <button class="jump-link" data-open="view-ch05">5장 · 아프고 낫는 몸 레슨 바로 읽기 →</button>
       </div>
     </article>
 
@@ -536,6 +561,9 @@
           <li>염기쌍 수소결합·스태킹, 인산 에스터와 히스톤 아세틸화(친핵성 아실 치환).</li>
         </ul>
       </div>
+      <div class="inline-jump">
+        <button class="jump-link" data-open="view-ch06">6장 · 닮고 자라고 고치는 몸 레슨 바로 읽기 →</button>
+      </div>
     </article>
 
     <article class="chapter" id="md-ch7">
@@ -548,6 +576,9 @@
           <li><strong>생식과 발생 [S · 2.6문항]</strong> — 배우자, 수정, 난할, 낭배·기관 형성, 모포젠 기울기, 줄기세포.</li>
           <li>유기 명명법(IUPAC) 및 반응 시약 총정리 · <strong>일반화학 실험 총정리 [B · 1.0문항]</strong>.</li>
         </ul>
+      </div>
+      <div class="inline-jump">
+        <button class="jump-link" data-open="view-ch07">7장 · 세포 하나가 사람이 되기까지 레슨 바로 읽기 →</button>
       </div>
     </article>
 
@@ -598,7 +629,7 @@
       <div class="eyebrow">MDEET 몸 → 원리 첫 번째 레슨 · 1장</div>
       <h1>숨 쉬고 피가 도는 몸</h1>
       <p class="lead">폐포를 넘어 손끝까지 가는 산소 한 모금과, 운동을 해도 pH 7.4를 지키는 혈액 한 방울에서 생물·일반화학 6단원을 한 번에 끌어냅니다.</p>
-      <p class="guide-note">이 장의 여섯 소단원 모두 끝에 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였습니다. 앞으로 2~7장을 채울 때도 각 개념마다 실제 출제 방식과 단골 함정을 함께 붙여 둡니다.</p>
+      <p class="guide-note">이 장의 여섯 소단원 모두 끝에 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였습니다. 2~7장도 같은 방식으로 소단원마다 출제 상자와 확인 퀴즈를 붙여 두었습니다.</p>
     </header>
 
     <div class="toc-box" id="toc-ch01">
@@ -813,7 +844,1684 @@
 
     <div class="foot-nav">
       <button class="jump-link" data-open="view-roadmap">← 전체 로드맵 (7장)으로</button>
-      <span style="color:var(--muted);">다음: 2장 · 밥 먹고 힘 나는 몸</span>
+      <button class="jump-link" data-open="view-ch02">다음: 2장 · 밥 먹고 힘 나는 몸 →</button>
+    </div>
+  </div>
+    <!-- ================= 2장 레슨 뷰 ================= -->
+  <div id="view-ch02" class="view">
+    <header>
+      <div class="eyebrow">MDEET 몸 → 원리 두 번째 레슨 · 2장</div>
+      <h1>밥 먹고 힘 나는 몸</h1>
+      <p class="lead">밥 한 그릇이 포도당이 되고, 인슐린이 세포의 문을 열고, 미토콘드리아가 ATP를 뽑아내기까지. 소화·혈당·세포호흡을 열역학·반응속도·산화환원·입체화학으로 내려가며 읽습니다.</p>
+      <p class="guide-note">이 장의 소단원마다 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였습니다. 자료·실험 해석형으로 어떻게 뒤집혀 나오는지 먼저 보고 본문을 읽으면 남는 게 다릅니다.</p>
+    </header>
+
+    <div class="toc-box" id="toc-ch02">
+      <div class="toc-title">2장 목차 (누르면 해당 단계로 이동)</div>
+      <ul class="toc-list">
+        <li><a href="#m2-scene"><span>0단계 · 몸의 장면</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#m2-digest"><span>1. 생물: 소화 효소와 흡수 경로</span><span class="toc-sub">동물 생리 S</span></a></li>
+        <li><a href="#m2-glucose"><span>2. 생물: 인슐린·글루카곤과 혈당</span><span class="toc-sub">내분비</span></a></li>
+        <li><a href="#m2-resp"><span>3. 생물: 세포호흡과 미토콘드리아</span><span class="toc-sub">물질대사 A</span></a></li>
+        <li><a href="#m2-thermo"><span>4. 열역학: ΔG와 ATP 짝지음</span><span class="toc-sub">2.5문항</span></a></li>
+        <li><a href="#m2-kinetics"><span>5. 반응속도: 효소 동역학과 저해</span><span class="toc-sub">2.0문항</span></a></li>
+        <li><a href="#m2-redox"><span>6. 산화환원과 전기화학 기초</span><span class="toc-sub">2.0문항</span></a></li>
+        <li><a href="#m2-stereo"><span>7. 입체화학: 카이랄·R/S·E/Z</span><span class="toc-sub">2.0문항</span></a></li>
+        <li><a href="#m2-organic"><span>8. 유기: 에스터·아마이드의 운명</span><span class="toc-sub">작용기 반응 S</span></a></li>
+        <li><a href="#m2-quiz"><span>9. 2장 확인 퀴즈 (4문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+      </ul>
+    </div>
+
+    <div class="scene-box" id="m2-scene">
+      <div class="scene-label">몸의 장면</div>
+      <p>점심으로 김밥을 먹으면 쌀의 전분이 잘게 부서져 포도당이 되고, 혈액을 타고 온 포도당은 인슐린이라는 열쇠가 문을 열어 준 세포로 들어갑니다. 그 포도당은 미토콘드리아에서 산소와 만나 물과 이산화탄소로 완전히 타 버리고, 그때 나온 에너지가 ATP라는 동전으로 바뀝니다. 밥 한 공기가 <strong>체온·걷기·생각</strong>으로 바뀌는 전 구간입니다.</p>
+    </div>
+
+    <section class="zoom" id="m2-digest">
+      <div class="step-tag">줌인 1단계 · 생물 (소화와 흡수 · 중요도 S)</div>
+      <h2>어디서, 무엇이, 무엇을 부수는가</h2>
+      <p>소화는 <strong>가수분해</strong>입니다. 물 분자를 끼워 넣어 큰 분자의 결합을 끊는 반응이고, 그 반응을 빠르게 하는 것이 소화 효소입니다. 시험은 "기관별로 어떤 효소가 어떤 pH에서 무엇을 부수는가"를 표와 그래프로 묻습니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>기관</th><th>효소</th><th>pH</th><th>부수는 것</th></tr></thead>
+          <tbody>
+            <tr><td>입</td><td>침 아밀레이스(프티알린)</td><td>중성</td><td>전분 → 말토스·덱스트린</td></tr>
+            <tr><td>위</td><td>펩신(펩시노겐이 HCl로 활성화)</td><td>강산 1.5~2</td><td>단백질 → 펩타이드</td></tr>
+            <tr><td>이자</td><td>트립신·키모트립신(트립시노겐을 엔테로키네이스가 활성화), 이자 아밀레이스, 라이페이스</td><td>약염기 8 전후</td><td>단백질·전분·지방</td></tr>
+            <tr><td>소장 융털</td><td>말타아제·수크라아제·락타아제, 아미노펩티데이스</td><td>약염기</td><td>이당류 → 단당류, 펩타이드 → 아미노산</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>담즙은 소화 효소가 아닙니다.</strong> 지방을 작은 방울로 쪼개 표면적을 넓히는 <strong>유화</strong>만 하고, 실제 분해는 라이페이스가 합니다.</li>
+        <li><strong>흡수 경로가 갈립니다.</strong> 포도당·아미노산 같은 수용성 영양소는 융털 모세혈관 → <strong>문맥 → 간</strong>으로, 지방산·모노글리세리드는 재합성된 중성지방이 킬로미크론이 되어 <strong>유미관(림프) → 흉관 → 쇄골하정맥</strong>으로 갑니다.</li>
+        <li>포도당·갈락토스는 Na⁺와 함께 타는 <strong>공수송(SGLT)</strong>, 과당은 GLUT5로 들어갑니다. 그래서 융털 상피의 Na⁺ 기울기가 무너지면 당 흡수도 무너집니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>효소 활성–pH 그래프 3개 겹치기</strong> — 펩신(최적 pH 2), 트립신(8), 침 아밀레이스(7)의 곡선을 한 그래프에 놓고, 각 곡선이 어느 효소인지, 위 속에 들어간 아밀레이스가 왜 멈추는지(산 변성)를 묻습니다.</li>
+          <li><strong>담관·췌장관 폐쇄 자료</strong> — 담즙이 장으로 못 가면 지방 유화가 안 되어 <strong>지방변</strong>과 지용성 비타민(A·D·E·K) 결핍이 생깁니다. "담즙이 라이페이스를 분비한다"는 선지를 섞어 놓는 것이 단골입니다.</li>
+          <li><strong>흡수 경로 추적</strong> — 방사성 표지한 지방산을 먹였을 때 어느 혈관에서 먼저 검출되는지(유미관·흉관) 묻습니다. 문맥이라고 답하게 만드는 함정이 자주 붙습니다.</li>
+          <li><strong>단골 함정</strong> — "위에서 탄수화물 소화가 활발하다", "지방은 문맥으로 흡수된다", "담즙은 단백질을 분해한다"는 모두 반대입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m2-glucose">
+      <div class="step-tag">줌인 2단계 · 생물 (혈당 조절 · 중요도 S)</div>
+      <h2>인슐린은 문을 열고, 글루카곤은 창고를 연다</h2>
+      <p>혈당은 <strong>음성 피드백</strong>으로 좁은 범위에 묶여 있습니다. 식후에 올라간 혈당은 췌장 랑게르한스섬 <strong>베타세포</strong>를 자극해 인슐린을 내보내고, 공복에 떨어지면 <strong>알파세포</strong>가 글루카곤을 냅니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>호르몬</th><th>분비 세포</th><th>표적과 작용</th><th>혈당</th></tr></thead>
+          <tbody>
+            <tr><td><strong>인슐린</strong></td><td>베타세포</td><td>근육·지방세포의 GLUT4를 막으로 이동시켜 포도당 흡수↑, 간의 글리코겐 합성↑, 지방 합성↑</td><td>↓</td></tr>
+            <tr><td><strong>글루카곤</strong></td><td>알파세포</td><td><strong>간</strong>의 글리코겐 분해↑, 당신생(아미노산·젖산→포도당)↑</td><td>↑</td></tr>
+            <tr><td>코르티솔·에피네프린</td><td>부신</td><td>당신생·글리코겐 분해 보조, 인슐린 작용 방해</td><td>↑</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="point">
+        <strong>기출이 좋아하는 구분:</strong> 글루카곤은 <strong>간</strong>에만 작용합니다. 근육에는 포도당-6-포스파타제가 없어 글리코겐을 포도당으로 풀어 혈액에 내보내지 못하기 때문입니다. 근육 글리코겐은 그 근육 자신의 운동 연료로만 쓰입니다.
+      </div>
+      <ul>
+        <li><strong>제1형 당뇨</strong> — 베타세포 파괴로 인슐린이 절대적으로 부족. 지방 분해가 폭주해 케톤산증이 옵니다.</li>
+        <li><strong>제2형 당뇨</strong> — 인슐린은 나오는데 근육·간이 반응하지 않는 <strong>인슐린 저항성</strong>. 초기에는 인슐린 농도가 오히려 높습니다.</li>
+        <li>인슐린 분비는 혈당 외에 부교감신경·GLP-1이 올리고, 교감신경·소마토스타틴이 내립니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>식후 3시간 혈당·호르몬 곡선</strong> — 한 사람의 혈당, 인슐린, 글루카곤을 시간별로 겹쳐 그린 그래프를 주고 "이 사람은 정상인가, 제1형인가, 제2형인가"를 판별하게 합니다. 인슐린이 거의 안 올라가면 제1형, 높은데 혈당도 높으면 제2형입니다.</li>
+          <li><strong>간문맥 vs 말초 정맥 혈당</strong> — 식후 간문맥 혈당이 말초보다 훨씬 높다는 자료로, 간이 첫 번째로 포도당을 받아 저장한다는 것을 추론시킵니다.</li>
+          <li><strong>글루카곤 주입 실험</strong> — 근육 글리코겐은 줄지 않고 간 글리코겐만 줄어 혈당이 오르는 결과를 주고 이유를 묻습니다(포도당-6-포스파타제 부재).</li>
+          <li><strong>단골 함정</strong> — "인슐린은 혈당을 올린다", "글루카곤은 근육 글리코겐을 분해한다", "제2형은 인슐린이 전혀 없다"는 모두 틀린 서술입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m2-resp">
+      <div class="step-tag">줌인 3단계 · 생물 (세포호흡 · 중요도 A · 평균 3.1문항)</div>
+      <h2>포도당 한 분자가 ATP 서른 개가 되기까지</h2>
+      <p>세포호흡은 <strong>해당과정 → 피루브산 산화와 TCA 회로 → 전자전달계</strong> 세 무대에서 일어나고, 무대마다 장소가 다릅니다. 장소를 외우면 "왜 산소가 없으면 ATP가 뚝 떨어지는가"가 저절로 설명됩니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>단계</th><th>장소</th><th>들어가고 나오는 것</th><th>ATP</th></tr></thead>
+          <tbody>
+            <tr><td>해당과정</td><td>세포질</td><td>포도당 → 피루브산 2</td><td>순 2개, NADH 2</td></tr>
+            <tr><td>피루브산 산화 → 아세틸-CoA</td><td>미토콘드리아 기질</td><td>피루브산 → 아세틸-CoA + CO₂</td><td>NADH 2</td></tr>
+            <tr><td>TCA 회로(2회전)</td><td>미토콘드리아 기질</td><td>아세틸-CoA → CO₂</td><td>GTP(ATP) 2, NADH 6, FADH₂ 2</td></tr>
+            <tr><td>전자전달계·산화적 인산화</td><td>미토콘드리아 <strong>내막</strong></td><td>NADH·FADH₂ + O₂ → H₂O</td><td>약 26~28개</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>전자전달계는 ATP를 직접 만들지 않습니다.</strong> 전자가 복합체를 지나며 양성자를 기질에서 막 사이 공간으로 퍼 올리고, 그 <strong>양성자 기울기</strong>가 ATP 합성효소를 돌려 ATP를 만듭니다(화학삼투).</li>
+        <li><strong>최종 전자 수용체는 산소</strong>입니다. 산소가 없으면 전자가 막혀 NADH가 NAD⁺로 재생되지 않고, 해당과정마저 멈춥니다. 그래서 젖산 발효로 NAD⁺를 억지로 재생합니다.</li>
+        <li>총 ATP는 교재에 따라 <strong>30~32개</strong>(NADH 2.5, FADH₂ 1.5 기준)이며, 전통 계산으로는 36~38개입니다. 숫자보다 <strong>어느 단계에서 몇 개가 나오는지</strong>가 출제점입니다.</li>
+        <li>호흡률(RQ)은 탄수화물 1.0, 단백질 약 0.8, 지방 약 0.7입니다. 같은 산소로 가장 많은 ATP를 뽑는 것은 지방입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>저해제 실험 3종 세트</strong> — 로테논(복합체 I), 올리고마이신(ATP 합성효소), DNP(양성자 운반체로 기울기 붕괴)를 각각 처리하고 <strong>O₂ 소비량·ATP 생성량·열 발생량</strong>이 어떻게 달라지는지 표로 비교합니다. DNP는 ATP는 줄고 열은 늘어나는 것이 핵심입니다.</li>
+          <li><strong>동위원소 추적</strong> — 포도당의 탄소에 표지를 하고 배양하면 <strong>CO₂</strong>에서 먼저 검출됩니다(피루브산 산화·TCA). 물의 산소가 O₂에서 오는지 포도당에서 오는지 묻는 변형도 나옵니다.</li>
+          <li><strong>산소 결핍 자료</strong> — 배양액에서 O₂를 빼면 젖산이 쌓이고 ATP가 급감하는 그래프를 주고, "해당과정은 계속되는가"를 묻습니다. 해당과정은 세포질에서 O₂ 없이도 돌지만 NAD⁺ 재생이 막히면 결국 멈춥니다.</li>
+          <li><strong>단골 함정</strong> — "전자전달계가 ATP를 직접 합성한다", "TCA 회로는 세포질에서 일어난다", "지방이 탄수화물보다 ATP를 적게 만든다"는 모두 반대입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m2-thermo">
+      <div class="step-tag">줌인 4단계 · 일반화학 (열화학과 열역학 · 중요도 A · 평균 2.5문항)</div>
+      <h2>ΔG: 이 반응이 스스로 가는가</h2>
+      <div class="eq">
+        ΔG = ΔH − TΔS &nbsp;&nbsp;|&nbsp;&nbsp; ΔG° = −RT ln K
+        <small>ΔG &lt; 0이면 자발적(에너지 방출), ΔG &gt; 0이면 비자발적(에너지 필요), ΔG = 0이면 평형. R = 8.314 J/mol·K.</small>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ΔH</th><th>ΔS</th><th>자발성</th><th>예</th></tr></thead>
+          <tbody>
+            <tr><td>− (발열)</td><td>+ (무질서↑)</td><td>모든 온도에서 자발적</td><td>연소, 중화</td></tr>
+            <tr><td>− </td><td>− </td><td>저온에서 자발적</td><td>물의 응결</td></tr>
+            <tr><td>+ (흡열)</td><td>+ </td><td><strong>고온에서 자발적</strong></td><td>얼음 녹기, 단백질 변성</td></tr>
+            <tr><td>+ </td><td>− </td><td>모든 온도에서 비자발적</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>ATP 짝지음</strong>: 세포는 ΔG &lt; 0인 반응(ATP → ADP + Pi, 표준 ΔG°′ ≈ −30.5 kJ/mol)에 ΔG &gt; 0인 반응을 묶어 돌립니다. 포도당 인산화(헥소키네이스)가 대표 예입니다.</li>
+        <li><strong>효소는 ΔG를 바꾸지 않습니다.</strong> ΔG는 출발물질과 생성물의 차이로 정해지므로, 효소는 <strong>활성화 에너지(Ea)만 낮춰</strong> 도달 시간을 줄입니다. 평형 위치도 그대로입니다.</li>
+        <li>ΔG &gt; 0인 반응은 효소를 넣어도 혼자서는 진행되지 않습니다. ATP 가수분해 같은 에너지원과 <strong>짝지어야</strong> 합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>ΔH·ΔS 부호 조합표</strong> — 네 조합을 주고 온도에 따른 자발성 변화를 판단시킵니다. "ΔH &gt; 0, ΔS &gt; 0이면 저온에서는 비자발적"이라는 선지가 단골입니다.</li>
+          <li><strong>ΔG°와 K</strong> — ΔG° = −RT ln K이므로 K &gt; 1이면 ΔG° &lt; 0. 298 K에서 ΔG° = −5.7 kJ/mol이면 K ≈ 10 정도로 계산합니다(2.303RT ≈ 5.7 kJ).</li>
+          <li><strong>효소 첨가 그래프</strong> — 반응 좌표에 효소 유무 두 곡선을 그리고 <strong>Ea만 낮아지고 ΔG(생성물−반응물 높이 차)는 같다</strong>는 것을 확인시킵니다. "효소가 ΔG를 낮춘다"는 선지가 함정입니다.</li>
+          <li><strong>단골 함정</strong> — ΔG &lt; 0을 "빠르다"로 바꿔 쓰는 서술. 열역학적 자발성과 반응 속도는 다른 축입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m2-kinetics">
+      <div class="step-tag">줌인 5단계 · 일반화학 (반응 속도 · 중요도 A · 평균 2.0문항)</div>
+      <h2>얼마나 빨리: 반감기와 미카엘리스-멘텐</h2>
+      <div class="eq">
+        v = V<sub>max</sub>[S] / (K<sub>m</sub> + [S]) &nbsp;&nbsp;|&nbsp;&nbsp; 1차 반응 t<sub>1/2</sub> = 0.693 / k
+        <small>[S] = K_m일 때 v = V_max/2. K_m이 작을수록 기질 친화도가 큽니다. V_max = k_cat[E]_총.</small>
+      </div>
+      <p>효소 반응은 기질 농도를 올리다 보면 <strong>포화</strong>됩니다. 모든 효소의 활성 부위가 기질로 꽉 차면 더 이상 빨라지지 않고 V_max에 붙습니다. 이 곡선의 모양과 저해제를 넣었을 때의 변화가 시험의 핵심입니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>저해 유형</th><th>작용</th><th>K_m</th><th>V_max</th><th>기질 농도로 극복</th></tr></thead>
+          <tbody>
+            <tr><td>경쟁적</td><td>기질과 비슷한 모양으로 활성 부위를 차지</td><td><strong>↑</strong></td><td>불변</td><td>가능</td></tr>
+            <tr><td>비경쟁적</td><td>활성 부위 밖에 붙어 효소 모양을 망침</td><td>불변</td><td><strong>↓</strong></td><td>불가능</td></tr>
+            <tr><td>무경쟁적</td><td>효소-기질 복합체에만 붙음</td><td>↓</td><td>↓</td><td>불가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>아레니우스 식</strong> k = A·e<sup>−Ea/RT</sup>. 온도가 오르면 빨라지지만, 단백질 효소는 40℃ 부근에서 변성되어 오히려 꺾입니다.</li>
+        <li>효소 조절: 알로스테릭(부위가 따로), 공유결합 변형(인산화), <strong>피드백 저해</strong>(최종 산물이 첫 단계 효소를 막음).</li>
+        <li>0차 반응은 농도와 무관하게 일정 속도, 2차 반응은 1/[A] 대 시간이 직선입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>저해제 그래프 판독</strong> — 기질 농도-속도 곡선 여러 개를 주고 "V_max는 같은데 K_m이 커졌다 → 경쟁적"을 읽게 합니다. 라인위버-버크 직선의 절편 변화로 묻는 변형도 있습니다.</li>
+          <li><strong>반감기 계산</strong> — 1차 반응에서 40분에 75%가 분해되었다면 반감기는 20분(2번의 반감기)입니다. 남은 양 25% → 12.5%로 가는 시간을 묻기도 합니다.</li>
+          <li><strong>온도-활성 곡선</strong> — 사람 효소의 최적 온도가 37℃ 부근이고 그 위에서 급락하는 그래프를 주고, 변성(구조 파괴)과 단순 속도 증가를 구분시킵니다.</li>
+          <li><strong>단골 함정</strong> — "K_m이 크면 친화도가 크다"(반대), "비경쟁적 저해는 기질을 늘리면 극복된다"(불가능)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m2-redox">
+      <div class="step-tag">줌인 6단계 · 일반화학 (산화·환원과 전기화학 · 중요도 A · 평균 2.0문항)</div>
+      <h2>전자가 어디로 가는가, 에너지는 얼마인가</h2>
+      <div class="eq">
+        산화: 전자를 잃음 &nbsp;|&nbsp; 환원: 전자를 얻음 (LEO GER)
+        <small>산화제는 자신이 환원되면서 상대를 산화시킵니다. NAD⁺ + 2e⁻ + H⁺ → NADH에서 NAD⁺가 산화제입니다.</small>
+      </div>
+      <div class="eq">
+        E°<sub>cell</sub> = E°<sub>환원극</sub> − E°<sub>산화극</sub> &nbsp;&nbsp;|&nbsp;&nbsp; ΔG° = −nFE°<sub>cell</sub>
+        <small>E°cell &gt; 0이면 자발적. F = 96,485 C/mol, n은 이동한 전자 몰수.</small>
+      </div>
+      <ul>
+        <li><strong>다니엘 전지</strong>(아연–구리)의 표준 기전력은 약 1.10 V입니다. 아연이 산화되어 전자를 내놓고, 구리 이온이 환원되어 달라붙습니다.</li>
+        <li><strong>생체의 전자전달계</strong>도 같은 원리입니다. NADH의 산화환원 전위(−0.32 V)와 O₂(+0.82 V)의 차이가 양성자를 퍼 올리는 에너지가 됩니다.</li>
+        <li>전기분해는 반대로 외부 전압을 걸어 비자발적 반응을 밀어붙이는 것입니다. 충전과 방전의 관계로 이해하면 됩니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>표준환원전위 표로 자발성 판정</strong> — 금속 두 개의 E°를 주고 어느 쪽이 산화되고 전지가 자발적인지, 기전력을 계산시킵니다.</li>
+          <li><strong>ΔG° 계산</strong> — n = 2, E° = 0.46 V이면 ΔG° = −2 × 96,485 × 0.46 ≈ −89 kJ/mol. 부호와 크기를 함께 묻습니다.</li>
+          <li><strong>전자전달계 저해 자료</strong> — 특정 복합체를 막았을 때 NADH/NAD⁺ 비가 오르고 ATP가 줄어드는 표를 주고, 어느 복합체가 막혔는지 추론시킵니다.</li>
+          <li><strong>단골 함정</strong> — "산화전극은 환원이 일어나는 전극"(반대), "E°cell &lt; 0이면 자발적"(반대)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m2-stereo">
+      <div class="step-tag">줌인 7단계 · 유기화학 (입체화학 · 중요도 A · 평균 2.0문항)</div>
+      <h2>같은 분자식, 다른 손: 카이랄과 R/S·E/Z</h2>
+      <p>탄소 네 개의 손에 서로 다른 네 가지가 붙으면 그 탄소는 <strong>카이랄 중심</strong>이 되고, 거울에 비춘 짝과 겹치지 않는 두 분자가 생깁니다. 이 둘은 물리적 성질은 거의 같지만 <strong>생체에서는 전혀 다르게 작용</strong>합니다.</p>
+      <ul>
+        <li><strong>R/S 정하기</strong> — 네 치환기의 우선순위를 원자번호 큰 순으로 1→4로 정하고, 4번을 뒤로 보낸 뒤 1→2→3이 시계 방향이면 R, 반시계면 S입니다. 동순위면 그 원자에 붙은 원자들을 차례로 비교합니다.</li>
+        <li><strong>E/Z 정하기</strong> — 이중결합 양쪽 탄소에서 각각 우선순위가 높은 치환기가 <strong>같은 쪽</strong>이면 Z, 반대쪽이면 E입니다. 시스/트랜스는 대칭일 때만 쓰는 이름입니다.</li>
+        <li><strong>D/L과 R/S는 다른 체계</strong>입니다. D/L은 글리세르알데하이드를 기준으로 한 상대 표기이고, 생체 아미노산은 대부분 L, 생체 단당은 D입니다. (+)/(−)는 실제 편광 회전 방향이라 R/S와 일치하지 않습니다.</li>
+        <li><strong>거울상(에난티오머)</strong>은 모든 카이랄 중심이 반대, <strong>부분입체이성질체</strong>는 일부만 반대입니다. 라세미 혼합물(1:1)은 광학활성이 0입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>분자 그림에서 R/S 판정</strong> — 쐐기·점선으로 그린 분자를 주고 두 카이랄 중심의 배열을 (R,S)처럼 조합해 고르게 합니다. 수소를 뒤로 돌리는 습관이 없으면 시간이 배로 듭니다.</li>
+          <li><strong>E/Z 판정</strong> — 2-뷰텐 유도체나 지방산 이중결합을 주고 E/Z를 묻습니다. 천연 불포화지방산이 대개 Z(시스)라는 생물 연결도 자주 붙습니다.</li>
+          <li><strong>생체 활성 차이</strong> — 탈리도마이드처럼 한 거울상만 기형을 유발한 사례, L-아미노산만 단백질에 쓰이는 이유를 자료로 줍니다.</li>
+          <li><strong>단골 함정</strong> — "D-포도당은 (+)-포도당이다", "라세미 혼합물은 한쪽으로 회전한다", "카이랄 탄소는 탄소가 네 개인 탄소"라는 서술입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m2-organic">
+      <div class="step-tag">줌인 8단계 · 유기화학 (작용기의 반응 입문 · 중요도 S · 평균 5.0문항)</div>
+      <h2>에스터는 잘 끊기고, 아마이드는 좀처럼 안 끊긴다</h2>
+      <p>카보닐 탄소(C=O)는 전자를 끌어당겨 <strong>δ+</strong>가 됩니다. 친핵체가 이 탄소를 공격하는 것이 카보닐 화학의 출발점이고, 소화·약물 분해·신경전달물질 정리가 모두 이 반응입니다.</p>
+      <ul>
+        <li><strong>에스터 가수분해</strong>: 산 촉매에서는 가역(피셔 에스터화의 역반응), 염기에서는 비가역(<strong>비누화</strong>)입니다. 생체에서는 에스터레이스가 담당합니다.</li>
+        <li><strong>아마이드 가수분해</strong>: 질소의 고립전자쌍이 카보닐과 공명해 <strong>C–N 결합에 부분 이중결합 성질</strong>이 생깁니다. 그래서 회전이 제한되고 가수분해가 에스터보다 훨씬 느립니다. 단백질(펩타이드 결합)이 저절로 풀리지 않는 이유입니다.</li>
+        <li><strong>생체 예시</strong>: 아세틸콜린은 에스터라 콜린에스터레이스가 빠르게 끊어 신호를 끝냅니다. 아스피린도 에스터라 체내 에스터레이스에 서서히 가수분해됩니다.</li>
+        <li>알코올 산화: 1차 알코올 → 알데하이드 → 카복실산, 2차 알코올 → 케톤. 생체에서는 알코올 탈수소효소가 NAD⁺를 쓰며 진행합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>가수분해 속도 비교</strong> — 에스터·아마이드·무수물을 같은 조건에 두고 끊기는 순서를 묻습니다. 무수물 &gt; 에스터 &gt; 아마이드 순이며, 이유를 공명 안정화로 설명하게 합니다.</li>
+          <li><strong>공명 구조 자료</strong> — 아마이드의 두 공명 구조를 주고 C–N 결합 길이가 단일결합보다 짧다는 데이터로 부분 이중결합을 추론시킵니다.</li>
+          <li><strong>약물 대사</strong> — 프로카인·아스피린 같은 에스터 약물이 혈장 에스터레이스에 의해 빨리 분해되는 그래프를 주고 반감기를 계산시킵니다.</li>
+          <li><strong>단골 함정</strong> — "아마이드가 에스터보다 빨리 가수분해된다", "펩타이드 결합은 자유롭게 회전한다"는 반대입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="quiz-wrap" id="m2-quiz">
+      <h2 class="quiz-head">2장 확인 퀴즈 (4문항)</h2>
+      <p class="quiz-sub">각 선택지를 누르면 바로 정답과 핵심 풀이가 열립니다.</p>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 1 · 효소 저해 유형</div>
+        <div class="q-text">어떤 효소에 저해제 X를 넣었더니 V_max는 변하지 않았지만 K_m이 3배로 커졌다. 이 저해제에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 활성 부위 밖에 결합하는 비경쟁적 저해제이며, 기질 농도를 높여도 극복할 수 없다.</button>
+          <button class="choice-btn" data-idx="1">② 효소를 영구히 변성시키는 비가역적 저해제이다.</button>
+          <button class="choice-btn" data-idx="2">③ 기질과 활성 부위를 두고 경쟁하는 저해제이며, 기질 농도를 높이면 저해를 극복할 수 있다.</button>
+          <button class="choice-btn" data-idx="3">④ 효소-기질 복합체에만 결합해 V_max와 K_m을 모두 낮춘다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          V_max가 그대로인데 K_m만 커졌다는 것은 같은 양의 효소가 최대 속도는 낼 수 있지만 기질과의 겉보기 친화도가 떨어졌다는 뜻입니다. 기질과 활성 부위를 다투는 <strong>경쟁적 저해</strong>의 전형이고, 기질을 충분히 넣으면 저해제를 밀어내 극복할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 2 · 전자전달계 저해 자료 해석</div>
+        <div class="q-text">미토콘드리아에 복합체 III를 차단하는 저해제를 처리했을 때 관찰되는 변화로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 산소 소비량이 늘고 ATP 생성량도 늘어난다.</button>
+          <button class="choice-btn" data-idx="1">② 양성자 기울기가 무너져 ATP 생성이 줄고, NADH가 쌓여 NADH/NAD⁺ 비가 커진다.</button>
+          <button class="choice-btn" data-idx="2">③ 해당과정이 즉시 멈추어 젖산이 사라진다.</button>
+          <button class="choice-btn" data-idx="3">④ TCA 회로가 빨라져 CO₂ 발생량이 크게 늘어난다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          전자 흐름이 막히면 양성자 펌핑이 멈춰 기울기가 사라지고 ATP 합성효소가 돌지 못합니다. 상류의 NADH는 산화되지 못해 쌓입니다. 해당과정은 잠시 NAD⁺ 재생을 위해 젖산 발효로 몰리고, TCA 회로는 오히려 NAD⁺ 부족으로 느려집니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문항 3 · 열역학적 자발성</div>
+        <div class="q-text">어떤 반응이 ΔH &gt; 0, ΔS &gt; 0이다. 이 반응에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 모든 온도에서 자발적이다.</button>
+          <button class="choice-btn" data-idx="1">② 모든 온도에서 비자발적이다.</button>
+          <button class="choice-btn" data-idx="2">③ 저온에서만 자발적이다.</button>
+          <button class="choice-btn" data-idx="3">④ 온도가 충분히 높으면 TΔS가 ΔH를 넘어 자발적으로 된다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ④</strong><br>
+          ΔG = ΔH − TΔS에서 ΔH가 양수이고 ΔS도 양수이면, T가 커질수록 −TΔS가 더 큰 음수가 되어 ΔG가 음수로 뒤집힙니다. 얼음이 녹는 것이 대표 예입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문항 4 · 입체화학과 생체 활성</div>
+        <div class="q-text">카이랄성과 생체 분자에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 생체 단백질을 이루는 아미노산은 대부분 L형이며, 거울상인 D형과는 생체 반응이 다르다.</button>
+          <button class="choice-btn" data-idx="1">② 라세미 혼합물은 두 거울상이 1:1이므로 편광을 한쪽으로 크게 회전시킨다.</button>
+          <button class="choice-btn" data-idx="2">③ D/L 표기는 실제 편광 회전 방향과 항상 일치한다.</button>
+          <button class="choice-btn" data-idx="3">④ 부분입체이성질체는 모든 카이랄 중심이 반대인 거울상 관계이다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ①</strong><br>
+          생체 아미노산은 L형이 표준이고, 거울상인 D형은 수용체·효소와 맞물리는 방식이 달라 활성이 다릅니다. 라세미 혼합물은 회전이 상쇄되어 광학활성이 0이며, D/L은 상대 표기, 부분입체는 일부 카이랄 중심만 반대입니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-nav">
+      <button class="jump-link" data-open="view-ch01">← 1장 · 숨 쉬고 피가 도는 몸</button>
+      <button class="jump-link" data-open="view-ch03">다음: 3장 · 짜고 붓고 땀 나는 몸 →</button>
+    </div>
+  </div>
+  <!-- ================= 3장 레슨 뷰 ================= -->
+  <div id="view-ch03" class="view">
+    <header>
+      <div class="eyebrow">MDEET 몸 → 원리 세 번째 레슨 · 3장</div>
+      <h1>짜고 붓고 땀 나는 몸</h1>
+      <p class="lead">콩팥이 물과 소금을 걸러 체액 농도를 맞추는 장면에서 출발해, 삼투압·증기압 내림·수소결합·소수성 상호작용·pKa까지 내려갑니다.</p>
+      <p class="guide-note">소단원마다 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였습니다. 이 장은 생물(배설·삼투)과 일반화학(용액·결합)이 가장 촘촘하게 겹치는 구간입니다.</p>
+    </header>
+
+    <div class="toc-box" id="toc-ch03">
+      <div class="toc-title">3장 목차 (누르면 해당 단계로 이동)</div>
+      <ul class="toc-list">
+        <li><a href="#m3-scene"><span>0단계 · 몸의 장면</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#m3-nephron"><span>1. 생물: 네프론과 재흡수</span><span class="toc-sub">동물 생리 S</span></a></li>
+        <li><a href="#m3-hormone"><span>2. 생물: ADH·알도스테론과 체액 조절</span><span class="toc-sub">내분비</span></a></li>
+        <li><a href="#m3-osmosis"><span>3. 생물: 삼투와 막수송</span><span class="toc-sub">세포 생리</span></a></li>
+        <li><a href="#m3-colligative"><span>4. 용액: 삼투압과 총괄성</span><span class="toc-sub">3.0문항</span></a></li>
+        <li><a href="#m3-bond"><span>5. 화학 결합: 수소결합·소수성 상호작용</span><span class="toc-sub">2.0문항</span></a></li>
+        <li><a href="#m3-pka"><span>6. 유기: 구조·명명과 pKa</span><span class="toc-sub">3.0문항</span></a></li>
+        <li><a href="#m3-quiz"><span>7. 3장 확인 퀴즈 (4문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+      </ul>
+    </div>
+
+    <div class="scene-box" id="m3-scene">
+      <div class="scene-label">몸의 장면</div>
+      <p>라면 국물을 다 먹은 날 밤, 손가락이 붓고 물이 당깁니다. 몸은 염분을 늘 받아들이고, 콩팥은 그 염분을 붙잡을지 물을 더 버릴지 밤새 조율합니다. 그 결정은 결국 <strong>물이 어느 쪽으로 얼마나 끌려가는가</strong>라는 한 가지 물리로 수렴합니다.</p>
+    </div>
+
+    <section class="zoom" id="m3-nephron">
+      <div class="step-tag">줌인 1단계 · 생물 (배설 · 중요도 S)</div>
+      <h2>네프론: 거르고, 되찾고, 농축한다</h2>
+      <p>콩팥의 기능 단위인 네프론은 <strong>사구체 여과 → 세뇨관 재흡수 → 집합관 농축</strong> 세 단계로 움직입니다. 여과는 압력으로 밀어내는 일이라 에너지가 들지 않고, 재흡수는 대부분 능동수송입니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>구간</th><th>하는 일</th><th>기억할 숫자</th></tr></thead>
+          <tbody>
+            <tr><td>사구체(보먼주머니)</td><td>물·포도당·아미노산·염분이 여과, 단백질·혈구는 못 나감</td><td>여과액은 혈장과 거의 같되 단백질 없음</td></tr>
+            <tr><td>근위세뇨관</td><td>포도당·아미노산·Na⁺·물 대량 재흡수</td><td>여과된 Na⁺의 약 65~70%</td></tr>
+            <tr><td>헨레고리 하행각</td><td>물에 투과성, 염은 통과 못 함 → 물이 빠져나감</td><td>수질이 진해짐</td></tr>
+            <tr><td>헨레고리 상행각</td><td>물 불투과, NaCl을 능동수송으로 내보냄</td><td>수질 삼투압을 만드는 엔진</td></tr>
+            <tr><td>원위세뇨관·집합관</td><td>알도스테론·ADH가 작용해 미세 조정</td><td>최종 소변 농도 결정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>여과액에 포도당이 남아 소변으로 나오면 <strong>당뇨</strong>입니다. 근위세뇨관의 SGLT가 운반 한계를 넘겼기 때문입니다.</li>
+        <li>콩팥은 산염기 조절에도 참여합니다. H⁺를 내보내고 HCO₃⁻를 되찾아 혈액 pH를 7.4로 지킵니다(1장과 연결).</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>구간별 삼투압 그래프</strong> — 네프론을 따라 여과액의 삼투압이 어떻게 변하는지 그린 곡선을 주고, 헨레고리 하행각에서 물이 빠져 농도가 진해지고 상행각에서 NaCl이 빠져 묽어지는 지점을 찾게 합니다.</li>
+          <li><strong>이뇨제 자료</strong> — 헨레고리 상행각의 Na-K-2Cl 운반체를 막는 이뇨제(푸로세미드)를 주고 소변량·수질 삼투압 변화를 추론시킵니다.</li>
+          <li><strong>사구체 여과율</strong> — 인슐린처럼 여과도 되고 재흡수도 안 되는 물질의 청소율로 사구체 여과율을 계산하는 문항이 나옵니다.</li>
+          <li><strong>단골 함정</strong> — "사구체에서 단백질이 여과된다", "헨레고리 상행각은 물에 투과성이다"는 반대입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m3-hormone">
+      <div class="step-tag">줌인 2단계 · 생물 (체액·혈압 조절 · 중요도 S)</div>
+      <h2>ADH는 물을 붙잡고, 알도스테론은 소금을 붙잡는다</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>호르몬</th><th>자극</th><th>작용 부위와 효과</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ADH(바소프레신)</strong></td><td>혈장 삼투압↑(탈수), 혈압↓</td><td>집합관에 아쿠아포린2 삽입 → 물 재흡수↑</td><td>소변량↓, 소변 진해짐</td></tr>
+            <tr><td><strong>알도스테론</strong></td><td>혈압↓, Na⁺↓(RAAS), K⁺↑</td><td>원위세뇨관에서 Na⁺ 재흡수↑·K⁺ 분비↑</td><td>Na⁺ 보존, 혈압↑</td></tr>
+            <tr><td><strong>ANP</strong></td><td>심방이 늘어남(혈량↑)</td><td>Na⁺ 배설↑, 레닌 억제</td><td>혈압↓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>ADH 분비가 안 되면</strong> 물을 계속 버려 소변량이 하루 수 리터가 되는 <strong>요붕증</strong>이 됩니다. 소변은 묽고, 갈증이 심합니다.</li>
+        <li>알코올은 ADH 분비를 억제해 술 마신 뒤 소변이 잦아집니다. 이뇨와 탈수가 겹치는 이유입니다.</li>
+        <li>ADH는 <strong>물만</strong> 다룹니다. Na⁺를 붙잡는 것은 알도스테론이고, 둘은 부위도 다릅니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>수분 섭취 실험 표</strong> — 물을 많이 마신 뒤와 24시간 금수 상태의 소변량·삼투압·ADH 농도를 나란히 주고, 음성 피드백 경로(삼투압↑ → 시상하부 → 뇌하수체 후엽 → ADH↑ → 집합관 → 소변 농축)를 순서대로 배열시킵니다.</li>
+          <li><strong>ADH 결핍 vs 알도스테론 결핍</strong> — 두 환자의 혈장 Na⁺, 소변량, 소변 삼투압을 비교해 어느 호르몬 문제인지 판별합니다. ADH 결핍은 묽은 다뇨, 알도스테론 결핍은 저나트륨·고칼륨입니다.</li>
+          <li><strong>RAAS 순서</strong> — 혈압↓ → 레닌 → 안지오텐신 II → 알도스테론 → Na⁺ 재흡수 → 혈압↑의 사슬을 뒤섞어 배열시킵니다.</li>
+          <li><strong>단골 함정</strong> — "ADH는 Na⁺ 재흡수를 늘린다", "알도스테론은 물 재흡수를 직접 늘린다"는 모두 틀린 서술입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m3-osmosis">
+      <div class="step-tag">줌인 3단계 · 생물 (막수송과 삼투)</div>
+      <h2>물은 진한 쪽으로 간다</h2>
+      <ul>
+        <li><strong>단순확산</strong>: 작고 지용성인 분자(O₂, CO₂, 스테로이드 호르몬)가 농도 기울기를 따라 지질 이중층을 통과합니다.</li>
+        <li><strong>촉진확산</strong>: 채널·운반체를 쓰지만 ATP를 쓰지 않고 농도 기울기를 따라갑니다(GLUT, 아쿠아포린).</li>
+        <li><strong>능동수송</strong>: ATP를 쓰고 농도 기울기를 거슬러 올라갑니다(Na⁺/K⁺ 펌프: 3Na⁺ 내보내고 2K⁺ 들임).</li>
+        <li><strong>삼투</strong>: 물은 <strong>용질 농도가 낮은 쪽에서 높은 쪽</strong>으로 이동합니다. 적혈구를 저장액에 넣으면 물이 들어와 터지고(용혈), 고장액에 넣으면 물이 빠져 쪼그라듭니다(크레네이션).</li>
+      </ul>
+      <div class="point">
+        <strong>헷갈리는 지점:</strong> "삼투압이 높다"는 것은 용질이 많아 물을 끌어당기는 힘이 세다는 뜻입니다. 그래서 <strong>삼투압이 높은 쪽으로 물이 간다</strong>고 말합니다. 물의 이동 방향과 삼투압의 방향을 뒤집어 쓰는 선지가 매년 나옵니다.
+      </div>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>적혈구 부피 그래프</strong> — 여러 농도의 NaCl 용액에 적혈구를 넣고 부피 변화를 그린 곡선을 주고, 등장액 농도(약 0.9%)와 용혈·수축 구간을 찾게 합니다.</li>
+          <li><strong>오줌 농축 능력 비교</strong> — 사막 동물과 사람의 헨레고리 길이 및 최대 소변 삼투압을 비교해, 긴 헨레고리가 왜 물을 더 아끼는지 추론시킵니다.</li>
+          <li><strong>Na⁺/K⁺ 펌프 저해</strong> — ATP를 빼거나 우아바인을 넣었을 때 세포 부피가 어떻게 변하는지(물 유입으로 부풀어 오름) 묻습니다.</li>
+          <li><strong>단골 함정</strong> — "물은 용질 농도가 높은 쪽에서 낮은 쪽으로 간다"(반대), "촉진확산은 ATP가 필요하다"(불필요)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m3-colligative">
+      <div class="step-tag">줌인 4단계 · 일반화학 (용액의 성질 · 중요도 S · 평균 3.0문항)</div>
+      <h2>삼투압 π = iMRT, 그리고 총괄성 네 가지</h2>
+      <div class="eq">
+        π = iMRT
+        <small>i는 반트호프 인자(입자 수), M은 몰농도, R = 0.0821 L·atm/mol·K, T는 절대온도. NaCl은 i = 2, 포도당은 i = 1.</small>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>총괄성</th><th>식</th><th>쓰임</th></tr></thead>
+          <tbody>
+            <tr><td>증기압 내림</td><td>ΔP = X<sub>용질</sub> × P°<sub>용매</sub></td><td>라울의 법칙, 용질이 많을수록 증기압↓</td></tr>
+            <tr><td>끓는점 오름</td><td>ΔT<sub>b</sub> = K<sub>b</sub>·m·i</td><td>부동액, 설탕 시럽</td></tr>
+            <tr><td>어는점 내림</td><td>ΔT<sub>f</sub> = K<sub>f</sub>·m·i</td><td>제설제, 분자량 측정</td></tr>
+            <tr><td>삼투압</td><td>π = iMRT</td><td>정맥주사액 농도, 세포 부피</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>총괄성은 <strong>용질 입자 수</strong>에만 좌우됩니다. 같은 몰농도라면 NaCl이 포도당보다 입자가 2배라 효과도 2배입니다.</li>
+        <li><strong>0.9% 생리식염수</strong>가 혈액과 등장인 이유: NaCl 0.9 g/100 mL는 약 0.154 M이고 i = 2이므로 입자 농도 약 0.31 osmol/L로 혈장과 비슷합니다.</li>
+        <li>분자량을 모르는 물질은 어는점 내림으로 몰랄농도를 구해 분자량을 역산합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>세 용액 비교</strong> — 0.1 M 포도당, 0.1 M NaCl, 0.05 M CaCl₂를 반투막으로 나눈 U자관에 넣고 수면 높이 변화를 묻습니다. 입자 농도가 0.1, 0.2, 0.15이므로 NaCl 쪽이 가장 높이 올라갑니다.</li>
+          <li><strong>어는점 내림으로 분자량 계산</strong> — ΔT_f와 K_f, 질량을 주고 몰랄농도 → 몰수 → 분자량 순으로 계산시킵니다. 전해질이면 i를 곱하는 것을 잊으면 틀립니다.</li>
+          <li><strong>증기압 그래프</strong> — 순수 용매와 용액의 증기압-온도 곡선을 주고 끓는점이 어느 쪽으로 이동하는지 읽게 합니다.</li>
+          <li><strong>단골 함정</strong> — "총괄성은 용질의 종류에 따라 다르다"(입자 수만 중요), "삼투압은 몰랄농도에 비례한다"(몰농도)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m3-bond">
+      <div class="step-tag">줌인 5단계 · 일반화학 (화학 결합·분자 구조 · 중요도 A · 평균 2.0문항)</div>
+      <h2>물을 붙잡는 힘: 수소결합과 소수성 상호작용</h2>
+      <ul>
+        <li><strong>수소결합</strong>: 전기음성도가 큰 F·O·N에 붙은 H가 이웃 원자의 고립전자쌍과 만드는 약한 결합(약 20 kJ/mol)입니다. 물의 높은 비열·표면장력, DNA 염기쌍, 단백질 2차 구조(α-나선·β-시트)가 모두 여기서 나옵니다.</li>
+        <li><strong>소수성 상호작용</strong>: 기름 분자가 물을 밀어내는 것이 아니라, 물 분자들이 서로 수소결합을 유지하려고 기름을 한곳에 모으는 <strong>엔트로피 구동</strong> 현상입니다. 세포막 지질 이중층과 단백질 접힘의 뼈대입니다.</li>
+        <li><strong>이온결합·반데르발스</strong>: 염 결정은 이온결합, 분자 사이의 약한 인력은 반데르발스입니다.</li>
+        <li>결합의 세기 순서: 공유결합 &gt; 이온결합 &gt; 수소결합 &gt; 반데르발스. 생체는 <strong>약한 결합을 많이</strong> 써서 쉽게 붙였다 떼는 구조를 만듭니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>끓는점 비교</strong> — 같은 분자량의 에터·알코올·아민을 주고 끓는점 순서를 묻습니다. 수소결합이 있는 알코올이 가장 높고, 분자 사이 쌍극자가 약한 에터가 가장 낮습니다.</li>
+          <li><strong>단백질 변성 자료</strong> — 요소(우레아)나 열을 가했을 때 활성이 사라지는 그래프를 주고, 수소결합·소수성 상호작용이 깨져 3차 구조가 풀린 것임을 추론시킵니다. 펩타이드 결합(공유결합)은 끊기지 않았다는 점이 포인트입니다.</li>
+          <li><strong>DNA 용해 온도</strong> — GC 함량이 높은 DNA일수록 높은 온도에서 풀립니다(G≡C는 수소결합 3개).</li>
+          <li><strong>단골 함정</strong> — "소수성 상호작용은 기름 분자끼리 끌어당기는 힘이다"(물의 엔트로피 구동), "수소결합은 공유결합의 한 종류다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m3-pka">
+      <div class="step-tag">줌인 6단계 · 유기화학 (구조·명명·물리적 성질 · 중요도 A · 평균 3.0문항)</div>
+      <h2>구조를 읽고, 이름을 붙이고, 어디에 녹는지 안다</h2>
+      <p>유기 분자의 성질은 <strong>작용기</strong>가 결정합니다. 작용기를 알아보면 이름이 붙고, 이름을 알면 극성·끓는점·용해도·산도가 따라옵니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>작용기</th><th>접미사/접두사</th><th>대표 pKa·성질</th></tr></thead>
+          <tbody>
+            <tr><td>카복실산 –COOH</td><td>-산 / 카복시-</td><td>pKa 약 4~5, 강한 유기산</td></tr>
+            <tr><td>페놀 –OH(방향족)</td><td>페놀</td><td>pKa 약 10, 카복실산보다 약함</td></tr>
+            <tr><td>알코올 –OH</td><td>-올</td><td>pKa 약 16, 중성</td></tr>
+            <tr><td>아민 –NH₂</td><td>-아민</td><td>짝산 pKa 약 9~10, 염기</td></tr>
+            <tr><td>에스터 –COO–</td><td>-에이트</td><td>중성, 가수분해되기 쉬움</td></tr>
+            <tr><td>아마이드 –CONH–</td><td>-아마이드</td><td>중성, 공명으로 안정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>명명 순서</strong>: 가장 긴 탄소 사슬을 모체로 잡고, 주요 작용기(카복실산 &gt; 에스터 &gt; 아마이드 &gt; 알데하이드 &gt; 케톤 &gt; 알코올 &gt; 아민)가 붙은 쪽에 낮은 번호를 줍니다.</li>
+        <li><strong>pKa가 작을수록 강한 산</strong>입니다. 치환기가 전자를 끌어당기면(–NO₂, –Cl) 음이온이 안정해져 산이 세지고, 전자를 밀어주면(–CH₃) 약해집니다.</li>
+        <li><strong>약물 흡수</strong>: 이온화되지 않은 형태만 지질막을 잘 통과합니다. 위(산성)에서는 약산이 비이온형으로 흡수되고, 장(염기성)에서는 약염기가 비이온형이 됩니다.</li>
+        <li>체내 pH 7.4에서는 카복실산이 COO⁻로, 아민이 NH₃⁺로 이온화되어 막을 잘 못 넘습니다. 그래서 약은 에스터 형태로 만들어 먹고 체내에서 풀리게 설계합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>pKa 표로 산 세기 정렬</strong> — 카복실산·페놀·알코올·암모늄을 주고 산 세기 순서를 고르게 합니다. pKa가 작은 순서가 강한 순서입니다.</li>
+          <li><strong>치환 효과</strong> — p-나이트로페놀과 페놀의 pKa를 비교해 전자 끌기 치환기가 산을 세게 만든다는 것을 추론시킵니다.</li>
+          <li><strong>흡수 부위 판정</strong> — 약산·약염기 약물을 위와 장에 각각 넣었을 때 흡수량을 비교하는 표를 줍니다. 위산을 억제하면 약염기 약물 흡수가 어떻게 변하는지도 묻습니다.</li>
+          <li><strong>단골 함정</strong> — "pKa가 크면 강한 산", "이온화된 형태가 막을 잘 통과한다"는 반대입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="quiz-wrap" id="m3-quiz">
+      <h2 class="quiz-head">3장 확인 퀴즈 (4문항)</h2>
+      <p class="quiz-sub">각 선택지를 누르면 바로 정답과 핵심 풀이가 열립니다.</p>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 1 · 네프론 구간별 기능</div>
+        <div class="q-text">네프론 각 구간에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 사구체에서는 단백질과 혈구도 여과된다.</button>
+          <button class="choice-btn" data-idx="1">② 헨레고리 하행각은 NaCl을 능동수송으로 내보내 수질을 진하게 만든다.</button>
+          <button class="choice-btn" data-idx="2">③ 헨레고리 상행각은 물에 불투과성이어서, 염을 내보내 여과액이 묽어진다.</button>
+          <button class="choice-btn" data-idx="3">④ 근위세뇨관에서는 포도당이 전혀 재흡수되지 않는다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          상행각은 물이 통과하지 못하고 NaCl만 빠져나가므로 여과액의 삼투압이 낮아집니다. 하행각은 반대로 물만 빠져나갑니다. 사구체는 단백질·혈구를 걸러 내고, 근위세뇨관은 포도당을 거의 모두 재흡수합니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 2 · ADH와 알도스테론</div>
+        <div class="q-text">24시간 물을 마시지 못한 사람에게 나타나는 변화로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 혈장 삼투압이 낮아져 ADH 분비가 줄고 소변량이 늘어난다.</button>
+          <button class="choice-btn" data-idx="1">② 혈장 삼투압이 높아져 ADH 분비가 늘고 집합관에서 물 재흡수가 증가해 소변이 진해진다.</button>
+          <button class="choice-btn" data-idx="2">③ 알도스테론이 줄어 Na⁺ 재흡수가 늘고 혈압이 오른다.</button>
+          <button class="choice-btn" data-idx="3">④ 집합관의 아쿠아포린2가 줄어 물이 더 많이 재흡수된다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          탈수 → 혈장 삼투압 상승 → 시상하부 자극 → 뇌하수체 후엽에서 ADH 분비↑ → 집합관 아쿠아포린2 증가 → 물 재흡수↑ → 소변량↓·소변 삼투압↑. ③은 방향이 뒤집혔고, ④는 아쿠아포린이 늘어야 맞습니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문항 3 · 삼투압 계산</div>
+        <div class="q-text">반투막으로 나뉜 U자관 양쪽에 0.1 M 포도당 용액과 0.1 M NaCl 용액을 같은 높이로 넣었다. 충분한 시간이 지난 뒤 나타나는 변화로 옳은 것은? (NaCl은 완전히 해리한다고 가정)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 두 용액의 입자 농도가 같으므로 수면 높이는 변하지 않는다.</button>
+          <button class="choice-btn" data-idx="1">② 포도당 쪽 수면이 높아진다.</button>
+          <button class="choice-btn" data-idx="2">③ NaCl 쪽에서 물이 빠져나가 두 쪽 수면이 모두 내려간다.</button>
+          <button class="choice-btn" data-idx="3">④ NaCl 쪽 입자 농도가 2배이므로 NaCl 쪽 수면이 높아진다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ④</strong><br>
+          NaCl은 i = 2이므로 0.1 M 용액의 입자 농도는 0.2 osmol/L로 포도당(0.1)의 2배입니다. 삼투압이 높은 NaCl 쪽으로 물이 이동해 그쪽 수면이 올라갑니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 4 · pKa와 약물 흡수</div>
+        <div class="q-text">pKa가 4.5인 약산성 약물에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① pH 7.4에서는 대부분 비이온형으로 존재해 세포막을 잘 통과한다.</button>
+          <button class="choice-btn" data-idx="1">② pKa가 클수록 강한 산이므로 이 약물은 아주 강한 산이다.</button>
+          <button class="choice-btn" data-idx="2">③ 위(pH 2)에서는 대부분 비이온형이 되어 흡수가 잘 되고, 장(pH 7)에서는 이온화되어 흡수가 줄어든다.</button>
+          <button class="choice-btn" data-idx="3">④ 장에서 이온화된 형태가 지질막을 더 잘 통과한다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          pH가 pKa보다 충분히 낮으면 약산은 양성자를 붙잡아 중성(HA)으로 남아 지용성이 커집니다. 위에서는 그렇지만 pH 7 이상인 장에서는 COO⁻로 이온화되어 막 통과가 어려워집니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-nav">
+      <button class="jump-link" data-open="view-ch02">← 2장 · 밥 먹고 힘 나는 몸</button>
+      <button class="jump-link" data-open="view-ch04">다음: 4장 · 느끼고 움직이고 생각하는 몸 →</button>
+    </div>
+  </div>
+  <!-- ================= 4장 레슨 뷰 ================= -->
+  <div id="view-ch04" class="view">
+    <header>
+      <div class="eyebrow">MDEET 몸 → 원리 네 번째 레슨 · 4장</div>
+      <h1>느끼고 움직이고 생각하는 몸</h1>
+      <p class="lead">뜨거운 냄비를 만지고 0.1초 만에 손을 떼는 순간에서 출발해, 활동전위·시냅스·근수축·호르몬 축을 지나 네른스트 식과 원자 구조까지 내려갑니다.</p>
+      <p class="guide-note">생물의 신경·근육·내분비와 화학의 전기화학이 한 장면에서 만나는 장입니다. 소단원마다 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였습니다.</p>
+    </header>
+
+    <div class="toc-box" id="toc-ch04">
+      <div class="toc-title">4장 목차 (누르면 해당 단계로 이동)</div>
+      <ul class="toc-list">
+        <li><a href="#m4-scene"><span>0단계 · 몸의 장면</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#m4-ap"><span>1. 생물: 휴지전위와 활동전위</span><span class="toc-sub">동물 생리 S</span></a></li>
+        <li><a href="#m4-synapse"><span>2. 생물: 시냅스와 신경전달물질</span><span class="toc-sub">신경</span></a></li>
+        <li><a href="#m4-muscle"><span>3. 생물: 근수축과 세포골격</span><span class="toc-sub">근육·세포</span></a></li>
+        <li><a href="#m4-endocrine"><span>4. 생물: 시상하부-뇌하수체 축</span><span class="toc-sub">내분비</span></a></li>
+        <li><a href="#m4-atom"><span>5. 원자 구조와 주기적 성질</span><span class="toc-sub">2.0문항</span></a></li>
+        <li><a href="#m4-nernst"><span>6. 네른스트 식과 막전위</span><span class="toc-sub">전기화학 A</span></a></li>
+        <li><a href="#m4-carbonyl"><span>7. 유기: 카보닐과 아민의 반응</span><span class="toc-sub">작용기 반응 S</span></a></li>
+        <li><a href="#m4-quiz"><span>8. 4장 확인 퀴즈 (4문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+      </ul>
+    </div>
+
+    <div class="scene-box" id="m4-scene">
+      <div class="scene-label">몸의 장면</div>
+      <p>냄비 손잡이를 맨손으로 잡는 순간, 손끝의 통각 수용체가 열을 감지하고 전기 신호가 척수로 달려갑니다. 척수는 뇌의 판단을 기다리지 않고 곧바로 운동신경에 명령을 보내 근육을 수축시킵니다. 그 0.1초 안에 <strong>이온이 막을 넘고, 신경전달물질이 뿌려지고, 근섬유가 미끄러지는</strong> 세 가지 사건이 차례로 일어납니다.</p>
+    </div>
+
+    <section class="zoom" id="m4-ap">
+      <div class="step-tag">줌인 1단계 · 생물 (신경 생리 · 중요도 S)</div>
+      <h2>휴지전위 −70 mV에서 +30 mV까지</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>단계</th><th>막전위</th><th>열리는 통로 / 원인</th></tr></thead>
+          <tbody>
+            <tr><td>휴지 상태</td><td>약 −70 mV</td><td>K⁺ 누출 통로, Na⁺/K⁺ ATPase가 만든 기울기</td></tr>
+            <tr><td>탈분극</td><td>−70 → +30 mV</td><td>전압개폐 <strong>Na⁺</strong> 통로 열림, Na⁺ 유입</td></tr>
+            <tr><td>재분극</td><td>+30 → −70 mV</td><td>Na⁺ 통로 불활성화, 전압개폐 <strong>K⁺</strong> 통로 열림, K⁺ 유출</td></tr>
+            <tr><td>과분극</td><td>−70보다 아래</td><td>K⁺ 통로가 천천히 닫히며 잠깐 지나침</td></tr>
+            <tr><td>회복</td><td>−70 mV로 복귀</td><td>Na⁺/K⁺ ATPase가 3Na⁺ 내보내고 2K⁺ 들임</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>불응기</strong>: 절대불응기에는 어떤 자극에도 새 활동전위가 생기지 않고, 상대불응기에는 더 큰 자극이면 생깁니다. 그래서 활동전위는 <strong>한 방향으로만</strong> 전파되고, 세기 대신 <strong>빈도</strong>로 정보를 실어 보냅니다.</li>
+        <li><strong>도약전도</strong>: 유수신경은 절연체 미엘린 때문에 랑비에 결절에서만 통로가 열려 신호가 훨씬 빠릅니다. 다발성경화증은 미엘린이 벗겨져 전도가 느려지는 병입니다.</li>
+        <li>국소전위(수용체전위·시냅스전위)는 <strong>크기가 자극에 비례</strong>하고 거리에 따라 줄어듭니다. 활동전위는 <strong>전부 아니면 전무</strong>입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>막전위-시간 그래프 판독</strong> — 세로축을 mV로 준 곡선에서 탈분극·재분극·과분극 구간을 표시하고, 각 구간에 열린 통로를 연결시킵니다.</li>
+          <li><strong>세포외 이온 농도 조작</strong> — 세포 밖 Na⁺를 줄이면 활동전위의 <strong>최고점이 낮아지고</strong>, 세포 밖 K⁺를 올리면 <strong>휴지전위가 덜 음전위</strong>로 변합니다. 어느 쪽이 어느 그래프인지 고르는 문항이 단골입니다.</li>
+          <li><strong>국소마취제</strong> — 리도카인이 Na⁺ 통로를 막아 활동전위 발생을 억제하는 자료를 주고, 통증 신호가 끊기는 이유를 추론시킵니다.</li>
+          <li><strong>단골 함정</strong> — "자극이 세면 활동전위 크기가 커진다"(빈도가 늘 뿐), "과분극은 Na⁺ 유출 때문이다"(K⁺ 유출)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m4-synapse">
+      <div class="step-tag">줌인 2단계 · 생물 (시냅스 · 중요도 S)</div>
+      <h2>신호가 전기에서 화학으로 바뀌는 지점</h2>
+      <ul>
+        <li><strong>흥분성 시냅스</strong>: 글루탐산이 AMPA·NMDA 수용체를 열어 Na⁺가 들어오고 탈분극(EPP)이 생깁니다.</li>
+        <li><strong>억제성 시냅스</strong>: GABA가 GABA_A 수용체를 열어 <strong>Cl⁻가 들어오고</strong> 과분극(IPSP)되어 신호가 잘 안 생깁니다.</li>
+        <li><strong>신경근 접합부</strong>: 아세틸콜린(ACh)이 니코틴 수용체를 열고, 곧바로 <strong>콜린에스터레이스</strong>가 ACh를 아세트산과 콜린으로 분해해 신호를 끝냅니다. 유기인제·사린은 이 효소를 막아 근육이 계속 수축하게 만듭니다.</li>
+        <li>시냅스는 <strong>한 방향</strong>으로만 흐릅니다. 소포는 시냅스 전 말단에만 있고, 수용체는 뒤쪽 막에 있기 때문입니다. 신호 지연(약 0.5 ms)도 생깁니다.</li>
+        <li>신경전달물질은 재섭취·분해로 제거됩니다. SSRI는 세로토닌 재섭취를 막아 시냅스에 오래 남게 합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>약물 실험 표</strong> — ACh 분해 효소 저해제, 수용체 차단제, 재섭취 차단제를 각각 처리하고 시냅스 후 전위의 크기·지속 시간이 어떻게 달라지는지 비교합니다.</li>
+          <li><strong>Cl⁻ 농도와 억제</strong> — 세포 안 Cl⁻ 농도가 바뀌면 GABA 작용이 억제에서 흥분으로 뒤집힐 수 있다는 자료가 나옵니다(발달 초기 뉴런).</li>
+          <li><strong>전도 방향</strong> — 시냅스 중간을 자극했을 때 어느 쪽으로만 신호가 가는지 그림으로 묻습니다.</li>
+          <li><strong>단골 함정</strong> — "아세틸콜린은 분해되지 않고 계속 작용한다", "시냅스는 양방향으로 전도된다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m4-muscle">
+      <div class="step-tag">줌인 3단계 · 생물 (근수축·세포골격)</div>
+      <h2>Ca²⁺가 덮개를 치우면 미오신이 걷는다</h2>
+      <ol>
+        <li>운동신경의 ACh → 근육세포막 탈분극 → T세관을 따라 전파.</li>
+        <li>근형질세망(측면낭)에서 <strong>Ca²⁺ 방출</strong>.</li>
+        <li>Ca²⁺가 트로포닌에 결합 → 트로포미오신이 옮겨가 <strong>액틴의 결합 자리 노출</strong>.</li>
+        <li>미오신 머리가 액틴에 붙고 ATP 가수분해 에너지로 <strong>파워 스트로크</strong>, 필라멘트가 미끄러져 근절이 짧아집니다.</li>
+        <li>ATP가 다시 붙어 미오신이 떨어지고, Ca²⁺가 펌프로 회수되면 이완.</li>
+      </ol>
+      <ul>
+        <li><strong>사후경직</strong>: 사망 후 ATP가 사라져 미오신이 액틴에서 떨어지지 못해 굳는 현상입니다. ATP가 <strong>이완</strong>에도 필요하다는 증거입니다.</li>
+        <li>근절 길이-장력 곡선은 액틴과 미오신이 겹치는 정도가 최적일 때 최대입니다. 너무 늘어나거나 너무 줄어들면 장력이 떨어집니다.</li>
+        <li><strong>세포골격 3종</strong>: 미세소관(튜불린, 방추사·섬모·소포 수송), 미세섬유(액틴, 근수축·세포 운동), 중간섬유(케라틴, 기계적 강도).</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>길이-장력 그래프</strong> — 근절 길이를 축으로 능동장력 곡선을 주고 최대 지점과 이유(겹침 정도)를 묻습니다. 수동장력 곡선과 겹쳐 놓기도 합니다.</li>
+          <li><strong>Ca²⁺ 제거 실험</strong> — 세포 밖 Ca²⁺를 빼거나 근형질세망 펌프를 막았을 때 수축·이완이 어떻게 달라지는지 표로 비교합니다.</li>
+          <li><strong>ATP 고갈</strong> — ATP를 빼면 미오신이 액틴에서 떨어지지 못해 근육이 굳은 채 유지되는 자료를 줍니다.</li>
+          <li><strong>단골 함정</strong> — "근수축에 Ca²⁺는 필요 없다", "ATP는 수축에만 필요하다"는 반대입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m4-endocrine">
+      <div class="step-tag">줌인 4단계 · 생물 (내분비 · 중요도 S)</div>
+      <h2>시상하부가 지휘하고 뇌하수체가 나눠 준다</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>축</th><th>경로</th><th>최종 호르몬과 효과</th></tr></thead>
+          <tbody>
+            <tr><td>갑상선축</td><td>TRH → TSH → 갑상선</td><td>T3·T4: 기초대사↑, 열 발생↑ (음성 피드백)</td></tr>
+            <tr><td>부신축</td><td>CRH → ACTH → 부신겉질</td><td>코르티솔: 당신생↑, 면역 억제, 스트레스 반응</td></tr>
+            <tr><td>생식축</td><td>GnRH → FSH·LH → 생식샘</td><td>성호르몬 분비, 배우자 형성</td></tr>
+            <tr><td>후엽</td><td>시상하부에서 만들어져 후엽에서 분비</td><td>ADH(물 재흡수), 옥시토신(자궁 수축·젖 분비)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>음성 피드백</strong>: T3·T4가 높아지면 TRH·TSH가 줄어 균형을 맞춥니다. 갑상선호르몬을 약으로 많이 먹으면 TSH가 떨어지는 이유입니다.</li>
+        <li><strong>길항 호르몬</strong>: 인슐린-글루카곤, 칼시토닌-부갑상선호르몬(혈중 Ca²⁺), 알도스테론-ANP.</li>
+        <li>뇌하수체 <strong>전엽</strong>은 자체 생성, <strong>후엽</strong>은 시상하부에서 만든 호르몬을 저장·분비만 합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>호르몬 농도 표로 병변 위치 찾기</strong> — TRH·TSH·T4를 조합해 갑상선 자체 문제인지, 뇌하수체 문제인지 판별합니다(T4↓·TSH↑ = 말초성, T4↓·TSH↓ = 중추성).</li>
+          <li><strong>스트레스 반응 경로</strong> — CRH → ACTH → 코르티솔의 순서와 코르티솔이 면역을 억제하는 결과를 연결시킵니다.</li>
+          <li><strong>혈중 Ca²⁺ 조절</strong> — 부갑상선호르몬(뼈에서 Ca²⁺ 방출, 콩팥 재흡수↑)과 칼시토닌의 길항 관계를 그래프로 묻습니다.</li>
+          <li><strong>단골 함정</strong> — "옥시토신은 뇌하수체 전엽에서 만들어진다"(시상하부 생성·후엽 분비), "코르티솔은 혈당을 낮춘다"(높임)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m4-atom">
+      <div class="step-tag">줌인 5단계 · 일반화학 (원자 구조와 주기적 성질 · 중요도 A · 평균 2.0문항)</div>
+      <h2>Na⁺가 K⁺보다 작은 이유</h2>
+      <ul>
+        <li><strong>원자 반지름</strong>: 같은 주기에서 오른쪽으로 갈수록 유효핵전하가 커져 작아지고, 같은 족에서 아래로 갈수록 전자 껍질이 늘어 커집니다.</li>
+        <li><strong>이온 반지름</strong>: 양이온은 전자를 잃어 껍질이 줄어 원자보다 작고, 음이온은 전자를 얻어 커집니다.</li>
+        <li><strong>등전자 계열</strong>: 전자 수가 같으면 원자번호(양성자)가 클수록 전자를 세게 당겨 반지름이 작습니다. Na⁺(10전자) &lt; F⁻(10전자), K⁺ &lt; Cl⁻.</li>
+        <li><strong>수화 반지름</strong>: 물속에서는 이온이 물 분자를 끌어당겨 껍데기를 씁니다. 표면 전하 밀도가 큰 <strong>Na⁺가 K⁺보다 수화 반지름이 큽니다</strong>. 그래서 이온 통로는 수화 껍데기를 벗긴 작은 K⁺는 통과시키고 Na⁺는 막습니다(K⁺ 통로의 선택성).</li>
+        <li>이온화 에너지는 오른쪽·위로 갈수록 크고, 전기음성도도 같은 경향입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>반지름 정렬</strong> — Na, Na⁺, K, K⁺, Cl⁻를 크기 순으로 배열시킵니다. 원자 &gt; 양이온, 음이온 &gt; 원자, 등전자면 원자번호 큰 쪽이 작다는 세 규칙을 조합합니다.</li>
+          <li><strong>수화 반지름 자료</strong> — 전도도 측정값으로 Na⁺의 수화 반지름이 K⁺보다 크다는 것을 보여 주고, K⁺ 통로가 왜 K⁺를 고르는지 추론시킵니다.</li>
+          <li><strong>주기적 성질 그래프</strong> — 원자번호에 따른 이온화 에너지 곡선의 예외(2족→13족, 15족→16족)를 주고 전자 배치로 설명하게 합니다.</li>
+          <li><strong>단골 함정</strong> — "K⁺가 Na⁺보다 크다"(진공에서는 맞지만 수화 상태에서는 반대), "음이온이 중성 원자보다 작다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m4-nernst">
+      <div class="step-tag">줌인 6단계 · 일반화학 (전기화학 심화 · 중요도 A)</div>
+      <h2>네른스트 식: 농도가 전위를 바꾼다</h2>
+      <div class="eq">
+        E = E° − (RT/nF)·ln Q &nbsp;&nbsp;→&nbsp;&nbsp; 25℃에서 E = E° − (0.0592/n)·log Q
+        <small>Q는 반응지수. 생성물이 많을수록 E는 작아집니다.</small>
+      </div>
+      <div class="eq">
+        K⁺ 평형전위: E<sub>K</sub> = 61·log([K⁺]<sub>밖</sub>/[K⁺]<sub>안</sub>) mV (37℃)
+        <small>세포 안 K⁺가 20배 많으면 E_K ≈ −80 mV. 휴지전위(−70 mV)가 여기에 가까운 이유는 막이 K⁺에 가장 잘 투과하기 때문입니다.</small>
+      </div>
+      <ul>
+        <li><strong>골드만 방정식</strong>은 여러 이온의 투과도를 가중해 막전위를 계산합니다. 휴지 상태에서는 K⁺ 투과도가 압도적이라 막전위가 K⁺ 평형전위 근처에 머뭅니다.</li>
+        <li>탈분극 순간에는 Na⁺ 투과도가 커져 막전위가 Na⁺ 평형전위(+60 mV) 쪽으로 끌려 올라갑니다.</li>
+        <li>농도 기울기가 만드는 전기화학적 구동력은 <strong>농도차 + 전위차</strong> 둘을 함께 봐야 합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>세포 밖 K⁺ 농도 변화</strong> — 세포 밖 K⁺를 5 mM에서 10 mM로 올리면 E_K가 덜 음전위가 되고 휴지전위도 상승합니다. 그래프 이동 방향을 묻습니다.</li>
+          <li><strong>네른스트 계산</strong> — 25℃에서 n = 1, Q = 100이면 E = E° − 0.0592 × 2 ≈ E° − 0.118 V. log Q의 부호와 계수를 확인시킵니다.</li>
+          <li><strong>농도차 전지</strong> — 같은 금속을 농도만 다르게 한 전지(농도 전지)에서 어느 쪽이 환원극인지, 기전력을 계산하게 합니다.</li>
+          <li><strong>단골 함정</strong> — "휴지전위는 Na⁺ 평형전위와 같다"(K⁺에 가깝다), "네른스트 식에서 ln과 log를 바꿔 쓴다"(계수 2.303 차이)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m4-carbonyl">
+      <div class="step-tag">줌인 7단계 · 유기화학 (카보닐·아민 반응 · 중요도 S)</div>
+      <h2>아민이 카보닐을 만나면 색이 생긴다</h2>
+      <ul>
+        <li><strong>이민(시프 염기) 형성</strong>: 알데하이드·케톤 + 1차 아민 → C=N 결합. 산 촉매로 물을 빼며 진행되고, 생체에서는 효소가 이 반응을 합니다(피리독살 인산 의존 아미노기 전이).</li>
+        <li><strong>환원성 아민화</strong>: 이민을 NADH로 환원해 2차 아민을 만드는 반응. 신경전달물질 합성과 약물 설계에 쓰입니다.</li>
+        <li><strong>아민의 염기성</strong>: 수용액에서 양성자를 받아 NH₃⁺가 되며, 지방족 아민의 짝산 pKa는 9~11입니다. 아닐린은 고립전자쌍이 벤젠 고리와 공명해 염기가 약해집니다(pKa 약 4.6).</li>
+        <li><strong>아실 치환</strong>: 아민 + 산 염화물/무수물/에스터 → 아마이드. 단백질 합성(펩타이드 결합)과 아세틸화(히스톤 조절)가 같은 반응 계열입니다.</li>
+        <li><strong>친핵성 첨가</strong>: 카보닐에 하이드록실아민·하이드라진이 붙는 반응은 생화학 정량(ELISA, 닌히드린 발색)에 쓰입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>이민 생성 자료</strong> — pH를 바꿨을 때 이민 생성량이 최대가 되는 지점(약산성)을 그래프로 주고, 너무 산성·염기성에서 왜 줄어드는지(아민 양성자화·카보닐 친핵체 감소) 추론시킵니다.</li>
+          <li><strong>염기성 비교</strong> — 메틸아민·암모니아·아닐린의 pKa를 주고 염기 세기를 정렬시킵니다. 공명이 염기를 약하게 만드는 것을 설명해야 합니다.</li>
+          <li><strong>아마이드 형성 경로</strong> — 카복실산과 아민을 그냥 섞으면 반응이 거의 안 되고, 산 염화물이나 커플링 시약이 필요하다는 자료를 줍니다.</li>
+          <li><strong>단골 함정</strong> — "아닐린이 지방족 아민보다 염기가 세다"(약함), "이민은 탄소-탄소 이중결합이다"(C=N)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="quiz-wrap" id="m4-quiz">
+      <h2 class="quiz-head">4장 확인 퀴즈 (4문항)</h2>
+      <p class="quiz-sub">각 선택지를 누르면 바로 정답과 핵심 풀이가 열립니다.</p>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 1 · 활동전위와 이온</div>
+        <div class="q-text">뉴런을 세포 밖 Na⁺ 농도가 정상의 절반인 용액에 담갔을 때 나타나는 변화로 가장 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 휴지전위가 더 음전위로 내려간다.</button>
+          <button class="choice-btn" data-idx="1">② 활동전위의 최고점(overshoot)이 낮아진다.</button>
+          <button class="choice-btn" data-idx="2">③ 활동전위의 지속 시간이 절반으로 줄어든다.</button>
+          <button class="choice-btn" data-idx="3">④ 재분극이 일어나지 않아 활동전위가 사라진다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          탈분극의 최고점은 Na⁺ 평형전위가 결정합니다. 세포 밖 Na⁺가 줄면 그 평형전위가 낮아져 최고점이 낮아집니다. 휴지전위는 주로 K⁺이 결정하므로 큰 변화가 없습니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문항 2 · 시냅스와 약물</div>
+        <div class="q-text">신경근 접합부에서 아세틸콜린에스터레이스를 억제하는 약물을 처리했을 때 일어나는 일로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 아세틸콜린이 분해되지 않아 근육이 즉시 이완된다.</button>
+          <button class="choice-btn" data-idx="1">② 시냅스 소포의 방출이 멈춰 신호가 차단된다.</button>
+          <button class="choice-btn" data-idx="2">③ 아세틸콜린 수용체가 분해되어 마비가 온다.</button>
+          <button class="choice-btn" data-idx="3">④ 아세틸콜린이 오래 남아 근육이 계속 수축하고 경련이 생긴다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          ACh가 분해되지 않으면 수용체를 계속 자극해 탈분극이 유지되고 근육이 수축한 채로 굳습니다. 유기인계 농약·사린 중독의 기전입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문항 3 · 근수축과 ATP</div>
+        <div class="q-text">근육에서 ATP가 모두 고갈되었을 때 관찰되는 현상으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 미오신 머리가 액틴에서 떨어지지 못해 근육이 굳은 채로 유지된다.</button>
+          <button class="choice-btn" data-idx="1">② 근육이 즉시 완전히 이완된다.</button>
+          <button class="choice-btn" data-idx="2">③ Ca²⁺가 계속 방출되어 반복 수축과 이완이 빨라진다.</button>
+          <button class="choice-btn" data-idx="3">④ 액틴 필라멘트가 분해되어 근절이 사라진다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ①</strong><br>
+          미오신 머리가 액틴에서 분리되려면 ATP가 결합해야 합니다. ATP가 없으면 교차결합이 유지되어 사후경직처럼 굳습니다. ATP는 수축뿐 아니라 이완에도 필요합니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 4 · 주기적 성질</div>
+        <div class="q-text">Na⁺, K⁺, Cl⁻의 크기와 수화에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① K⁺는 Na⁺보다 전자 껍질이 적어 작다.</button>
+          <button class="choice-btn" data-idx="1">② Cl⁻는 Cl 원자보다 작다.</button>
+          <button class="choice-btn" data-idx="2">③ 물속에서 수화 반지름은 Na⁺가 K⁺보다 크다.</button>
+          <button class="choice-btn" data-idx="3">④ Na⁺와 Cl⁻는 전자 수가 달라 등전자 관계가 아니다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          Na⁺는 전하 밀도가 커서 물 분자를 더 세게 끌어당겨 수화 껍데기가 두껍습니다. 진공 속 이온 반지름은 Na⁺ &lt; K⁺이지만 수화 반지름은 반대입니다. Cl⁻는 전자를 얻어 원자보다 크고, Na⁺와 Cl⁻는 모두 10전자로 등전자입니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-nav">
+      <button class="jump-link" data-open="view-ch03">← 3장 · 짜고 붓고 땀 나는 몸</button>
+      <button class="jump-link" data-open="view-ch05">다음: 5장 · 아프고 낫는 몸 →</button>
+    </div>
+  </div>
+  <!-- ================= 5장 레슨 뷰 ================= -->
+  <div id="view-ch05" class="view">
+    <header>
+      <div class="eyebrow">MDEET 몸 → 원리 다섯 번째 레슨 · 5장</div>
+      <h1>아프고 낫는 몸</h1>
+      <p class="lead">바이러스가 침입해 열이 오르고 항체가 붙는 장면에서 출발해, 선천·후천 면역, 원핵세포와 항생제, 그리고 펩타이드 공명과 β-락탐 고리까지 내려갑니다.</p>
+      <p class="guide-note">이 장은 생물(면역·미생물)과 유기화학(공명·반응 메커니즘)이 가장 자주 함께 나오는 구간입니다. 소단원마다 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였습니다.</p>
+    </header>
+
+    <div class="toc-box" id="toc-ch05">
+      <div class="toc-title">5장 목차 (누르면 해당 단계로 이동)</div>
+      <ul class="toc-list">
+        <li><a href="#m5-scene"><span>0단계 · 몸의 장면</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#m5-innate"><span>1. 생물: 선천면역과 염증</span><span class="toc-sub">면역 A</span></a></li>
+        <li><a href="#m5-adaptive"><span>2. 생물: 후천면역 B세포·T세포·MHC</span><span class="toc-sub">면역 A</span></a></li>
+        <li><a href="#m5-prokaryote"><span>3. 생물: 원핵세포·바이러스·항생제</span><span class="toc-sub">B</span></a></li>
+        <li><a href="#m5-resonance"><span>4. 혼성·공명·분자 오비탈</span><span class="toc-sub">2.0문항</span></a></li>
+        <li><a href="#m5-mechanism"><span>5. 유기: SN1·SN2·E1·E2와 첨가</span><span class="toc-sub">5.0문항</span></a></li>
+        <li><a href="#m5-aromatic"><span>6. 방향족과 β-락탐</span><span class="toc-sub">작용기 반응 S</span></a></li>
+        <li><a href="#m5-quiz"><span>7. 5장 확인 퀴즈 (4문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+      </ul>
+    </div>
+
+    <div class="scene-box" id="m5-scene">
+      <div class="scene-label">몸의 장면</div>
+      <p>인플루엔자 바이러스가 기도 점막에 붙으면 3일 뒤 38.5℃의 열이 오르고 온몸이 쑤십니다. 그 열은 바이러스가 아니라 <strong>내 면역세포가 뿜은 사이토카인</strong>이 만든 것이고, 며칠 뒤 혈액에는 그 바이러스에만 달라붙는 항체가 생깁니다. 이 과정을 분자 단위로 내려가면 공명과 친핵성 치환이 나옵니다.</p>
+    </div>
+
+    <section class="zoom" id="m5-innate">
+      <div class="step-tag">줌인 1단계 · 생물 (선천면역 · 중요도 A · 평균 3.3문항)</div>
+      <h2>먼저 막는 벽: 피부·점막·대식세포·보체</h2>
+      <ul>
+        <li><strong>물리적 장벽</strong>: 피부 각질, 점막의 점액과 섬모, 눈물·침의 리소자임, 위산.</li>
+        <li><strong>세포성 방어</strong>: 호중구와 대식세포가 <strong>식세포작용</strong>으로 잡아먹고, 자연살해(NK)세포는 MHC가 줄어든 감염세포·암세포를 공격합니다.</li>
+        <li><strong>염증 4징후</strong>: 발적·열감·부종·통증. 히스타민이 혈관을 확장하고 투과성을 높여 면역세포가 몰려옵니다.</li>
+        <li><strong>보체</strong>: 막공격복합체를 만들어 세균을 직접 터뜨리고, 식세포가 잘 잡아먹도록 표지를 붙입니다.</li>
+        <li><strong>패턴인식</strong>: TLR이 세균의 보편적 분자(지짐질다당 LPS, 펩티도글리칸)를 알아봅니다. <strong>특정 병원체를 기억하지는 않습니다</strong>.</li>
+      </ul>
+      <div class="point">
+        <strong>열은 왜 나는가:</strong> 대식세포가 인터루킨-1(IL-1)을 내보내 → 시상하부의 프로스타글란딘 합성↑ → 체온 설정점 상승. 해열제(이부프로펜)는 이 프로스타글란딘 합성을 막습니다. "바이러스가 열을 만든다"는 선지가 단골 함정입니다.
+      </div>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>결손 동물 실험</strong> — 대식세포를 제거한 쥐, NK세포를 제거한 쥐에 같은 병원체를 감염시키고 생존율·병원체 수를 비교해 어느 세포가 초기 방어의 주력인지 추론합니다.</li>
+          <li><strong>염증 부위 혈관 변화</strong> — 히스타민 투여 후 혈관 확장·투과성 증가로 부종이 생기는 과정을 순서대로 배열시킵니다.</li>
+          <li><strong>열 발생 경로</strong> — LPS 주입 후 IL-1, 프로스타글란딘, 체온의 시간 변화 그래프를 주고 순서를 맞히게 합니다.</li>
+          <li><strong>단골 함정</strong> — "선천면역은 항원을 기억한다", "NK세포는 항체를 만든다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m5-adaptive">
+      <div class="step-tag">줌인 2단계 · 생물 (후천면역 · 중요도 A)</div>
+      <h2>B세포는 총을 만들고, T세포는 표적을 지목한다</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>핵심 세포</th><th>하는 일</th></tr></thead>
+          <tbody>
+            <tr><td>체액성</td><td>B세포 → 형질세포</td><td>항체 분비. 항원 결합·중화·옵소닌화·보체 활성화</td></tr>
+            <tr><td>세포성</td><td>CD8⁺ 세포독성 T</td><td>MHC I에 항원을 제시한 감염세포를 직접 사살</td></tr>
+            <tr><td>조율</td><td>CD4⁺ 헬퍼 T</td><td>MHC II를 보고 사이토카인으로 B세포·CD8⁺를 돕는다</td></tr>
+            <tr><td>기억</td><td>기억 B·T세포</td><td>2차 노출 때 빠르고 강한 반응</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>MHC I은 모든 유핵세포</strong>가 가지고 CD8⁺에게 보여 주고, <strong>MHC II는 항원제시세포</strong>(수지상세포·대식세포·B세포)만 가지고 CD4⁺에게 보여 줍니다.</li>
+        <li><strong>항체 동형 전환</strong>: 1차 반응에서는 IgM이 먼저, 이어서 IgG가 나옵니다. 2차 반응은 IgG가 빠르게 대량으로 나와 더 강합니다. 태반을 넘는 것은 IgG, 점막 분비는 IgA, 알레르기는 IgE.</li>
+        <li><strong>능동 vs 수동 면역</strong>: 백신은 스스로 항체를 만들게 하는 능동 면역(늦지만 오래감), 항혈청 주사는 남의 항체를 받는 수동 면역(즉시지만 짧음).</li>
+        <li>보조자극이 없으면 T세포가 무반응(무반응성)이 됩니다. 자기 항원에 반응하는 세포는 흉선에서 걸러집니다(중심 관용).</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>항체 역가 곡선</strong> — 같은 항원에 두 번 노출시킨 뒤 IgM·IgG 농도를 시간별로 그린 그래프를 주고, 1차·2차 반응의 차이와 기억세포의 역할을 묻습니다.</li>
+          <li><strong>결핍 환자 사례</strong> — CD4⁺ 수가 낮은 환자(후천성 면역결핍)에서 세포성·체액성 면역이 모두 약해지는 이유를 사이토카인 조율로 설명시킵니다.</li>
+          <li><strong>MHC 발현 조작</strong> — MHC I을 인위적으로 없앤 세포가 NK세포의 표적이 되는 자료를 주고, "MHC I이 없으면 CD8⁺은 못 알아보지만 NK가 잡는다"를 추론시킵니다.</li>
+          <li><strong>단골 함정</strong> — "항체가 세포를 직접 죽인다"(표지·중화만), "MHC II는 모든 세포에 있다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m5-prokaryote">
+      <div class="step-tag">줌인 3단계 · 생물 (원핵세포·바이러스 · 중요도 B · 평균 1.6문항)</div>
+      <h2>세균은 세포, 바이러스는 세포가 아니다</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>원핵세포(세균)</th><th>바이러스</th></tr></thead>
+          <tbody>
+            <tr><td>구조</td><td>핵막 없음, 70S 리보솜(50S+30S), 펩티도글리칸 세포벽</td><td>핵산(DNA 또는 RNA) + 캡시드 단백질, 세포벽·리보솜 없음</td></tr>
+            <tr><td>증식</td><td>이분법, 스스로 대사</td><td>숙주 세포의 기구를 빌려야만 복제</td></tr>
+            <tr><td>항생제</td><td>세포벽·70S 리보솜·DNA 복제 효소 표적</td><td>항생제 무효, 항바이러스제가 따로 필요</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>β-락탐계(페니실린)</strong>는 트랜스펩티데이스를 막아 세포벽 합성을 저해합니다. 사람 세포에는 세포벽이 없어 선택 독성이 생깁니다.</li>
+        <li><strong>70S 리보솜 표적</strong>(테트라사이클린·마크로라이드)은 사람의 80S 리보솜과 달라 세균만 막습니다.</li>
+        <li><strong>바이러스 생활사</strong>: 부착 → 침투 → 복제·번역 → 조립 → 방출. 라이시스(터뜨림)와 라이소제니(숙주 DNA에 끼어들어 잠복) 두 길이 있습니다.</li>
+        <li><strong>역전사효소</strong>는 RNA를 DNA로 역전사합니다(HIV). 이 효소를 막는 것이 역전사효소 저해제입니다.</li>
+        <li>항생제 남용은 내성 균주를 선택합니다. 내성은 세포벽 효소 변형·유출 펌프·분해효소 획득으로 생깁니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>항생제 감수성 시험</strong> — 페니실린·테트라사이클린을 처리한 세균 배양에서 생존율과 세포벽 두께 변화를 표로 주고, 각 약의 표적을 연결시킵니다.</li>
+          <li><strong>바이러스 증식 곡선</strong> — 숙주 세포 수와 바이러스 입자 수를 시간별로 그린 그래프에서 "세포가 터지기 전에는 바이러스가 늘지 않는다"는 구간을 찾게 합니다.</li>
+          <li><strong>그람 염색</strong> — 펩티도글리칸 두께 차이로 그람 양성·음성이 갈리고, 얇은 세균은 외막이 약 침투를 막는다는 자료가 나옵니다.</li>
+          <li><strong>단골 함정</strong> — "바이러스는 리보솜으로 스스로 단백질을 만든다", "항생제는 바이러스에도 듣는다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m5-resonance">
+      <div class="step-tag">줌인 4단계 · 일반화학 (혼성·공명·분자 오비탈 · 중요도 A · 평균 2.0문항)</div>
+      <h2>전자가 퍼지면 분자가 안정해진다</h2>
+      <ul>
+        <li><strong>혼성화</strong>: sp³(결합각 109.5°, 정사면체), sp²(120°, 평면), sp(180°, 직선). 이중결합 탄소는 sp², 삼중결합은 sp입니다.</li>
+        <li><strong>공명</strong>: 실제 구조가 한 그림으로 표현되지 않고 여러 구조의 평균일 때, 전자가 <strong>비편재</strong>되어 안정해집니다. 벤젠은 6개의 π 전자가 고리 전체에 퍼져 있습니다.</li>
+        <li><strong>휘켈 규칙</strong>: 평면 고리에서 π 전자가 4n+2개면 방향족입니다. 벤젠(n=1, 6개), 나프탈렌(10개)이 대표입니다.</li>
+        <li><strong>공명이 만드는 화학</strong>: 아마이드의 C–N 부분 이중결합, 카복실산 음이온의 두 C–O 동등화, 펩타이드 평면 구조가 모두 공명 때문입니다.</li>
+        <li><strong>분자 오비탈</strong>: 원자 오비탈이 겹쳐 결합성·반결합성 오비탈이 됩니다. O₂가 홀전자 2개를 가진 상자성인 것도 MO로만 설명됩니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>결합 길이 자료</strong> — 벤젠의 C–C 결합 길이가 단일결합과 이중결합의 중간값으로 모두 같다는 데이터를 주고 공명으로 설명시킵니다.</li>
+          <li><strong>방향족 판별</strong> — 평면·고리·π 전자 수를 주고 4n+2 규칙으로 방향족인지 고르게 합니다. 시클로펜타다이엔 음이온(6개)은 방향족, 시클로옥타테트라엔(8개)은 아닙니다.</li>
+          <li><strong>공명 안정화 비교</strong> — 아마이드와 아민의 C–N 결합 길이·회전 장벽을 비교해 공명의 세기를 추론시킵니다.</li>
+          <li><strong>단골 함정</strong> — "공명 구조는 실제로 번갈아 존재한다"(평균 하나), "모든 평면 고리가 방향족이다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m5-mechanism">
+      <div class="step-tag">줌인 5단계 · 유기화학 (핵심 반응 · 중요도 S · 평균 5.0문항)</div>
+      <h2>바꿔치기(치환)와 빼앗기(제거)를 가르는 조건</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>반응</th><th>속도 결정</th><th>유리한 기질</th><th>입체 결과</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SN2</strong></td><td>한 단계, 친핵체가 뒤에서 공격</td><td>1차·2차(3차는 너무 막힘)</td><td>완전 <strong>뒤집힘</strong>(반전)</td></tr>
+            <tr><td><strong>SN1</strong></td><td>카보양이온 생성이 느림</td><td>3차(양이온 안정)</td><td>라세미화에 가까움</td></tr>
+            <tr><td><strong>E2</strong></td><td>한 단계, 강한 염기가 β-H를 뺌</td><td>1차~3차</td><td>안티 배열 필요, 자이체프 생성물 우세</td></tr>
+            <tr><td><strong>E1</strong></td><td>카보양이온 생성 후 탈양성자</td><td>3차</td><td>자이체프 우세</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>SN1 vs SN2 판단 순서</strong>: 기질 차수 → 친핵체 세기 → 용매(극성 비양성자성은 SN2, 극성 양성자성은 SN1에 유리).</li>
+        <li><strong>친전자성 첨가</strong>: 알켄 + HX → 마르코프니코프 규칙(수소가 수소 많은 탄소에). 과산화물이 있으면 라디칼 반대로 갑니다.</li>
+        <li><strong>산화·환원</strong>: 알코올의 산화(1차→알데하이드→산), 알켄의 수소화·할로겐화, 오존 분해.</li>
+        <li>생체 연결: 콜레스테롤 합성의 알켄 첨가, 지방산 불포화, 스테로이드 수산화가 모두 이 반응 계열입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>생성물 예측</strong> — 같은 기질에 물(약한 친핵체)과 수산화물(강한 친핵체)을 각각 반응시켰을 때 주생성물이 치환인지 제거인지 고르게 합니다.</li>
+          <li><strong>입체화학 결과</strong> — (R)-2-브로모뷰테인에 SN2 조건을 적용했을 때 (S) 생성물이 나오는 것을 그림으로 확인시킵니다.</li>
+          <li><strong>카보양이온 재배열</strong> — 3차 양이온으로 자리옮김이 일어나 생성물이 바뀌는 자료를 주고 SN1의 증거로 연결합니다.</li>
+          <li><strong>단골 함정</strong> — "SN2는 3차에서 잘 된다", "E2는 약한 염기에서 잘 된다"는 반대입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m5-aromatic">
+      <div class="step-tag">줌인 6단계 · 유기화학 (방향족과 β-락탐 · 중요도 S)</div>
+      <h2>페니실린이 세균만 죽이는 이유</h2>
+      <ul>
+        <li><strong>방향족 친전자성 치환</strong>: 벤젠 고리의 π 전자가 친전자체를 끌어들여 치환됩니다(니트로화·할로겐화·설폰화). 고리를 뒤흔들지 않고 치환만 하는 이유가 <strong>방향족 안정화(공명 에너지)</strong>입니다.</li>
+        <li><strong>치환기 효과</strong>: –NO₂·–CN은 전자를 끌어당겨(불활성화) 메타 위치로, –OH·–NH₂·–CH₃는 전자를 밀어(활성화) 오르토·파라로 유도합니다.</li>
+        <li><strong>β-락탐 고리</strong>: 4원자 고리의 장력 + 아마이드 공명이 뒤틀려 <strong>카보닐이 매우 친전자적</strong>입니다. 세균의 트랜스펩티데이스가 이 카보닐을 공격하면 페니실린이 붙어 효소가 비활성화됩니다.</li>
+        <li><strong>내성</strong>: β-락타메이스가 락탐 고리를 가수분해합니다. 그래서 클라불란산 같은 저해제를 함께 씁니다.</li>
+        <li>아미노글리코사이드·테트라사이클린은 70S 리보솜에, 퀴놀론은 DNA 자이라제에 작용합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>치환 위치 예측</strong> — 아닐린·나이트로벤젠에 브로민을 반응시켰을 때 주생성물의 위치를 고르게 합니다. 활성화기는 오르토·파라, 불활성화기는 메타입니다.</li>
+          <li><strong>β-락탐 안정성 자료</strong> — 페니실린과 일반 아마이드의 가수분해 반감기를 비교해 고리 장력이 반응성을 높인다는 것을 추론시킵니다.</li>
+          <li><strong>내성 균주 실험</strong> — β-락타메이스를 만드는 균주에 페니실린 단독 vs 클라불란산 병용의 생존율을 비교합니다.</li>
+          <li><strong>단골 함정</strong> — "방향족 치환은 고리를 깨뜨린다"(치환만), "β-락탐은 안정해서 잘 안 끊긴다"(장력 때문에 잘 끊김)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="quiz-wrap" id="m5-quiz">
+      <h2 class="quiz-head">5장 확인 퀴즈 (4문항)</h2>
+      <p class="quiz-sub">각 선택지를 누르면 바로 정답과 핵심 풀이가 열립니다.</p>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 1 · 후천면역과 MHC</div>
+        <div class="q-text">MHC 분자와 T세포에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① MHC I은 항원제시세포에만 발현된다.</button>
+          <button class="choice-btn" data-idx="1">② CD4⁺ T세포는 MHC I에 제시된 항원을 인식한다.</button>
+          <button class="choice-btn" data-idx="2">③ MHC I은 모든 유핵세포에 발현되어 CD8⁺ 세포독성 T세포가 감염세포를 인식하게 한다.</button>
+          <button class="choice-btn" data-idx="3">④ 항체는 감염된 세포를 직접 용해시킨다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          MHC I은 모든 유핵세포가 가지고 있어 세포 안에서 만들어진 항원을 CD8⁺ T세포에게 보여 줍니다. MHC II는 항원제시세포에만 있고 CD4⁺가 인식합니다. 항체는 표지·중화를 하며 세포를 직접 죽이지 않습니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문항 2 · 항체 반응 곡선</div>
+        <div class="q-text">같은 항원을 0일과 30일에 두 번 주사했을 때의 항체 농도 변화로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 2차 반응에서는 IgG가 1차보다 빠르고 크게 증가한다.</button>
+          <button class="choice-btn" data-idx="1">② 1차 반응에서 IgM보다 IgG가 먼저 최고치에 도달한다.</button>
+          <button class="choice-btn" data-idx="2">③ 2차 반응은 기억세포가 없어 1차보다 약하다.</button>
+          <button class="choice-btn" data-idx="3">④ 두 번째 주사 후에는 새로운 항원이라 반응이 일어나지 않는다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ①</strong><br>
+          2차 반응은 기억 B세포 덕분에 잠복기가 짧고 항체 양이 훨씬 많으며, 주로 IgG가 나옵니다. 1차에서는 IgM이 먼저 나옵니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문항 3 · 반응 메커니즘</div>
+        <div class="q-text">2-브로모프로페인(2차 할로젠화물)에 강한 친핵체를 반응시켰을 때 SN2보다 E2가 유리해지는 조건으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 약한 친핵체이면서 극성 양성자성 용매를 쓸 때</button>
+          <button class="choice-btn" data-idx="1">② 기질을 1차 할로젠화물로 바꿀 때</button>
+          <button class="choice-btn" data-idx="2">③ 반응 온도를 낮출 때</button>
+          <button class="choice-btn" data-idx="3">④ 강한 염기(예: 알콕사이드)를 높은 농도로 쓰고 온도를 올릴 때</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ④</strong><br>
+          E2는 강한 염기가 β-수소를 빼는 반응이라 염기성이 강할수록, 그리고 온도가 높을수록 유리합니다. 1차 기질은 SN2가 유리하고, 저온은 치환에 유리합니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 4 · 공명과 방향족</div>
+        <div class="q-text">벤젠과 공명에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 벤젠의 C–C 결합은 단일결합과 이중결합이 번갈아 존재한다.</button>
+          <button class="choice-btn" data-idx="1">② 벤젠은 평면 고리에 6개의 π 전자가 비편재되어 방향족 안정화를 얻는다.</button>
+          <button class="choice-btn" data-idx="2">③ 공명이 있으면 분자가 불안정해진다.</button>
+          <button class="choice-btn" data-idx="3">④ 시클로옥타테트라엔(π 전자 8개)은 휘켈 규칙을 만족하는 방향족이다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          벤젠은 6개의 π 전자가 고리 전체에 퍼진 평면 구조로, 4n+2(n=1)를 만족해 방향족입니다. 결합 길이는 모두 같고, 공명은 분자를 안정하게 만듭니다. 8개는 4n에 해당해 방향족이 아닙니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-nav">
+      <button class="jump-link" data-open="view-ch04">← 4장 · 느끼고 움직이고 생각하는 몸</button>
+      <button class="jump-link" data-open="view-ch06">다음: 6장 · 닮고 자라고 고치는 몸 →</button>
+    </div>
+  </div>
+  <!-- ================= 6장 레슨 뷰 ================= -->
+  <div id="view-ch06" class="view">
+    <header>
+      <div class="eyebrow">MDEET 몸 → 원리 여섯 번째 레슨 · 6장</div>
+      <h1>닮고 자라고 고치는 몸</h1>
+      <p class="lead">부모의 얼굴이 자식에게 이어지고, 상처가 아물고, 같은 DNA를 가진 세포가 피부가 되기도 신경이 되기도 하는 이유를 유전·분자생물학·분열·후성유전으로 내려가며 읽습니다.</p>
+      <p class="guide-note">자연과학Ⅰ에서 가장 많이 나오는 장(평균 7.7문항)입니다. 소단원마다 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였습니다.</p>
+    </header>
+
+    <div class="toc-box" id="toc-ch06">
+      <div class="toc-title">6장 목차 (누르면 해당 단계로 이동)</div>
+      <ul class="toc-list">
+        <li><a href="#m6-scene"><span>0단계 · 몸의 장면</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#m6-mendel"><span>1. 생물: 멘델 유전과 연관·재조합</span><span class="toc-sub">유전 S</span></a></li>
+        <li><a href="#m6-replication"><span>2. 생물: DNA 복제</span><span class="toc-sub">유전 S</span></a></li>
+        <li><a href="#m6-expression"><span>3. 생물: 전사·번역과 발현 조절</span><span class="toc-sub">유전 S</span></a></li>
+        <li><a href="#m6-protein"><span>4. 생물: 단백질 이동과 실험 기법</span><span class="toc-sub">유전 S</span></a></li>
+        <li><a href="#m6-cycle"><span>5. 생물: 세포 주기와 분열</span><span class="toc-sub">A</span></a></li>
+        <li><a href="#m6-dna-chem"><span>6. 화학: 염기쌍·스태킹·인산 에스터</span><span class="toc-sub">결합 A</span></a></li>
+        <li><a href="#m6-histone"><span>7. 화학: 히스톤 아세틸화와 아실 치환</span><span class="toc-sub">작용기 반응 S</span></a></li>
+        <li><a href="#m6-quiz"><span>8. 6장 확인 퀴즈 (4문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+      </ul>
+    </div>
+
+    <div class="scene-box" id="m6-scene">
+      <div class="scene-label">몸의 장면</div>
+      <p>손을 베면 그 자리의 피부세포가 같은 유전자를 가진 채로 분열해 빈자리를 채웁니다. 그런데 같은 유전자를 가진 다른 세포는 피부가 되지 않고 신경이 됩니다. 유전자는 <strong>무엇을 만들지</strong>를 정하고, 후성유전은 <strong>무엇을 켜고 끌지</strong>를 정합니다.</p>
+    </div>
+
+    <section class="zoom" id="m6-mendel">
+      <div class="step-tag">줌인 1단계 · 생물 (유전 현상 · 중요도 S · 평균 7.7문항)</div>
+      <h2>9:3:3:1을 계산으로 읽기</h2>
+      <ul>
+        <li><strong>분리의 법칙</strong>: 대립유전자는 감수분열 때 하나씩 배우자로 갈라집니다.</li>
+        <li><strong>독립의 법칙</strong>: 서로 다른 염색체에 있으면 독립적으로 조합되어 9:3:3:1이 나옵니다. 같은 염색체에 있으면 <strong>연관</strong>되어 9:3:3:1이 깨집니다.</li>
+        <li><strong>연관과 재조합</strong>: 교차가 일어난 빈도(재조합률)로 유전자 사이 거리를 정합니다. 1% 재조합 = 1 cM. 두 유전자가 멀수록 재조합률이 커지지만 50%를 넘지 않습니다.</li>
+        <li><strong>검성</strong>: 잡종과 열성 순종을 교배하는 것으로, 표현형 비가 1:1이면 순종, 1:0이면 잡종임을 확인할 수 있습니다.</li>
+        <li>불완전우성(중간 표현형), 공동우성(AB형), 다유전자 형질(키·피부색), 다면발현(한 유전자가 여러 형질), 상위(다른 유전자가 표현을 덮음)도 함께 나옵니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>가계도로 유전 방식 판별</strong> — 우성·열성, 상염색체·성염색체를 네 조합으로 나누고 가계도가 어느 조합에서만 성립하는지 확인시킵니다. 열성일 때 <strong>부모가 정상인데 자식이 환자</strong>라는 점이 단서입니다.</li>
+          <li><strong>연관 자료</strong> — 두 형질의 교배 결과가 9:3:3:1과 다를 때 연관인지, 교차율이 얼마인지 계산하게 합니다. 재조합 개체 수 ÷ 전체 개체 수 × 100입니다.</li>
+          <li><strong>성연관</strong> — 색맹·혈우병 가계도에서 아버지가 환자면 아들에게 전달되지 않고, 어머니가 보인자면 아들의 절반이 환자가 되는 것을 확인시킵니다.</li>
+          <li><strong>단골 함정</strong> — "재조합률 50%인 두 유전자는 같은 염색체에 있다"(독립과 구분 불가), "공동우성과 불완전우성은 같다"(중간 vs 둘 다 발현)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m6-replication">
+      <div class="step-tag">줌인 2단계 · 생물 (DNA 복제)</div>
+      <h2>반보존적, 그리고 한 방향으로만</h2>
+      <ul>
+        <li><strong>반보존적 복제</strong>: 두 가닥이 풀려 각각 주형이 되고, 새 가닥이 하나씩 붙어 두 개의 이중나선이 됩니다(메셀슨-스탈 실험).</li>
+        <li><strong>DNA 폴리머라제는 5′→3′ 방향으로만</strong> 신장합니다. 그래서 복제분기점에서 한 가닥은 연속(선도), 다른 가닥은 조각조각(지연·오카자키) 만들어집니다.</li>
+        <li><strong>프라이머</strong>는 RNA로 시작해 프리마아제가 만들고, 나중에 제거되어 DNA로 대체됩니다. 텔로머라제가 염색체 끝을 보충합니다.</li>
+        <li>복제 오류는 교정 기능과 불일치 수선으로 고칩니다. 수선 유전자 변이는 암으로 이어집니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>메셀슨-스탈 원심분리</strong> — 15N 배지에서 키운 DNA를 14N 배지로 옮기고 세대별 밴드 위치를 주고, 보존적·반보존적·분산적 모델 중 어느 것인지 판별하게 합니다.</li>
+          <li><strong>가닥 방향 그림</strong> — 복제분기점 그림에서 선도·지연 가닥을 표시하고 오카자키 조각의 방향을 고르게 합니다.</li>
+          <li><strong>저해제 실험</strong> — DNA 합성 저해제를 넣었을 때 S기 세포 비율이 줄고 G1·G2에 머무는 세포가 늘어나는 자료를 줍니다.</li>
+          <li><strong>단골 함정</strong> — "DNA 폴리머라제는 3′→5′로 신장한다"(5′→3′), "복제는 보존적이다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m6-expression">
+      <div class="step-tag">줌인 3단계 · 생물 (전사·번역·발현 조절)</div>
+      <h2>젖당이 있으면 오페론이 켜진다</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>단계</th><th>주요 분자</th><th>핵심 포인트</th></tr></thead>
+          <tbody>
+            <tr><td>전사(원핵)</td><td>RNA 폴리머라제, 프로모터, 오퍼레이터</td><td>락 오페론: 젖당 없으면 리프레서가 붙어 전사 차단</td></tr>
+            <tr><td>전사(진핵)</td><td>RNA 폴리머라제 II, TATA box, 전사인자</td><td>5′ 캡·폴리A 꼬리·인트론 제거(스플라이싱)</td></tr>
+            <tr><td>번역</td><td>리보솜, tRNA, 안티코돈</td><td>개시 AUG(메티오닌), 종결 UAA·UAG·UGA</td></tr>
+            <tr><td>조절</td><td>인핸서·사일런서, miRNA, 히스톤 변형</td><td>같은 DNA로 다른 세포를 만드는 스위치</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>락 오페론</strong>: 젖당이 있으면 이소락토스가 리프레서에 붙어 오퍼레이터에서 떨어지게 하고, 전사가 진행됩니다. 포도당이 있으면 cAMP가 낮아 CAP가 붙지 못해 전사가 약해집니다.</li>
+        <li><strong>유전암호의 축퇴성</strong>: 여러 코돈이 같은 아미노산을 지정합니다. 그래서 3번째 염기가 바뀌어도 아미노산이 그대로인 경우(침묵 돌연변이)가 있습니다.</li>
+        <li><strong>진핵의 조절</strong>: 히스톤 아세틸화는 염색질을 풀어 전사를 켜고, 메틸화는 보통 끕니다. CpG 메틸화가 유전자 침묵을 유지합니다.</li>
+        <li>miRNA는 mRNA에 결합해 번역을 억제하거나 분해합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>돌연변이 결과 표</strong> — DNA 한 염기를 바꾼 여러 경우를 주고 침묵·미스센스·넌센스·프레임시프트를 구분시킵니다. 삽입·결실이 3의 배수가 아니면 뒤 전부가 바뀝니다.</li>
+          <li><strong>락 오페론 조건표</strong> — 젖당과 포도당의 유무 네 조합에서 β-갈락토시데이스 발현량을 예측하게 합니다.</li>
+          <li><strong>스플라이싱 자료</strong> — 같은 유전자에서 서로 다른 엑손 조합으로 여러 단백질이 만들어지는 것을 주고, 진핵 유전체의 특징으로 연결시킵니다.</li>
+          <li><strong>단골 함정</strong> — "리프레서는 젖당에 붙어 오퍼레이터에서 떨어진다"(리프레서는 오퍼레이터에 붙고, 젖당이 리프레서를 떼어 냄) — 방향을 뒤집어 쓰기 쉽습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m6-protein">
+      <div class="step-tag">줌인 4단계 · 생물 (단백질 이동·실험 기법)</div>
+      <h2>신호서열이 주소를 정한다</h2>
+      <ul>
+        <li><strong>분비 경로</strong>: 신호서열 → SRP 인식 → 소포체 → 골지체 → 소포 → 세포막. 소포체에서 N-글리코실화가 시작됩니다.</li>
+        <li><strong>미토콘드리아·핵</strong>: 미토콘드리아는 N말단 표적서열, 핵은 핵위치신호(NLS)를 씁니다. 핵공을 지나려면 importin이 필요합니다.</li>
+        <li><strong>실험 기법</strong>: PCR(변성–결합–신장, Taq), 제한효소 절단, 겔 전기영동(크기로 분리), 서던(DNA)·노던(RNA)·웨스턴(단백질) 블롯, ELISA(항체 정량), CRISPR(유전자 편집).</li>
+        <li>형광표지로 단백질 위치를 추적하고, RNAi로 특정 유전자를 줄여 표현형 변화를 봅니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>신호서열 제거 실험</strong> — 신호서열을 없앤 단백질이 세포질에 머무는 결과를 주고, 정상 단백질의 이동 경로를 순서대로 배열시킵니다.</li>
+          <li><strong>블롯 결과 해석</strong> — 같은 샘플에서 mRNA는 늘었는데 단백질은 그대로인 결과를 주고, 번역 조절이나 단백질 분해를 후보로 세우게 합니다.</li>
+          <li><strong>PCR 산물 크기</strong> — 프라이머 위치를 바꾸면 산물 길이가 어떻게 달라지는지 계산시킵니다.</li>
+          <li><strong>단골 함정</strong> — "웨스턴 블롯은 DNA를 검출한다"(단백질), "PCR은 RNA를 직접 증폭한다"(먼저 역전사 필요)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m6-cycle">
+      <div class="step-tag">줌인 5단계 · 생물 (세포 주기·분열 · 중요도 A)</div>
+      <h2>체세포는 2n을 유지하고, 생식세포는 절반으로</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>유사분열</th><th>감수분열</th></tr></thead>
+          <tbody>
+            <tr><td>결과</td><td>2n → 2n 두 개</td><td>2n → n 네 개</td></tr>
+            <tr><td>교차</td><td>없음</td><td>1차 분열 전기에 있음</td></tr>
+            <tr><td>상동염색체 분리</td><td>없음</td><td>1차 분열에서 분리</td></tr>
+            <tr><td>자매염색분체 분리</td><td>후기</td><td>2차 분열 후기</td></tr>
+            <tr><td>유전적 다양성</td><td>거의 없음</td><td>교차 + 독립적 조합</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>세포 주기</strong>: G1(성장·검문) → S(DNA 복제) → G2(검문) → M(분열). 검문점에서 손상이 있으면 p53이 멈춥니다.</li>
+        <li><strong>사이클린-CDK</strong>가 주기를 밀어붙입니다. 사이클린이 쌓이면 CDK가 활성화되어 다음 단계로 넘어갑니다.</li>
+        <li><strong>G0기</strong>: 신경세포처럼 분열을 멈추고 기능만 하는 상태.</li>
+        <li>감수분열 1차에서 상동염색체가 갈라지고, 2차에서 자매염색분체가 갈라집니다. 염색체 수가 절반이 되는 것은 <strong>1차 분열</strong>입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>DNA량 그래프</strong> — 세포 하나의 DNA량을 시간에 따라 그린 곡선에서 S기(2배로 증가), M기(절반으로), 감수분열의 두 번 감소 지점을 찾게 합니다.</li>
+          <li><strong>염색체 수·DNA량 표</strong> — 감수분열 각 단계의 염색체 수와 DNA량을 표로 주고 어느 단계인지 맞히게 합니다.</li>
+          <li><strong>p53 결손</strong> — DNA 손상 후에도 분열이 계속되는 세포주의 자료를 주고 암 발생과 연결시킵니다.</li>
+          <li><strong>단골 함정</strong> — "감수분열 2차에서 염색체 수가 절반이 된다"(1차), "유사분열에서 교차가 일어난다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m6-dna-chem">
+      <div class="step-tag">줌인 6단계 · 일반화학 (화학 결합·분자 구조 · 중요도 A)</div>
+      <h2>왜 GC가 많은 DNA는 더 잘 버티는가</h2>
+      <ul>
+        <li><strong>염기쌍</strong>: A–T는 수소결합 2개, G–C는 3개입니다. 그래서 GC 함량이 높을수록 이중나선이 안정하고 녹는 온도(Tm)가 높습니다.</li>
+        <li><strong>염기 스태킹</strong>: 염기 고리들이 수직으로 쌓이며 생기는 소수성·π-π 상호작용. 수소결합보다 안정화 기여가 큰 경우가 많습니다.</li>
+        <li><strong>인산-당 골격</strong>: 인산기는 생리 pH에서 음전하를 띠어 DNA가 <strong>음전하</strong>를 가집니다. 그래서 전기영동에서 (+)극 쪽으로 이동합니다.</li>
+        <li><strong>뉴클레오타이드 결합</strong>: 인산과 당의 3′-OH가 <strong>인산 에스터 결합</strong>을 이룹니다. DNA 폴리머라제가 이 결합을 만들어 신장합니다.</li>
+        <li>단백질-DNA 상호작용: 양전하를 띤 리신·아르기닌이 인산 골격과 정전기적으로 붙습니다(히스톤).</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>Tm 비교</strong> — GC 함량이 다른 세 DNA의 녹는 온도를 주고 어느 것이 GC가 많은지, 수소결합 수로 설명하게 합니다.</li>
+          <li><strong>전기영동 이동</strong> — DNA 단편의 크기와 이동 거리를 준 그래프에서 크기가 작을수록 멀리 간다는 것을 읽고, 염기서열 길이를 계산시킵니다.</li>
+          <li><strong>결합 안정성 비교</strong> — 요소(우레아) 농도를 높였을 때 이중나선이 풀리는 정도로 수소결합과 스태킹의 기여를 비교합니다.</li>
+          <li><strong>단골 함정</strong> — "A–T가 G–C보다 수소결합이 많다", "DNA는 양전하를 띤다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m6-histone">
+      <div class="step-tag">줌인 7단계 · 유기화학 (친핵성 아실 치환 · 중요도 S)</div>
+      <h2>아세틸-CoA가 리신에 붙는 반응</h2>
+      <p>히스톤의 리신 잔기 사슬 끝 –NH₂가 친핵체로 아세틸-CoA의 카보닐 탄소를 공격합니다. CoA가 떨어져 나가고 아마이드 결합이 생깁니다. 이것이 <strong>친핵성 아실 치환</strong>이고, 단백질 번역(펩타이드 결합 형성)과 같은 계열입니다.</p>
+      <ul>
+        <li><strong>아세틸화의 결과</strong>: 리신의 양전하가 사라져 음전하 인산 골격과의 정전기적 인력이 약해지고, 염색질이 풀려 <strong>전사가 켜집니다</strong>.</li>
+        <li><strong>탈아세틸화(HDAC)</strong>는 반대로 염색질을 조여 전사를 끕니다. HDAC 저해제가 항암제로 쓰이는 이유입니다.</li>
+        <li><strong>메틸화</strong>는 리신·아르기닌에 붙으며, 위치에 따라 켜기도 하고 끄기도 합니다.</li>
+        <li>아실 치환의 일반 원리: 카보닐 화합물(산 염화물 &gt; 무수물 &gt; 에스터 &gt; 아마이드)이 친핵체를 받아들이고 이탈기가 떨어집니다. 이탈기가 안정할수록 반응이 빠릅니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>아실 치환 속도 비교</strong> — 산 염화물·무수물·에스터·아마이드에 같은 친핵체를 반응시킨 속도 표를 주고 이탈기 안정성으로 설명시킵니다.</li>
+          <li><strong>염색질 상태 자료</strong> — 아세틸화 정도와 전사량을 그래프로 주고 양의 상관을 읽게 합니다.</li>
+          <li><strong>HDAC 저해제 실험</strong> — 저해제 처리 후 히스톤 아세틸화가 늘고 특정 유전자 발현이 증가하는 결과를 해석시킵니다.</li>
+          <li><strong>단골 함정</strong> — "아세틸화는 염색질을 조여 전사를 끈다"(반대), "메틸화는 항상 전사를 켠다"(위치에 따라 다름)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="quiz-wrap" id="m6-quiz">
+      <h2 class="quiz-head">6장 확인 퀴즈 (4문항)</h2>
+      <p class="quiz-sub">각 선택지를 누르면 바로 정답과 핵심 풀이가 열립니다.</p>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 1 · 가계도 유전 방식</div>
+        <div class="q-text">어떤 열성 형질의 가계도에서 정상인 부모 사이에서 환자 자식이 태어났다. 이 형질이 상염색체 열성일 때 부모의 유전자형으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 부모 모두 동형접합 우성이다.</button>
+          <button class="choice-btn" data-idx="1">② 부모 모두 이형접합 보인자이며, 자식이 환자일 확률은 1/4이다.</button>
+          <button class="choice-btn" data-idx="2">③ 한쪽 부모만 보인자이면 자식이 환자일 확률은 1/2이다.</button>
+          <button class="choice-btn" data-idx="3">④ 상염색체 열성에서는 정상 부모에게 환자 자식이 태어날 수 없다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          정상 표현형인 부모가 환자(bb)를 낳으려면 둘 다 Bb여야 하고, Bb × Bb에서 bb는 1/4입니다. 한쪽만 보인자면 다른 쪽이 BB일 수 있어 환자가 나오지 않습니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문항 2 · 복제와 세포주기</div>
+        <div class="q-text">세포 주기에서 DNA량이 2배로 늘어나는 시기와, 감수분열에서 염색체 수가 절반이 되는 시기로 옳게 짝지은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① G1기 · 감수분열 2차 분열</button>
+          <button class="choice-btn" data-idx="1">② G2기 · 감수분열 2차 분열</button>
+          <button class="choice-btn" data-idx="2">③ M기 · 감수분열 1차 분열</button>
+          <button class="choice-btn" data-idx="3">④ S기 · 감수분열 1차 분열</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ④</strong><br>
+          DNA 복제는 S기에 일어나 DNA량이 2배가 됩니다. 감수분열에서는 1차 분열에서 상동염색체가 갈라져 세포당 염색체 수가 절반이 되고, 2차에서는 자매염색분체가 갈라집니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문항 3 · 락 오페론</div>
+        <div class="q-text">대장균을 젖당은 있고 포도당은 없는 배지에서 키웠을 때 나타나는 변화로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 리프레서가 오퍼레이터에서 떨어져 β-갈락토시데이스가 발현된다.</button>
+          <button class="choice-btn" data-idx="1">② 리프레서가 오퍼레이터에 강하게 붙어 전사가 억제된다.</button>
+          <button class="choice-btn" data-idx="2">③ cAMP 농도가 낮아져 CAP가 프로모터에 붙는다.</button>
+          <button class="choice-btn" data-idx="3">④ 젖당이 없어도 오페론은 항상 최대로 발현된다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ①</strong><br>
+          젖당 대사산물(이소락토스)이 리프레서에 결합하면 리프레서가 오퍼레이터에서 떨어져 전사가 진행됩니다. 포도당이 없으면 cAMP가 높아 CAP가 붙어 발현이 더 강해집니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 4 · 후성유전과 아세틸화</div>
+        <div class="q-text">히스톤 아세틸화에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 리신의 음전하를 늘려 DNA와 더 강하게 결합하게 한다.</button>
+          <button class="choice-btn" data-idx="1">② DNA 염기서열을 바꾸는 돌연변이이다.</button>
+          <button class="choice-btn" data-idx="2">③ 리신의 양전하를 중화해 염색질을 풀고 전사를 촉진한다.</button>
+          <button class="choice-btn" data-idx="3">④ 아실 치환이 아니라 산화 반응으로 일어난다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          아세틸-CoA가 리신의 –NH₂를 아세틸화하면 양전하가 사라져 음전하 DNA와의 인력이 약해지고 염색질이 풀려 전사가 켜집니다. 서열은 바뀌지 않는 후성 조절이고, 반응은 친핵성 아실 치환입니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-nav">
+      <button class="jump-link" data-open="view-ch05">← 5장 · 아프고 낫는 몸</button>
+      <button class="jump-link" data-open="view-ch07">다음: 7장 · 세포 하나가 사람이 되기까지 →</button>
+    </div>
+  </div>
+  <!-- ================= 7장 레슨 뷰 ================= -->
+  <div id="view-ch07" class="view">
+    <header>
+      <div class="eyebrow">MDEET 몸 → 원리 일곱 번째 레슨 · 7장</div>
+      <h1>세포 하나가 사람이 되기까지</h1>
+      <p class="lead">수정란 하나가 분열하고, 축을 정하고, 손가락 사이를 스스로 지우며 사람이 되는 과정을 따라간 뒤, 유기 명명법과 일반화학 실험으로 7장 전체를 매듭짓습니다.</p>
+      <p class="guide-note">마지막 장이자 총정리 장입니다. 소단원마다 <strong>실제 시험엔 이렇게 나와요</strong> 상자를 붙였고, 끝에는 시험장 운용까지 짧게 정리했습니다.</p>
+    </header>
+
+    <div class="toc-box" id="toc-ch07">
+      <div class="toc-title">7장 목차 (누르면 해당 단계로 이동)</div>
+      <ul class="toc-list">
+        <li><a href="#m7-scene"><span>0단계 · 몸의 장면</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#m7-gamete"><span>1. 생물: 배우자와 수정</span><span class="toc-sub">생식 S</span></a></li>
+        <li><a href="#m7-cleavage"><span>2. 생물: 난할과 낭배 형성</span><span class="toc-sub">발생 S</span></a></li>
+        <li><a href="#m7-axis"><span>3. 생물: 축 형성·모포젠·세포사멸</span><span class="toc-sub">발생 S</span></a></li>
+        <li><a href="#m7-stem"><span>4. 생물: 줄기세포와 재생</span><span class="toc-sub">A</span></a></li>
+        <li><a href="#m7-iupac"><span>5. 유기: 명명법 총정리</span><span class="toc-sub">3.0문항</span></a></li>
+        <li><a href="#m7-lab"><span>6. 일반화학 실험 총정리</span><span class="toc-sub">1.0문항</span></a></li>
+        <li><a href="#m7-exam"><span>7. 시험장 운용: 75분을 쓰는 법</span><span class="toc-sub">마무리</span></a></li>
+        <li><a href="#m7-quiz"><span>8. 7장 확인 퀴즈 (4문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+      </ul>
+    </div>
+
+    <div class="scene-box" id="m7-scene">
+      <div class="scene-label">몸의 장면</div>
+      <p>정자와 난자가 만나 수정란 하나가 되면, 그 하나가 둘, 넷, 여덟으로 갈라지며 속이 빈 공 모양이 됩니다. 그다음 일부 세포가 안으로 말려 들어가 세 겹이 되고, 위아래·앞뒤 축이 잡히고, 손가락 사이 세포는 스스로 죽습니다. <strong>만들기와 지우기가 동시에</strong> 일어나는 공사입니다.</p>
+    </div>
+
+    <section class="zoom" id="m7-gamete">
+      <div class="step-tag">줌인 1단계 · 생물 (생식과 수정 · 중요도 S · 평균 2.6문항)</div>
+      <h2>한쪽은 연료를 싣고, 한쪽은 문을 연다</h2>
+      <ul>
+        <li><strong>정자</strong>: 머리(핵 + 첨체 효소), 중편(미토콘드리아로 편모 운동 에너지), 꼬리. 감수분열로 n, 성염색체는 X 또는 Y.</li>
+        <li><strong>난자</strong>: 크고 난황에 영양을 저장하며, 감수분열이 2차 분열 중기에서 멈춰 있다가 수정 때 완성됩니다. 피층과립이 다정자 수정을 막습니다.</li>
+        <li><strong>수정 순서</strong>: 정자가 투명대에 붙음 → 첨체 반응으로 효소 분비 → 막 융합 → 정자 핵 들어옴 → <strong>피층 반응</strong>으로 다른 정자 차단 → 난할 시작.</li>
+        <li>사람의 수정은 <strong>수란관 팽대부</strong>에서, 착상은 자궁내막에서 일어납니다.</li>
+        <li>성 결정: Y 염색체의 SRY 유전자가 고환 발달을 유도합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>다정자 수정 차단 실험</strong> — 피층과립을 인위적으로 제거한 난자에 여러 정자를 넣었을 때 다정자 수정이 일어나는 결과를 주고, 정상 난자의 차단 기전을 추론시킵니다.</li>
+          <li><strong>염색체 수 추적</strong> — 정원세포(2n) → 1차 정모세포 → 2차 → 정세포 → 정자로 갈 때 염색체 수와 DNA량을 표로 채우게 합니다.</li>
+          <li><strong>성염색체 비율</strong> — 감수분열 결과 X 정자와 Y 정자가 1:1이라는 것을 확률로 계산시킵니다.</li>
+          <li><strong>단골 함정</strong> — "난자는 감수분열을 모두 마친 상태로 배란된다"(2차 분열 중기에서 멈춤), "정자의 미토콘드리아가 배아에 그대로 남는다"(보통 제거됨)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m7-cleavage">
+      <div class="step-tag">줌인 2단계 · 생물 (난할·낭배)</div>
+      <h2>공 모양에서 세 겹으로</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>단계</th><th>일어나는 일</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>난할</td><td>세포 분열만 반복, 전체 크기는 그대로</td><td>포배(속이 빈 공)</td></tr>
+            <tr><td>낭배 형성</td><td>일부 세포가 안으로 말려 들어감(함입)</td><td>외배엽·중배엽·내배엽 삼배엽</td></tr>
+            <tr><td>기관 형성</td><td>배엽이 조직·기관으로 분화</td><td>신경관·척색·소화관</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>삼배엽의 운명</strong>: 외배엽 → 표피·신경계, 중배엽 → 근육·골격·순환·신장, 내배엽 → 소화관 상피·폐·간·췌장.</li>
+        <li><strong>난할 방식</strong>은 난황량이 결정합니다. 난황이 적은 포유류는 등할, 많은 조류는 부분할(배반).</li>
+        <li>난할이 끝나도 배의 전체 크기는 거의 변하지 않습니다. 세포만 작아지고 많아집니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>배엽 운명표</strong> — 여러 기관(심장·폐·뇌·간)을 주고 어느 배엽에서 왔는지 연결시킵니다. 심장은 중배엽, 폐 상피는 내배엽, 뇌는 외배엽입니다.</li>
+          <li><strong>난할 단계의 DNA량</strong> — 포배 단계 세포 하나의 DNA량이 수정란과 같은지 묻습니다. 난할은 체세포 분열이라 세포당 DNA량은 유지됩니다.</li>
+          <li><strong>난황량과 난할</strong> — 개구리·닭·사람의 난할 그림을 비교해 부분할·등할을 구분합니다.</li>
+          <li><strong>단골 함정</strong> — "난할 동안 배의 크기가 커진다", "내배엽에서 근육이 생긴다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m7-axis">
+      <div class="step-tag">줌인 3단계 · 생물 (축 형성·모포젠·세포사멸)</div>
+      <h2>위치가 운명을 정한다</h2>
+      <ul>
+        <li><strong>유도</strong>: 척색이 위쪽 세포에게 "신경이 되어라"라고 신호를 보내 신경관이 만들어집니다(슈페만의 조직자 실험).</li>
+        <li><strong>모포젠 농도 구배</strong>: 한 물질의 농도가 위치에 따라 다르면 세포 운명이 달라집니다. 프렌치 플래그 실험처럼 농도가 세포에게 위치 정보를 줍니다.</li>
+        <li><strong>호메오 유전자(Hox)</strong>: 앞뒤 축을 따라 발현 순서가 정해져 각 체절의 정체성을 부여합니다.</li>
+        <li><strong>세포사멸</strong>: 손가락 사이 물갈퀴 세포가 스스로 죽어 손가락이 갈라집니다. 애벌레가 나비가 될 때 꼬리 세포가 사라지는 것도 같은 기전입니다.</li>
+        <li><strong>발생의 재현</strong>: 같은 DNA로 다른 세포가 되는 것은 유전자 발현 조합이 다르기 때문입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>이식 실험</strong> — 배의 한쪽 부위를 다른 위치에 옮겼을 때 몸이 두 개 생기는 결과를 주고, 유도 신호의 존재를 추론시킵니다.</li>
+          <li><strong>모포젠 농도 그래프</strong> — 농도에 따라 어떤 조직이 생기는지 표를 주고, 농도를 인위로 바꿨을 때 운명이 어떻게 바뀌는지 예측시킵니다.</li>
+          <li><strong>세포사멸 저해</strong> — 카스파제를 막았을 때 손가락이 붙은 채로 태어나는 결과를 주고 정상 발생에서 세포사멸의 역할을 확인시킵니다.</li>
+          <li><strong>단골 함정</strong> — "세포사멸은 병적인 세포 죽음이다"(정상 발생 과정), "모든 세포가 같은 유전자를 발현한다"입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m7-stem">
+      <div class="step-tag">줌인 4단계 · 생물 (줄기세포·재생 · 중요도 A)</div>
+      <h2>무엇이든 될 수 있는 세포, 어디까지</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>종류</th><th>능력</th><th>예</th></tr></thead>
+          <tbody>
+            <tr><td>만능(전분화능)</td><td>배아 전체 + 태반까지</td><td>수정란</td></tr>
+            <tr><td>다분화능(pluripotent)</td><td>세 배엽 모두로 분화</td><td>배아줄기세포, iPS</td></tr>
+            <tr><td>다능(성체)</td><td>한 계통의 여러 세포로</td><td>조혈줄기세포, 장 상피</td></tr>
+            <tr><td>단능</td><td>한 종류만</td><td>정원세포</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>iPS</strong>: 성체세포에 네 가지 전사인자(Oct4·Sox2·Klf4·c-Myc)를 넣어 배아줄기세포처럼 되돌립니다(야마나카). 배아 파괴 논란을 줄였습니다.</li>
+        <li><strong>성체 줄기세포</strong>는 조직마다 있고, 재생 능력이 제한적입니다. 신경·심장은 재생이 매우 약합니다.</li>
+        <li>암세포는 줄기세포와 비슷하게 자기 갱신 능력을 얻은 세포로 설명되기도 합니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>분화능 비교</strong> — 수정란·배아줄기세포·조혈줄기세포를 주고 어느 것이 어디까지 될 수 있는지 정렬시킵니다.</li>
+          <li><strong>iPS 실험</strong> — 네 인자 중 하나를 빼면 역분화가 안 되는 결과를 주고, 전사인자의 역할을 추론시킵니다.</li>
+          <li><strong>재생 능력 비교</strong> — 간·피부·심장·신경의 재생 정도를 표로 주고 줄기세포 존재량과 연결시킵니다.</li>
+          <li><strong>단골 함정</strong> — "성체줄기세포는 만능이다"(다능), "iPS는 배아를 파괴해 만든다"(성체세포에서 만듦)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m7-iupac">
+      <div class="step-tag">줌인 5단계 · 유기화학 (구조·명명법 총정리 · 중요도 A · 평균 3.0문항)</div>
+      <h2>이름을 붙이는 네 단계</h2>
+      <ol>
+        <li><strong>주요 작용기 정하기</strong>: 카복실산 &gt; 에스터 &gt; 아마이드 &gt; 나이트릴 &gt; 알데하이드 &gt; 케톤 &gt; 알코올 &gt; 아민 &gt; 에터 &gt; 알켄 &gt; 알카인. 가장 높은 것이 접미사를 차지합니다.</li>
+        <li><strong>모체 사슬 찾기</strong>: 주요 작용기를 포함하는 가장 긴 탄소 사슬. 고리면 시클로를 붙입니다.</li>
+        <li><strong>번호 매기기</strong>: 주요 작용기가 가장 낮은 번호를 받도록. 같으면 치환기가 더 많은 쪽, 그다음 알파벳순.</li>
+        <li><strong>치환기 이름 붙이기</strong>: 가지는 -일(메틸·에틸), 반복되면 다이·트라이, 위치 번호를 붙입니다.</li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>분자</th><th>이름</th><th>포인트</th></tr></thead>
+          <tbody>
+            <tr><td>CH₃CH₂OH</td><td>에탄올</td><td>2탄소 + -올</td></tr>
+            <tr><td>CH₃COCH₃</td><td>프로판-2-온</td><td>케톤은 -온, 번호 필요</td></tr>
+            <tr><td>CH₃CH₂COOH</td><td>프로판산</td><td>카복실산이 1번</td></tr>
+            <tr><td>CH₃COOCH₂CH₃</td><td>에틸 에타노에이트</td><td>산 부분 + 알코올 부분</td></tr>
+            <tr><td>CH₃CONH₂</td><td>에탄아마이드</td><td>아마이드 접미사</td></tr>
+            <tr><td>CH₃CH=CHCH₃</td><td>뷰트-2-엔</td><td>이중결합 번호 + E/Z</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>구조 → 이름</strong> — 가지가 여러 개 붙은 분자를 주고 정확한 IUPAC 이름을 고르게 합니다. 번호 방향을 잘못 잡으면 오답이 됩니다.</li>
+          <li><strong>이름 → 구조</strong> — "3-메틸뷰트-1-엔" 같은 이름을 주고 맞는 구조식을 고르게 합니다.</li>
+          <li><strong>이성질체 분류</strong> — 같은 분자식의 구조들을 주고 구조이성질체·기하이성질체·광학이성질체로 나누게 합니다.</li>
+          <li><strong>단골 함정</strong> — "번호는 치환기가 많은 쪽부터"(주요 작용기가 우선)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m7-lab">
+      <div class="step-tag">줌인 6단계 · 일반화학 실험 총정리 (중요도 B · 평균 1.0문항)</div>
+      <h2>실험 문제는 계산과 그래프로 나온다</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>실험</th><th>핵심 식·개념</th><th>단골 함정</th></tr></thead>
+          <tbody>
+            <tr><td>몰농도·희석</td><td>M = mol/L, M₁V₁ = M₂V₂</td><td>부피를 더했을 때 전체 부피로 나누기</td></tr>
+            <tr><td>산-염기 적정</td><td>n·M·V(산) = n·M·V(염기)</td><td>1가·2가 산의 계수</td></tr>
+            <tr><td>분광광도법</td><td>A = εbc, 흡광도 ∝ 농도</td><td>검량선 기울기 사용</td></tr>
+            <tr><td>열량계</td><td>q = mcΔT, ΔH = −q/n</td><td>부호(발열은 음수)</td></tr>
+            <tr><td>이상기체</td><td>PV = nRT</td><td>온도는 K로</td></tr>
+            <tr><td>크로마토그래피</td><td>Rf = 이동거리(시료)/이동거리(용매)</td><td>Rf는 0~1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>유효숫자</strong>: 곱셈·나눗셈은 유효숫자 개수가 적은 쪽에, 덧셈·뺄셈은 소수점 자리가 적은 쪽에 맞춥니다.</li>
+        <li><strong>전기분해</strong>: 파라데이 법칙, mol e⁻ = It/F. 도금 질량 계산에 쓰입니다.</li>
+        <li>실험 설계 문제는 <strong>대조군·변인 통제</strong>를 먼저 확인합니다. "무엇을 바꾸고 무엇을 고정했는가"가 답의 절반입니다.</li>
+      </ul>
+      <div class="exam-box">
+        <div class="exam-box-title">실제 시험엔 이렇게 나와요</div>
+        <ul>
+          <li><strong>검량선에서 농도 구하기</strong> — 표준 용액의 흡광도로 직선을 그리고, 미지 시료의 흡광도를 대입해 농도를 계산시킵니다.</li>
+          <li><strong>적정 곡선 + 지시약</strong> — 1장에서 본 약산 적정과 연결해, 당량점 부근 pH와 지시약 변색 범위를 함께 고르게 합니다.</li>
+          <li><strong>실험 오차 분석</strong> — 뷰렛을 헹구지 않았을 때, 표준 용액이 증발했을 때 계산값이 어느 방향으로 치우치는지 묻습니다.</li>
+          <li><strong>단골 함정</strong> — "Rf가 클수록 용매와 친화력이 크다"(반대, 시료가 더 잘 따라감)입니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zoom" id="m7-exam">
+      <div class="step-tag">마무리 · 시험장 운용</div>
+      <h2>75분 30문항, 어디에 시간을 쓸 것인가</h2>
+      <ul>
+        <li><strong>1바퀴(35분)</strong>: 1분 안에 방향이 보이는 문항만 풉니다. 자료가 길어 3분이 넘어갈 것 같으면 표시하고 넘깁니다.</li>
+        <li><strong>2바퀴(25분)</strong>: 표시한 문항을 풉니다. 그래프·표는 <strong>축 이름과 단위</strong>를 먼저 읽고, 변인을 하나씩만 바꿔 생각합니다.</li>
+        <li><strong>마지막(10분)</strong>: 계산 검산과 마킹 확인. 빈 문항은 반드시 하나를 찍고 넘어옵니다.</li>
+        <li><strong>버릴 문제를 정하는 기준</strong>: 생물은 낯선 실험이라도 <strong>원리(평형·이온·효소·유전)</strong>로 되돌아가면 대개 풀립니다. 화학은 계산이 두 단계를 넘고 조건이 3개 이상이면 일단 보류합니다.</li>
+        <li>7장까지의 카드가 하나의 사슬로 이어져 있으니, 막히면 "이 장면은 어느 몸의 현상인가"로 되돌아오면 됩니다.</li>
+      </ul>
+    </section>
+
+    <div class="quiz-wrap" id="m7-quiz">
+      <h2 class="quiz-head">7장 확인 퀴즈 (4문항)</h2>
+      <p class="quiz-sub">각 선택지를 누르면 바로 정답과 핵심 풀이가 열립니다.</p>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문항 1 · 수정과 다정자 차단</div>
+        <div class="q-text">정자가 난자에 들어온 직후 다른 정자의 진입을 막는 기전으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 첨체 반응이 중단된다.</button>
+          <button class="choice-btn" data-idx="1">② 난자의 감수분열이 즉시 재개되어 막이 두꺼워진다.</button>
+          <button class="choice-btn" data-idx="2">③ 정자의 미토콘드리아가 난자 막을 막는다.</button>
+          <button class="choice-btn" data-idx="3">④ 피층과립이 내용물을 내보내 투명대를 변화시켜 다정자 수정을 막는다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          정자 진입 신호로 난자의 피층과립이 융합해 효소를 내보내고, 투명대가 변해 다른 정자가 붙지 못합니다(피층 반응). 이어서 감수분열 2차가 완성됩니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 2 · 배엽의 운명</div>
+        <div class="q-text">삼배엽과 그에서 유래하는 기관의 연결로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 외배엽 — 심장 근육</button>
+          <button class="choice-btn" data-idx="1">② 중배엽 — 골격과 순환계</button>
+          <button class="choice-btn" data-idx="2">③ 내배엽 — 뇌와 척수</button>
+          <button class="choice-btn" data-idx="3">④ 외배엽 — 간과 췌장</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          중배엽에서 근육·골격·순환계·신장이, 외배엽에서 표피와 신경계가, 내배엽에서 소화관 상피와 간·췌장·폐 상피가 나옵니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문항 3 · 줄기세포</div>
+        <div class="q-text">iPS 세포에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 성체세포에 전사인자를 도입해 배아줄기세포와 유사한 다분화능을 되찾게 한 세포다.</button>
+          <button class="choice-btn" data-idx="1">② 수정란을 분할해 만든 만능세포다.</button>
+          <button class="choice-btn" data-idx="2">③ 한 가지 세포로만 분화할 수 있는 단능세포다.</button>
+          <button class="choice-btn" data-idx="3">④ 배아를 파괴해야만 얻을 수 있다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ①</strong><br>
+          iPS는 성체세포에 Oct4·Sox2·Klf4·c-Myc를 넣어 역분화시킨 다분화능 세포입니다. 배아를 쓰지 않아 윤리적 장점이 있고, 만능(수정란)과는 구분합니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 4 · IUPAC 명명</div>
+        <div class="q-text">CH₃CH(CH₃)CH₂COOH의 올바른 IUPAC 이름은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 2-메틸뷰탄산</button>
+          <button class="choice-btn" data-idx="1">② 3-메틸프로판산</button>
+          <button class="choice-btn" data-idx="2">③ 3-메틸뷰탄산</button>
+          <button class="choice-btn" data-idx="3">④ 아이소뷰틸산</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          카복실산 탄소가 1번이고 탄소가 4개인 뷰탄산 사슬에 3번 탄소에 메틸이 붙었습니다. 번호는 카복실산 쪽에서 세야 하므로 3-메틸뷰탄산입니다(흔히 아이소발레르산이라 부르지만 IUPAC 이름은 다릅니다).
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-nav">
+      <button class="jump-link" data-open="view-ch06">← 6장 · 닮고 자라고 고치는 몸</button>
+      <button class="jump-link" data-open="view-roadmap">전체 로드맵으로 ↑</button>
     </div>
   </div>
 </div>
@@ -832,9 +2540,14 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  var navTabs = document.getElementById('nav-tabs');
+
   navBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       showView(btn.getAttribute('data-target'));
+      if (navTabs) {
+        navTabs.scrollLeft = Math.max(0, btn.offsetLeft - 48);
+      }
     });
   });
 
