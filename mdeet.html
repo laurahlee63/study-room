@@ -2557,6 +2557,22 @@
     });
   });
 
+  function openHashTarget() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    var view = el.closest ? el.closest('.view') : null;
+    if (!view) return;
+    if (!view.classList.contains('active')) {
+      views.forEach(function (v) { v.classList.toggle('active', v === view); });
+      navBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-target') === view.id); });
+    }
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 30);
+  }
+
+  window.addEventListener('DOMContentLoaded', openHashTarget);
+  window.addEventListener('hashchange', openHashTarget);
+
   document.getElementById('jump-toc').addEventListener('click', function () {
     var active = document.querySelector('.view.active');
     var toc = active ? active.querySelector('.toc-box') : null;
