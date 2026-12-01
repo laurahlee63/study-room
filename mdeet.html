@@ -372,6 +372,43 @@
     gap: 12px;
     font-size: 14px;
   }
+  .mini-check {
+    margin: 20px 0 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    scroll-margin-top: 64px;
+  }
+  .mc-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 4px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mini-check .q-item { border-bottom: 1px solid var(--line); }
+  .mini-check .q-item:last-child { border-bottom: none; }
+  .ak-toggle {
+    display: inline-block;
+    margin: 2px 0 14px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ak-toggle:hover { background: var(--soft); }
+  .ak-body.collapsed { display: none; }
+  .ak-note { font-size: 13.5px; color: var(--muted); }
+  .ak-group { margin-top: 14px; }
+  .ak-group-title { font-size: 13px; font-weight: 700; color: var(--accent); margin: 14px 0 2px; }
+  .ak-item { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .ak-item:last-child { border-bottom: none; }
+  .ak-head { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .ak-item p { font-size: 14px; margin: 2px 0 0; }
+
   /* ==========================================================
      인쇄 / PDF 출력용 (@media print — 화면에는 영향 없음)
      · 화면 고정 탭 바('로드맵 | 1장 호흡 | … | 목차 ↑')가
@@ -458,6 +495,18 @@
     .choice-btn.correct { background: #fff; border: 1pt solid #000; font-weight: 700; }
     .choice-btn.wrong { background: #fff; border: 0.5pt dashed #000; }
     .q-exp { background: #fff; border-left: 2pt solid #000; font-size: 9.4pt; }
+
+    /* 7) 개념 확인 상자와 하단 답안 (인쇄 시 항상 펼침) */
+    .mini-check { border: 0.8pt solid #000; padding: 5pt 8pt; margin: 8pt 0 2pt; }
+    .mc-title { color: #000; font-size: 9.2pt; margin-bottom: 3pt; padding-bottom: 2pt; }
+    .mini-check .q-item { padding: 6pt 0; }
+    .ak-toggle, .screen-only { display: none !important; }
+    .ak-body { display: block !important; }
+    .ak-item { padding: 5pt 0; }
+    .ak-head { font-size: 9.8pt; }
+    .ak-item p, .ak-note { font-size: 9.3pt; }
+    .ak-group-title { font-size: 10pt; margin: 9pt 0 1pt; }
+    .answer-key { break-before: page; page-break-before: always; }
 
     /* 6) 표 — 가로 스크롤을 풀고 종이 폭에 맞춤 */
     .tbl-wrap { overflow: visible !important; border-top: 0.8pt solid #000; border-bottom: 0.8pt solid #000; margin-top: 6pt; }
@@ -724,20 +773,23 @@
       <div class="eyebrow">MDEET 몸 → 원리 첫 번째 레슨 · 1장</div>
       <h1>숨 쉬고 피가 도는 몸</h1>
       <p class="lead">폐포를 넘어 손끝까지 가는 산소 한 모금과, 운동을 해도 pH 7.4를 지키는 혈액 한 방울에서 생물·일반화학 6단원을 한 번에 끌어냅니다.</p>
-      <p class="guide-note">이 장은 <strong>이 페이지만 읽고 독학할 수 있는 자습서</strong>로 다시 썼습니다. 소단원마다 ① 몸에서 보이는 현상 → ② 단계별 기작 → ③ 정상 수치 → ④ 화학 공식의 변수·단위·적용 조건 → ⑤ <strong>단계별 풀이가 붙은 계산 예제</strong> → ⑥ <strong>실제 시험엔 이렇게 나와요</strong> 순서로 내려갑니다. 각 소단원 끝의 상자와 마지막 5문항은 인쇄해서 풀 수 있게 해설에 오답 이유까지 적었습니다.</p>
+      <p class="guide-note">이 장은 <strong>이 페이지만 읽고 독학할 수 있는 자습서</strong>입니다. ① <strong>0단계 기초 10가지</strong>로 압력·확산·몰·로그·평형·순환·산화수·배위결합·적정을 처음부터 깔고, ② 각 소단원은 <strong>몸의 장면 → 왜 그런가 → 단계별 기작 → 정상 수치 → 공식의 변수·단위 → 풀이가 붙은 계산 예제 → 실제 시험엔 이렇게 나와요</strong> 순서로 내려갑니다. ③ 소단원마다 <strong>개념 확인 문제(총 42문항)</strong>가 붙어 있고, ④ 맨 아래에는 인쇄해서 풀 <strong>개념확인 문제집 30문항</strong>과 <strong>정답·상세 해설</strong>이 따로 있습니다. 해설에는 오답 이유와 다시 읽을 본문 위치까지 적었습니다.</p>
     </header>
 
     <div class="toc-box" id="toc-ch01">
       <div class="toc-title">1장 목차 (누르면 해당 단계로 이동)</div>
       <ul class="toc-list">
         <li><a href="#m1-scene"><span>0단계 · 몸의 장면과 이 장의 지도</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#m1-primer"><span>0단계 기초 · 아무것도 모르는 상태에서 시작하는 기초 10가지</span><span class="toc-sub">왕초보 필수</span></a></li>
         <li><a href="#m1-bio"><span>1. 생물: 폐포 가스교환 · 헤모글로빈 협동 · CO₂ 수송</span><span class="toc-sub">동물 생리 S</span></a></li>
         <li><a href="#m1-gas"><span>2. 기체·용액: 돌턴의 법칙과 헨리의 법칙</span><span class="toc-sub">3.0문항</span></a></li>
         <li><a href="#m1-eq"><span>3. 화학 평형: 혈액 탄산 평형과 르샤틀리에</span><span class="toc-sub">2.0문항</span></a></li>
         <li><a href="#m1-acid"><span>4. 산과 염기: 완충 용액과 헨더슨-하셀발흐 식</span><span class="toc-sub">3.0문항</span></a></li>
         <li><a href="#m1-heme"><span>5. 배위화합물: 헴 Fe²⁺ · CO · CN⁻</span><span class="toc-sub">1.0문항</span></a></li>
         <li><a href="#m1-titr"><span>6. 실험 연결: 약산 적정 곡선 4지점과 계산</span><span class="toc-sub">1.0문항</span></a></li>
-        <li><a href="#m1-quiz"><span>7. 1장 확인 퀴즈 (5문항 · 상세 해설)</span><span class="toc-sub">바로 풀기</span></a></li>
+        <li><a href="#m1-quiz"><span>7. 1장 확인 퀴즈 (5문항 · 해설 포함)</span><span class="toc-sub">바로 풀기</span></a></li>
+        <li><a href="#m1-worksheet"><span>8. 개념확인 문제집 30문항 (인쇄용)</span><span class="toc-sub">종이로 풀기</span></a></li>
+        <li><a href="#m1-answers"><span>9. 정답 및 해설 (맨 아래)</span><span class="toc-sub">채점용</span></a></li>
       </ul>
     </div>
 
@@ -763,10 +815,586 @@
       </div>
     </div>
 
-    <section class="zoom" id="m1-bio">
+        <section class="zoom" id="m1-primer">
+      <div class="step-tag">0단계 · 입문 (이 장을 이해하는 데 꼭 필요한 기초 10가지)</div>
+      <h2>아무것도 모르는 상태에서 시작하는 기초 다지기</h2>
+      <p>이 장의 본문은 중학교 과학을 마친 사람을 기준으로 쓰여 있습니다. 그런데 실제로는 <strong>기압과 분압, 확산, 몰과 농도, 로그, 평형, 혈액 순환, 산화수, 배위결합, 적정</strong>을 한 번도 제대로 배운 적 없는 상태에서 시작하는 경우가 많습니다. 그래서 본문에 들어가기 전에 <strong>딱 열 가지만</strong> 먼저 깔아 둡니다. 이 열 가지는 1장 전체에서 계속 다시 나오는 재료이고, 뒤의 2~7장에서도 그대로 쓰입니다.</p>
+      <div class="point">
+        <strong>읽는 방법</strong> — 기초 1~10은 "이해하고 넘어가면 되는 부분"입니다. 외울 것은 각 기초 끝의 <strong>한 줄 정리</strong> 하나뿐입니다. 이미 아는 항목은 건너뛰고, 모르는 항목만 천천히 읽으세요. 각 기초 끝에는 확인 문제가 붙어 있으니, 읽고 바로 풀어 보면 본문에서 덜 헤맵니다.
+      </div>
+
+      <h3>기초 1. 압력과 분압 — 기체는 '누르는 힘'으로 잰다</h3>
+      <p><strong>압력</strong>은 넓이 1 m²(또는 1 cm²)를 누르는 힘입니다. 공기는 눈에 보이지 않지만, 공기 분자가 끊임없이 움직이며 벽과 피부를 때리고 있습니다. 그 충돌의 총합이 <strong>기압</strong>입니다. 그래서 산 위에 올라가 공기가 적어지면 기압도 함께 줄어듭니다.</p>
+      <p>압력의 단위는 여러 가지가 섞여 나옵니다. 시험에서는 주로 <strong>mmHg</strong>(수은주 밀리미터, Torr라고도 함)와 <strong>atm</strong>이 나옵니다.</p>
+      <div class="eq">
+        1 atm = 760 mmHg = 101.3 kPa(≈ 1,013 hPa) = 760 Torr
+        <small>해수면 대기압이 1 atm = 760 mmHg입니다. "혈압 120/80 mmHg"는 수은 기둥을 120 mm, 80 mm 밀어 올리는 압력이라는 뜻입니다. mmHg라는 단위는 원래 수은 기둥의 높이로 압력을 재던 실험에서 나왔습니다.</small>
+      </div>
+      <p>이제 <strong>분압</strong>입니다. 공기는 한 가지 기체가 아니라 <strong>혼합 기체</strong>입니다. 질소 약 78%, 산소 약 21%, 아르곤 약 0.9%, 이산화탄소 약 0.04%가 섞여 있습니다. 혼합 기체에서 <strong>각 기체는 자기 몫만큼만 압력을 냅니다.</strong> 이 몫을 그 기체의 <strong>분압(partial pressure)</strong>이라 하고, 전체 압력은 각 분압의 합과 같습니다. 이것이 <strong>돌턴의 분압 법칙</strong>입니다.</p>
+      <div class="eq">
+        P<sub>전체</sub> = P<sub>O₂</sub> + P<sub>N₂</sub> + P<sub>CO₂</sub> + … &nbsp;·&nbsp; P<sub>i</sub> = (그 기체의 비율) × P<sub>전체</sub>
+        <small>해수면 건조 공기에서 산소 분압 = 0.21 × 760 = 159.6 ≈ 160 mmHg. 질소는 0.78 × 760 = 593 mmHg로 훨씬 크지만, 산소의 이동에는 산소 자신의 분압만 관계합니다.</small>
+      </div>
+      <p><strong>왜 분압으로 따로 계산할까요.</strong> 기체가 물에 녹는 양, 막을 건너가는 힘은 <strong>전체 압력이 아니라 그 기체의 분압</strong>이 정하기 때문입니다. 질소가 593 mmHg를 차지하고 있어도 산소가 폐포에서 피로 건너가는 힘은 산소 분압 100 mmHg와 40 mmHg의 차이에서만 나옵니다. 그래서 몸속 산소 이야기를 할 때는 언제나 "PO₂ 100 mmHg"처럼 <strong>그 기체의 분압</strong>을 씁니다.</p>
+      <p>마지막으로 <strong>수증기압</strong>입니다. 공기가 목으로 들어가면 체온까지 데워지고 점막의 물이 증발해 <strong>수증기로 가득 찹니다</strong>. 수증기도 기체이므로 자기 몫의 압력을 차지하고, 그만큼 다른 기체가 들어갈 자리가 줄어듭니다. 37℃에서 수증기 분압은 <strong>47 mmHg</strong>입니다.</p>
+      <div class="eq">
+        37℃ 기관지 공기의 산소 분압 = (760 − 47) × 0.21 = 149.7 ≈ 150 mmHg
+        <small>760 × 0.21 = 160 mmHg보다 10 mmHg 낮습니다. 이 10 mmHg 차이가 뒤에 나오는 폐포가스식의 출발점입니다. 25℃에서는 수증기압이 24 mmHg입니다.</small>
+      </div>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 혼합 기체에서 각 기체가 실제로 행사하는 힘은 <strong>그 기체의 분압</strong>이고, 분압 = 비율 × 전체 압력입니다. 체온 공기에서는 수증기 47 mmHg를 먼저 빼고 계산합니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 1</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 0-1</div>
+          <div class="q-text">해수면(760 mmHg)의 건조한 공기에서 산소가 차지하는 분압으로 가장 가까운 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 약 76 mmHg</button>
+            <button class="choice-btn" data-idx="1">② 약 160 mmHg</button>
+            <button class="choice-btn" data-idx="2">③ 약 210 mmHg</button>
+            <button class="choice-btn" data-idx="3">④ 약 593 mmHg</button>
+            <button class="choice-btn" data-idx="4">⑤ 약 760 mmHg</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            분압 = 비율 × 전체 압력 = 0.21 × 760 = 159.6 ≈ 160 mmHg입니다. ①은 760 × 0.1, ③은 21을 0.21 대신 백분율 그대로 쓴 값, ④는 질소의 분압(0.78 × 760 = 593), ⑤는 전체 압력입니다. <strong>비율은 반드시 소수(0.21)로 넣어야 합니다.</strong>
+          </div>
+        </div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 0-2</div>
+          <div class="q-text">체온(37℃)으로 데워지고 습해진 기관지 공기에서 산소 분압이 160 mmHg보다 낮아지는 까닭은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 산소가 점막에 흡수되어 사라지기 때문이다.</button>
+            <button class="choice-btn" data-idx="1">② 온도가 올라가 산소 분자가 무거워지기 때문이다.</button>
+            <button class="choice-btn" data-idx="2">③ 수증기가 47 mmHg의 몫을 차지해 남은 압력이 줄기 때문이다.</button>
+            <button class="choice-btn" data-idx="3">④ 이산화탄소가 늘어 산소를 밀어내기 때문이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 기압 자체가 폐 안에서 760 mmHg보다 높아지기 때문이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            습한 공기에서는 <strong>수증기가 47 mmHg</strong>를 차지하므로, 다른 기체가 나눠 갖는 압력은 760 − 47 = 713 mmHg로 줄어듭니다. 여기에 산소 비율 0.21을 곱해 150 mmHg가 됩니다. 산소가 흡수되어 사라지는 것은 폐포에서 일어나는 일이고(그것도 대부분은 헤모글로빈이 가져갑니다), 기압은 폐 안에서 오히려 약간 낮습니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 2. 확산 — 기울기가 사라지는 방향으로 저절로 퍼진다</h3>
+      <p><strong>확산</strong>은 입자가 많이 모인 쪽에서 적은 쪽으로, 무작위 운동만으로 퍼져 나가는 현상입니다. 잉크 한 방울을 물에 떨어뜨리면 저절로 퍼지는 것이 확산입니다. <strong>펌프도, 에너지도 필요 없습니다.</strong> 대신 조건이 하나 있습니다. <strong>기울기(차이)가 있어야</strong> 합니다. 양쪽 농도가 같아지면 겉보기에는 멈추고, 이 상태를 <strong>평형</strong>이라고 합니다.</p>
+      <p>몸에서는 이 기울기를 <strong>분압 차</strong>로 만듭니다. 폐포의 PO₂는 100 mmHg, 폐로 들어온 혈액의 PO₂는 40 mmHg이므로 산소는 폐포에서 혈액으로 확산합니다. 조직에서는 반대입니다. 동맥혈 PO₂ 100, 세포 주변은 40 이하이므로 산소가 혈액에서 세포로 확산합니다. <strong>산소는 언제나 분압이 높은 쪽에서 낮은 쪽으로</strong> 갑니다.</p>
+      <p>세포막을 통과하는 방법은 세 가지로 나뉘고, 시험은 이 구분을 자주 물어봅니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>방식</th><th>에너지</th><th>운반체</th><th>대표 예</th></tr></thead>
+          <tbody>
+            <tr><td><strong>단순확산</strong></td><td class="c">불필요</td><td class="c">없음</td><td>O₂, CO₂, 물(일부), 지용성 물질(스테로이드 호르몬)</td></tr>
+            <tr><td><strong>촉진확산</strong></td><td class="c">불필요</td><td class="c">필요</td><td>포도당(GLUT), 적혈구의 포도당·중탄산이온 교환</td></tr>
+            <tr><td><strong>능동수송</strong></td><td class="c">ATP 필요</td><td class="c">필요</td><td>Na⁺/K⁺ 펌프, 위산 분비(H⁺/K⁺ ATPase), 콩팥의 재흡수</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>O₂와 CO₂는 단순확산입니다.</strong> "산소가 운반체를 통해 폐포에서 혈액으로 이동한다"고 쓴 선지는 틀린 문장입니다. 산소를 운반하는 것은 혈액 안의 헤모글로빈이지만, 폐포막을 <strong>건너는</strong> 단계는 단순확산입니다. 이 둘을 섞어 놓는 것이 1장의 대표적 함정입니다.</p>
+      <p>확산 속도는 다음 다섯 가지로 결정됩니다. 숫자를 외우기보다 <strong>어느 변수가 커지면 빨라지고 느려지는지</strong>를 잡으면 됩니다.</p>
+      <div class="eq">
+        확산량 ∝ (면적 A × 분압차 ΔP × 용해도 S) ÷ (막 두께 d × 분자량의 제곱근 √MW)
+        <small>이 식은 피크의 법칙(Fick's law)입니다. 면적이 넓고, 막이 얇고, 분압 차가 크고, 물에 잘 녹고, 분자가 가벼울수록 빨리 확산합니다.</small>
+      </div>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 확산은 <strong>기울기가 있는 동안만</strong> 저절로 일어나고, O₂·CO₂는 <strong>운반체 없는 단순확산</strong>으로 폐포막을 건넙니다. 면적↑·두께↓·분압차↑이면 빨라집니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 2</div>
+        <div class="q-item" data-ans="0">
+          <div class="q-num">확인 0-3</div>
+          <div class="q-text">폐포에서 산소가 혈액으로 이동하는 방식에 대한 설명으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 분압 차에 의한 단순확산이며 ATP를 쓰지 않는다.</button>
+            <button class="choice-btn" data-idx="1">② 헤모글로빈이 산소를 능동적으로 끌어당기는 능동수송이다.</button>
+            <button class="choice-btn" data-idx="2">③ 운반체 단백질이 필요한 촉진확산이다.</button>
+            <button class="choice-btn" data-idx="3">④ 폐포 내압이 혈관압보다 높아 밀려 들어가는 여과이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 산소 농도가 같은데도 물의 삼투로 이동하는 삼투이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ①</strong><br>
+            폐포 PO₂ 100 mmHg, 폐동맥혈 PO₂ 40 mmHg의 <strong>분압 차</strong>만으로 산소가 단순확산합니다. 헤모글로빈은 혈액 <strong>안에서</strong> 산소를 붙잡아 두는 역할이고, 막을 건너는 단계에는 관여하지 않습니다. 산소는 지질 이중층을 잘 통과하는 작은 비극성 분자라 운반체도 필요 없습니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 0-4</div>
+          <div class="q-text">폐섬유화로 폐포–모세혈관 막이 두꺼워질 때 나타나는 변화로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 확산 면적이 늘어 확산량이 증가한다.</button>
+            <button class="choice-btn" data-idx="1">② 분압 차가 사라져 확산이 멈춘다.</button>
+            <button class="choice-btn" data-idx="2">③ 산소의 용해도가 높아져 확산이 빨라진다.</button>
+            <button class="choice-btn" data-idx="3">④ 확산 거리가 길어져 단위 시간당 확산량이 줄어든다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 막 두께는 확산 속도와 무관하다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            확산량은 막 두께 d에 <strong>반비례</strong>합니다. 두께가 늘면 같은 분압 차에서도 시간당 건너가는 양이 줄어 저산소혈증이 생깁니다. 폐기종은 반대로 <strong>면적 A가 줄어서</strong> 확산이 떨어집니다. 두 질환을 같은 "확산 장애"로 묶고 <strong>어느 변수가 변했는지</strong>를 묻는 것이 단골 출제입니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 3. 몰·몰농도·mEq/L — 의학 단위를 읽는 법</h3>
+      <p><strong>몰(mol)</strong>은 개수를 세는 묶음 단위입니다. 원자·분자는 너무 작아서 한 개씩 세는 것이 의미가 없으므로, <strong>6.02 × 10²³개를 1몰</strong>로 묶어 셉니다. 왜 개수로 세느냐 하면, 화학 반응은 무게나 부피가 아니라 <strong>분자 개수의 비율</strong>로 일어나기 때문입니다. "H₂ 1개 + O₂ 반 개 → H₂O 1개"처럼 개수비가 딱 떨어집니다.</p>
+      <div class="eq">
+        몰농도 M = 용질의 몰수(mol) ÷ 용액의 부피(L) &nbsp;·&nbsp; 1 M = 1 mol/L
+        <small>0.10 M 용액 250 mL에 든 용질 = 0.10 mol/L × 0.250 L = 0.025 mol. 부피를 반드시 L로 바꿔 넣습니다(mL가 아님).</small>
+      </div>
+      <p>생리 수치는 <strong>밀리(m, 10⁻³)</strong>를 붙여 쓰는 경우가 많습니다. 1 mM = 1 mmol/L입니다. 예를 들어 혈당 5 mM은 포도당(분자량 180)을 기준으로 5 mmol/L × 180 mg/mmol = 900 mg/L = <strong>90 mg/dL</strong>가 됩니다. 같은 양을 두 단위로 표현한 것이므로 둘 다 맞는 값입니다.</p>
+      <p><strong>dL</strong>은 100 mL입니다. "Hb 15 g/dL"는 혈액 100 mL에 헤모글로빈이 15 g 있다는 뜻이고, L로 바꾸면 150 g/L입니다. 혈중 산소량 계산에서 1.34 mL/g을 곱할 때 이 dL 단위를 그대로 쓰면 답도 mL/dL로 나옵니다.</p>
+      <p><strong>mEq/L</strong>는 전하를 고려한 농도입니다. 1가 이온(예: Na⁺, K⁺, HCO₃⁻)은 1 mmol/L = 1 mEq/L이지만, <strong>2가 이온은 두 배</strong>입니다. Ca²⁺ 2.5 mmol/L = 5 mEq/L입니다. 왜 이런 단위를 쓰냐 하면, 혈액은 <strong>전기적으로 중성</strong>이어야 하므로 양이온의 전하 총합과 음이온의 전하 총합을 맞춰 장부를 보기 때문입니다.</p>
+      <div class="eq">
+        양이온 합 = Na⁺ 140 + K⁺ 4 + Ca²⁺ 5 + Mg²⁺ 2 ≈ 151 mEq/L<br>
+        음이온 합 = Cl⁻ 104 + HCO₃⁻ 24 + 단백질 15 + 기타 8 ≈ 151 mEq/L
+        <small>이 장부가 맞지 않는 차이를 <strong>음이온 차(anion gap)</strong>라 하고, 뒤에서 대사성 산증의 원인을 가르는 데 씁니다.</small>
+      </div>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 몰은 개수 묶음(6.02×10²³), M은 mol/L, mEq/L은 <strong>전하까지 센 농도</strong>(2가 이온은 2배)입니다. dL은 100 mL입니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 3</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 0-5</div>
+          <div class="q-text">0.20 M 포도당 용액 250 mL에 들어 있는 포도당의 몰수는?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 0.020 mol</button>
+            <button class="choice-btn" data-idx="1">② 0.050 mol</button>
+            <button class="choice-btn" data-idx="2">③ 0.20 mol</button>
+            <button class="choice-btn" data-idx="3">④ 0.80 mol</button>
+            <button class="choice-btn" data-idx="4">⑤ 50 mol</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            mol = M × L = 0.20 × 0.250 = <strong>0.050 mol</strong>. 250을 그대로 곱해 50 mol이 나오는 실수가 가장 흔합니다. <strong>부피는 반드시 L로 바꿉니다.</strong>
+          </div>
+        </div>
+        <div class="q-item" data-ans="4">
+          <div class="q-num">확인 0-6</div>
+          <div class="q-text">혈장 Ca²⁺ 농도가 2.5 mmol/L일 때 mEq/L로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 1.25 mEq/L</button>
+            <button class="choice-btn" data-idx="1">② 2.5 mEq/L</button>
+            <button class="choice-btn" data-idx="2">③ 12.5 mEq/L</button>
+            <button class="choice-btn" data-idx="3">④ 25 mEq/L</button>
+            <button class="choice-btn" data-idx="4">⑤ 전하가 2가이므로 2.5 × 2 = 5.0 mEq/L이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ⑤</strong><br>
+            mEq/L = mmol/L × 이온의 전하수입니다. Ca²⁺는 2가이므로 2.5 × 2 = <strong>5.0 mEq/L</strong>입니다. ①은 2로 나눈 값, ③은 5를 곱한 값, ④는 10을 곱한 값으로 모두 전하수를 잘못 적용한 결과입니다. Na⁺·K⁺·HCO₃⁻처럼 1가 이온은 mmol/L와 mEq/L의 숫자가 같습니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 4. 로그와 pH — '10의 몇 제곱인가'</h3>
+      <p>pH는 산성·염기성을 0~14 사이 숫자로 나타낸 것입니다. 정의는 <strong>수소이온 농도의 음의 상용로그</strong>입니다.</p>
+      <div class="eq">
+        pH = −log₁₀[H⁺] &nbsp;→&nbsp; [H⁺] = 10<sup>−pH</sup> (단위 M)
+        <small>[H⁺] = 10⁻⁷ M이면 pH 7(중성). [H⁺] = 10⁻⁷·⁴ M이면 pH 7.4이고, 10⁻⁷·⁴ = 3.98 × 10⁻⁸ M ≈ 40 nmol/L입니다.</small>
+      </div>
+      <p>로그는 "10을 몇 번 곱해야 그 수가 되는가"입니다. log 100 = 2, log 1000 = 3입니다. 시험 계산에 필요한 감각은 다음 네 줄이면 충분합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>비율</th><th class="c">log 값</th><th>pH에 미치는 영향</th></tr></thead>
+          <tbody>
+            <tr><td>2배</td><td class="c">0.30</td><td>pH 0.30 변화</td></tr>
+            <tr><td>3배</td><td class="c">0.48</td><td>약 0.5</td></tr>
+            <tr><td>5배</td><td class="c">0.70</td><td>pH 0.7 변화</td></tr>
+            <tr><td><strong>10배</strong></td><td class="c">1.00</td><td><strong>pH 1 변화 = [H⁺] 10배</strong></td></tr>
+            <tr><td>20배</td><td class="c">1.30</td><td>pH 1.3 변화(탄산 완충계의 20:1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>이 감각이 왜 중요하냐 하면, <strong>pH는 1 차이가 농도 10배 차이</strong>이기 때문입니다. pH 7.0과 7.4는 숫자로는 0.4 차이지만 실제 H⁺는 100 nmol/L 대 40 nmol/L로 <strong>2.5배</strong> 차이입니다. "pH가 조금만 변해도 몸이 위험하다"는 말은 이 로그 눈금 위에서 나온 말입니다.</p>
+      <div class="point">
+        <strong>한 줄 정리</strong> — pH는 <strong>[H⁺]를 로그로 눌러 놓은 눈금</strong>입니다. pH가 0.3 내려가면 H⁺는 2배, 1 내려가면 10배가 됩니다. 20배는 1.3입니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 4</div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 0-7</div>
+          <div class="q-text">pH 7.4인 혈액이 pH 7.1로 변했을 때, 수소이온 농도는 약 몇 배가 되는가?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 0.3배</button>
+            <button class="choice-btn" data-idx="1">② 1.3배</button>
+            <button class="choice-btn" data-idx="2">③ 2배</button>
+            <button class="choice-btn" data-idx="3">④ 10배</button>
+            <button class="choice-btn" data-idx="4">⑤ 30배</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            pH가 0.3 내려가면 [H⁺]는 10<sup>0.3</sup> = <strong>약 2배</strong>가 됩니다. 7.4 → 7.1은 0.3 차이이므로 2배입니다. pH 차이를 그대로 농도 차이로 착각해 0.3배라고 고르는 것이 가장 흔한 오답입니다. 10배가 되려면 pH가 6.4까지 내려가야 합니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 0-8</div>
+          <div class="q-text">[HCO₃⁻] 24 mEq/L, 용존 CO₂ 1.2 mmol/L일 때 헨더슨-하셀발흐 식으로 구한 pH는? (pKₐ′ = 6.1)</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 6.10</button>
+            <button class="choice-btn" data-idx="1">② 7.40</button>
+            <button class="choice-btn" data-idx="2">③ 7.70</button>
+            <button class="choice-btn" data-idx="3">④ 8.20</button>
+            <button class="choice-btn" data-idx="4">⑤ 5.10</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            비율 = 24 ÷ 1.2 = 20, log 20 = 1.30 → pH = 6.1 + 1.30 = <strong>7.40</strong>입니다. ③은 비율을 40으로 잘못 잡은 경우, ⑤는 로그를 빼 버린 경우입니다. 이 20:1 계산은 1장 산·염기 단원에서 그대로 다시 나옵니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 5. 평형·평형상수·르샤틀리에 — 반응은 멈추지 않는다</h3>
+      <p>가역반응은 정반응(왼쪽 → 오른쪽)과 역반응(오른쪽 → 왼쪽)이 동시에 일어납니다. 처음에는 정반응이 빠르지만 생성물이 늘수록 역반응도 빨라져, 언젠가 <strong>두 속도가 같아집니다</strong>. 이때 겉으로 보이는 농도 변화가 멈추는데, 이를 <strong>동적 평형</strong>이라 합니다. 분자는 계속 반응하고 있지만 들어가는 양과 나오는 양이 같아 숫자가 변하지 않는 상태입니다.</p>
+      <div class="eq">
+        aA + bB ⇌ cC + dD &nbsp;일 때 &nbsp; K = [C]<sup>c</sup>[D]<sup>d</sup> / [A]<sup>a</sup>[B]<sup>b</sup>
+        <small>K는 <strong>평형상수</strong>입니다. 순수한 고체와 액체(예: 물)는 농도가 일정하므로 식에 넣지 않습니다. K가 크면 생성물 쪽(오른쪽)에, 작으면 반응물 쪽에 치우친 평형입니다.</small>
+      </div>
+      <p>평형 상태가 아닐 때는 <strong>반응지수 Q</strong>를 계산해 K와 비교합니다. Q &lt; K면 아직 생성물이 부족하니 정반응이 진행되고, Q &gt; K면 역반응이 진행됩니다. <strong>르샤틀리에 원리</strong>는 이 비교를 말로 풀어 놓은 것입니다. "평형을 깨뜨리는 변화를 가하면, 그 변화를 줄이는 방향으로 반응이 이동한다."</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>가한 변화</th><th>이동 방향</th><th>K</th></tr></thead>
+          <tbody>
+            <tr><td>반응물 농도(분압) ↑</td><td>생성물 쪽</td><td class="c">불변</td></tr>
+            <tr><td>생성물 농도 ↑</td><td>반응물 쪽</td><td class="c">불변</td></tr>
+            <tr><td>부피 ↓ (기체 압력 ↑)</td><td>기체 몰수가 적은 쪽</td><td class="c">불변</td></tr>
+            <tr><td><strong>온도 ↑</strong></td><td><strong>흡열 방향</strong></td><td class="c"><strong>변함</strong></td></tr>
+            <tr><td>촉매·효소</td><td>이동 없음(빨리 도달)</td><td class="c">불변</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>K를 바꾸는 것은 온도뿐입니다.</strong> 농도·압력·부피·촉매는 Q를 바꿔 이동 방향만 정할 뿐, K 자체는 건드리지 못합니다. "압력을 높이면 K가 커진다", "촉매를 넣으면 생성물이 늘어난다"는 모두 오답입니다. 시험에서 평형 문제의 절반은 이 한 줄로 걸러집니다.</p>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 평형은 <strong>정지가 아니라 두 속도가 같은 상태</strong>입니다. 교란을 가하면 그 교란을 줄이는 쪽으로 이동하되, <strong>K는 온도만 바꿉니다.</strong>
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 5</div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 0-9</div>
+          <div class="q-text">반응 CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ 에서 환기가 저하되어 CO₂가 축적될 때 일어나는 일로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 평형이 왼쪽으로 이동해 pH가 올라간다.</button>
+            <button class="choice-btn" data-idx="1">② 평형상수 K가 커져 H⁺가 줄어든다.</button>
+            <button class="choice-btn" data-idx="2">③ HCO₃⁻가 소모되어 pH가 올라간다.</button>
+            <button class="choice-btn" data-idx="3">④ 평형이 오른쪽으로 이동해 H⁺가 늘고 pH가 내려간다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 촉매가 없으므로 아무 변화도 일어나지 않는다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            CO₂(반응물)가 늘면 르샤틀리에에 따라 <strong>오른쪽</strong>으로 이동해 H⁺와 HCO₃⁻가 늘고, H⁺ 증가로 <strong>pH가 내려갑니다</strong>(호흡성 산증). K는 온도가 변하지 않는 한 그대로이고(② 오답), 탄산탈수효소가 있어 반응은 즉시 진행됩니다(⑤ 오답).
+          </div>
+        </div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 0-10</div>
+          <div class="q-text">평형 반응에 촉매(효소)를 넣었을 때 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 평형이 생성물 쪽으로 이동한다.</button>
+            <button class="choice-btn" data-idx="1">② 평형상수 K가 커진다.</button>
+            <button class="choice-btn" data-idx="2">③ 평형에 더 빨리 도달하지만 평형 조성은 변하지 않는다.</button>
+            <button class="choice-btn" data-idx="3">④ 생성물의 최종 농도가 높아진다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 역반응만 느려진다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            촉매는 <strong>활성화 에너지를 낮춰</strong> 정반응과 역반응을 <strong>똑같이</strong> 빠르게 합니다. 그래서 평형에 빨리 도달할 뿐, 평형 위치(K)와 최종 조성은 변하지 않습니다. "효소를 넣으면 생성물이 더 많이 생긴다"는 생물·화학 공통의 대표 오답입니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 6. 피는 어떻게 도는가 — 심장·동맥·정맥·모세혈관</h3>
+      <p>1장 생물 파트를 읽으려면 <strong>순환 지도</strong>가 머릿속에 있어야 합니다. 심장은 펌프 두 개가 붙어 있는 구조입니다. 오른쪽 심장은 <strong>폐로</strong>, 왼쪽 심장은 <strong>온몸으로</strong> 피를 보냅니다.</p>
+      <div class="step">
+        <div class="step-label">피가 도는 순서 (한 줄로 외우기)</div>
+        <p>온몸 → <strong>대정맥</strong> → 우심방 → 우심실 → <strong>폐동맥</strong> → 폐(가스교환) → <strong>폐정맥</strong> → 좌심방 → 좌심실 → <strong>대동맥</strong> → 온몸</p>
+      </div>
+      <p>여기서 <strong>가장 많이 틀리는 부분</strong>이 동맥·정맥의 이름입니다. 이름은 <strong>피의 성질이 아니라 심장 기준</strong>으로 붙습니다. 심장에서 <strong>나가는</strong> 혈관이 동맥, 심장으로 <strong>들어오는</strong> 혈관이 정맥입니다. 그래서 <strong>폐동맥에는 산소가 적은 정맥혈</strong>이, <strong>폐정맥에는 산소가 많은 동맥혈</strong>이 흐릅니다. "동맥은 산소가 많은 피"라고 외우면 폐순환에서 바로 무너집니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>혈관</th><th>심장 기준</th><th>피의 성질</th><th>압력</th></tr></thead>
+          <tbody>
+            <tr><td>폐동맥</td><td>심장에서 나감(동맥)</td><td>산소 적음(정맥혈)</td><td>25/8 mmHg</td></tr>
+            <tr><td>폐정맥</td><td>심장으로 들어옴(정맥)</td><td>산소 많음(동맥혈)</td><td>5~8 mmHg</td></tr>
+            <tr><td>대동맥</td><td>심장에서 나감</td><td>산소 많음</td><td>120/80 mmHg</td></tr>
+            <tr><td>대정맥</td><td>심장으로 들어옴</td><td>산소 적음</td><td>낮음(중심정맥압 0~8)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>폐순환의 압력이 체순환보다 훨씬 낮은 데에는 이유가 있습니다. 폐포는 공기 주머니이고 벽이 얇아서, 모세혈관 압력이 높으면 혈장이 폐포 안으로 새어 나와 물에 잠깁니다(폐부종). 그래서 폐모세혈관 압력은 7~10 mmHg로 낮게 유지되고, 대신 혈관 저항이 낮아 같은 양의 피를 적은 압력으로 통과시킵니다.</p>
+      <p><strong>심박출량</strong>은 1분 동안 심장이 내보내는 피의 양입니다. 심박수 × 1회 박출량으로 계산합니다.</p>
+      <div class="eq">
+        심박출량 = 심박수 × 1회 박출량 = 70회/분 × 70 mL = 약 5 L/분
+        <small>안정 시 온몸의 혈액량(약 5 L)이 1분에 한 번씩 심장을 통과하는 셈입니다. 격한 운동에서는 20~25 L/분까지 올라갑니다.</small>
+      </div>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 동맥·정맥은 <strong>심장에서 나가고 들어오는 방향</strong>으로 이름 붙습니다. 폐동맥은 정맥혈, 폐정맥은 동맥혈입니다. 폐순환은 저압(25/8), 체순환은 고압(120/80).
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 6</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 0-11</div>
+          <div class="q-text">폐동맥에 대한 설명으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 산소가 많은 동맥혈을 폐로 운반한다.</button>
+            <button class="choice-btn" data-idx="1">② 심장에서 나가는 혈관이지만 산소가 적은 정맥혈이 흐른다.</button>
+            <button class="choice-btn" data-idx="2">③ 폐에서 심장으로 돌아오는 혈관이다.</button>
+            <button class="choice-btn" data-idx="3">④ 체순환의 일부이며 압력이 120/80 mmHg이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 폐포에서 산소를 받아 좌심방으로 들어간다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            폐동맥은 <strong>우심실에서 폐로 나가는</strong> 혈관이므로 이름은 동맥이지만, 실어 나르는 피는 온몸에서 산소를 쓰고 돌아온 <strong>정맥혈</strong>입니다. ③⑤는 폐정맥 설명이고, ④는 대동맥 설명입니다. "이름과 피의 성질이 반대"라는 점이 이 단원의 핵심 함정입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="0">
+          <div class="q-num">확인 0-12</div>
+          <div class="q-text">폐순환의 압력이 체순환보다 낮은 이유로 가장 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 폐모세혈관 압력이 높으면 혈장이 폐포로 새어 나오기 때문이다.</button>
+            <button class="choice-btn" data-idx="1">② 폐에서는 가스교환이 일어나지 않기 때문이다.</button>
+            <button class="choice-btn" data-idx="2">③ 폐로 가는 혈액량이 온몸의 10분의 1이기 때문이다.</button>
+            <button class="choice-btn" data-idx="3">④ 폐동맥에는 판막이 없기 때문이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 폐의 모세혈관이 온몸보다 굵기 때문이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ①</strong><br>
+            폐포 벽은 가스교환을 위해 아주 얇습니다. 압력이 높으면 압력성 여과로 혈장이 폐포 쪽으로 밀려 나와 <strong>폐부종</strong>이 생깁니다. 그래서 폐순환은 낮은 압력으로 같은 심박출량을 통과시키도록 저항이 낮게 설계되어 있습니다. ③은 틀렸습니다. 폐는 심박출량 <strong>전체</strong>를 받습니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 7. 단백질과 효소 — 접힌 사슬이 일을 한다</h3>
+      <p>단백질은 <strong>아미노산 20종</strong>이 펩타이드 결합으로 이어진 사슬입니다. 사슬은 그대로는 일을 못 하고, <strong>3차원으로 접혀야</strong> 기능이 생깁니다. 접힘은 아미노산 사이의 수소결합·이온결합·소수성 상호작용·이황화결합이 만들어 냅니다. 열이나 극단적 pH로 접힘이 풀리면 기능을 잃는데, 이것이 <strong>변성</strong>입니다.</p>
+      <p><strong>효소</strong>는 반응을 빠르게 하는 단백질 촉매입니다. 기질이 들어맞는 <strong>활성 부위</strong>가 있고, 반응의 <strong>활성화 에너지를 낮춰</strong> 반응이 더 쉽게 일어나게 합니다. 효소는 <strong>소모되지 않고</strong>, 반응의 평형 위치도 바꾸지 못합니다(기초 5 참고).</p>
+      <p>1장의 주인공인 <strong>헤모글로빈</strong>도 단백질입니다. 네 개의 사슬(α 2개 + β 2개)이 모인 <strong>4량체</strong>이고, 사슬마다 <strong>헴(heme)</strong>이라는 작은 분자가 하나씩 들어 있습니다. 헴은 철 이온(Fe²⁺)을 품은 고리 구조로, <strong>산소가 실제로 달라붙는 자리</strong>입니다. 단백질 부분(글로빈)은 헴을 감싸 안아 철이 산화되지 않게 보호하고, 산소가 붙고 떨어지는 방식을 조절합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>단백질</th><th>구조</th><th>산소와의 관계</th></tr></thead>
+          <tbody>
+            <tr><td>헤모글로빈</td><td>α₂β₂ 4량체, 헴 4개</td><td>폐에서 싣고 조직에서 내려놓는 <strong>운반 담당</strong>. 협동성으로 S자 곡선</td></tr>
+            <tr><td>미오글로빈</td><td>1량체, 헴 1개</td><td>아주 낮은 산소 분압에서도 붙잡는 <strong>저장 담당</strong>. 쌍곡선</td></tr>
+            <tr><td>시토크롬 c 산화효소</td><td>막 단백질 복합체</td><td>전자전달계 마지막에서 산소를 물로 바꾸는 효소</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 단백질은 <strong>접혀서</strong> 일하고, 효소는 활성화 에너지만 낮춥니다. 헤모글로빈은 <strong>4량체 + 헴 4개</strong>이고, 산소는 헴의 Fe²⁺에 붙습니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 7</div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 0-13</div>
+          <div class="q-text">헤모글로빈 1분자에 대한 설명으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 단량체 단백질이며 헴을 1개 가진다.</button>
+            <button class="choice-btn" data-idx="1">② 철 이온이 단백질 사슬 자체에 공유결합으로 박혀 있다.</button>
+            <button class="choice-btn" data-idx="2">③ α₂β₂ 4량체이며 산소를 최대 4분자 결합할 수 있다.</button>
+            <button class="choice-btn" data-idx="3">④ 산소는 단백질 표면의 아미노산에 직접 결합한다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 산소 대신 질소를 운반한다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            헤모글로빈은 α사슬 2개 + β사슬 2개가 모인 4량체이고, 소단위마다 헴이 하나씩 있어 산소 <strong>최대 4개</strong>를 실을 수 있습니다. ①은 미오글로빈 설명입니다. 산소는 단백질이 아니라 <strong>헴의 Fe²⁺</strong>에 배위결합합니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 0-14</div>
+          <div class="q-text">효소에 대한 설명으로 옳지 않은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 반응의 활성화 에너지를 낮춘다.</button>
+            <button class="choice-btn" data-idx="1">② 기질에 대해 특이성을 가진다.</button>
+            <button class="choice-btn" data-idx="2">③ 반응 후에도 그대로 남아 다시 촉매할 수 있다.</button>
+            <button class="choice-btn" data-idx="3">④ 평형상수 K를 크게 만들어 생성물 수율을 높인다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 온도·pH가 최적 범위를 벗어나면 활성이 떨어진다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④ (옳지 않음)</strong><br>
+            효소는 정반응과 역반응을 똑같이 빠르게 할 뿐, <strong>평형 위치와 K는 바꾸지 못합니다</strong>. 수율을 높이는 것은 평형을 이동시키는 조건(온도, 생성물 제거 등)입니다. 나머지는 모두 효소의 정상적인 성질입니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 8. 산화·환원과 산화수 — 전자를 세는 회계</h3>
+      <p><strong>산화</strong>는 전자를 잃는 것, <strong>환원</strong>은 전자를 얻는 것입니다. 전자는 그냥 사라지지 않으므로 <strong>산화와 환원은 항상 짝</strong>으로 일어납니다. 산소가 붙는 반응을 산화라고 부르는 것은 역사적인 이름이고, 본질은 전자의 이동입니다.</p>
+      <p><strong>산화수</strong>는 원자 하나가 가진 전자의 몫을 숫자로 적은 것입니다. 규칙은 다음 순서로 적용합니다.</p>
+      <div class="step">
+        <div class="step-label">산화수 규칙 (위에서부터 적용)</div>
+        <ul>
+          <li><strong>①</strong> 홑원소 물질의 산화수는 0입니다(Fe, O₂, N₂ 모두 0).</li>
+          <li><strong>②</strong> 단원자 이온의 산화수는 그 전하와 같습니다(Fe²⁺ → +2, Cl⁻ → −1).</li>
+          <li><strong>③</strong> 화합물에서 산소는 보통 −2입니다(과산화물 H₂O₂에서는 −1).</li>
+          <li><strong>④</strong> 수소는 보통 +1입니다(금속 수소화물에서는 −1).</li>
+          <li><strong>⑤</strong> 중성 화합물의 산화수 합은 0, 다원자 이온은 그 이온의 전하와 같습니다.</li>
+        </ul>
+      </div>
+      <div class="eq">
+        예: KMnO₄에서 Mn의 산화수 = ? &nbsp; K(+1) + Mn(x) + 4×O(−2) = 0 → 1 + x − 8 = 0 → <strong>x = +7</strong>
+        <small>이렇게 원소 하나의 산화수를 구하는 계산은 매년 한 문항씩 나옵니다. 합이 0(중성)인지, 이온 전하인지 확인하는 것이 첫 단계입니다.</small>
+      </div>
+      <p>1장에서 중요한 것은 <strong>철의 두 얼굴</strong>입니다. 헴의 철은 <strong>Fe²⁺</strong>(산화수 +2)일 때 산소를 결합할 수 있습니다. Fe³⁺로 산화되면(메트헤모글로빈) 산소를 붙이지 못합니다. 전자 <strong>하나</strong> 차이로 산소 운반 능력이 사라지는 것입니다. 생체에서 포도당이 산화되어 전자를 내놓고, 그 전자가 전자전달계를 거쳐 마지막에 산소를 물로 환원시키는 것이 세포 호흡의 큰 줄기입니다.</p>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 산화는 <strong>전자 잃기(산화수 ↑)</strong>, 환원은 <strong>전자 얻기(산화수 ↓)</strong>입니다. 헴의 Fe²⁺가 Fe³⁺가 되면 산소를 못 실어 나릅니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 8</div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 0-15</div>
+          <div class="q-text">Fe²⁺가 Fe³⁺로 바뀌는 변화에 대한 설명으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 전자 1개를 얻은 환원이다.</button>
+            <button class="choice-btn" data-idx="1">② 전자 2개를 잃은 산화이다.</button>
+            <button class="choice-btn" data-idx="2">③ 산화수가 변하지 않는 침전 반응이다.</button>
+            <button class="choice-btn" data-idx="3">④ 전자 1개를 잃은 산화이며, 헴에서는 산소 결합 능력을 잃는다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 양성자를 얻은 산-염기 반응이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            +2 → +3은 전자 <strong>1개</strong>를 잃은 것이므로 산화입니다. 헴의 철이 Fe³⁺가 되면 산소를 결합하지 못해(메트헤모글로빈) 조직 산소 공급이 막힙니다. 산화수를 "산소가 붙었나"로만 판단하면 ⑤처럼 헷갈리므로, <strong>전자 수로 판단</strong>하는 습관이 필요합니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 0-16</div>
+          <div class="q-text">중크롬산이온 Cr₂O₇²⁻에서 Cr의 산화수는?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① +2</button>
+            <button class="choice-btn" data-idx="1">② +3</button>
+            <button class="choice-btn" data-idx="2">③ +6</button>
+            <button class="choice-btn" data-idx="3">④ +7</button>
+            <button class="choice-btn" data-idx="4">⑤ +12</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            2x + 7×(−2) = −2 → 2x = +12 → <strong>x = +6</strong>. 마지막에 <strong>이온 전하(−2)와 같게</strong> 놓는 것이 핵심입니다. 중성 화합물처럼 0으로 놓으면 +7이 나와 ④를 고르게 됩니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 9. 배위결합과 d 오비탈 — 금속에 분자가 달라붙는 방식</h3>
+      <p>공유결합은 두 원자가 전자쌍을 <strong>하나씩</strong> 내놓아 만듭니다. <strong>배위결합</strong>은 조금 다릅니다. <strong>한쪽(리간드)이 전자쌍을 통째로 내놓고</strong>, 다른 쪽(금속 이온)이 빈 자리로 받습니다. 결과는 공유결합과 같지만, 전자쌍을 누가 냈느냐가 다릅니다.</p>
+      <div class="eq">
+        중심 금속 이온(전자쌍 받음 = 루이스 산) + 리간드(전자쌍 줌 = 루이스 염기) → 배위화합물
+        <small>헴에서는 Fe²⁺가 중심 금속, 포르피린의 질소 4개와 히스티딘·O₂가 리간드입니다. 배위수는 금속에 <strong>직접</strong> 붙은 리간드 자리의 수입니다(6이면 팔면체).</small>
+      </div>
+      <p><strong>전이 금속</strong>은 d 오비탈에 전자가 들어 있는 금속입니다. d 오비탈은 모양이 다른 <strong>5개</strong>가 한 묶음인데, 리간드가 다가오면 리간드와 정면으로 마주보는 2개(e<sub>g</sub>)는 반발로 에너지가 올라가고, 비껴 있는 3개(t<sub>2g</sub>)는 상대적으로 낮아집니다. 이렇게 다섯 개가 <strong>두 층으로 갈라지는 것</strong>을 결정장 갈라짐이라 하고, 그 간격을 <strong>Δ</strong>라 합니다.</p>
+      <ul>
+        <li><strong>Δ가 작으면</strong> — 전자가 위층으로 올라가 홀전자를 많이 남깁니다(고스핀).</li>
+        <li><strong>Δ가 크면</strong> — 전자가 아래층에 짝을 지어 홀전자가 줄어듭니다(저스핀).</li>
+      </ul>
+      <p>Fe²⁺는 d 전자가 <strong>6개</strong>입니다. 고스핀일 때는 t<sub>2g</sub>⁴ e<sub>g</sub>²로 홀전자 4개, 저스핀일 때는 t<sub>2g</sub>⁶ e<sub>g</sub>⁰로 홀전자 0개입니다. 전자가 위층에 올라가 있으면 전자 구름이 퍼져 <strong>이온 반지름이 커지고</strong>, 아래층에 모이면 <strong>작아집니다</strong>. 1장에서는 이 0.17 Å의 차이가 산소 결합의 신호로 쓰입니다.</p>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 배위결합은 <strong>리간드가 전자쌍을 다 주는</strong> 결합입니다. d 오비탈 5개가 리간드 때문에 두 층으로 갈라지고, 갈라짐이 크면 저스핀(반지름 작음)이 됩니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 9</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 0-17</div>
+          <div class="q-text">배위결합에 대한 설명으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 두 원자가 전자를 하나씩 내놓는 결합이다.</button>
+            <button class="choice-btn" data-idx="1">② 한쪽 원자(리간드)가 전자쌍을 통째로 제공해 이루어진다.</button>
+            <button class="choice-btn" data-idx="2">③ 양이온과 음이온 사이의 정전기적 인력만으로 이루어진다.</button>
+            <button class="choice-btn" data-idx="3">④ 금속 원자 사이에서만 만들어진다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 수소 원자 두 개 사이에서만 만들어진다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            배위결합의 정의 그 자체입니다. ①은 보통의 공유결합, ③은 이온결합 설명입니다. 배위결합도 완성되면 전자쌍을 공유하는 결합이므로, "전자를 주고받는 이온결합"과 구분해야 합니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 0-18</div>
+          <div class="q-text">Fe²⁺(d⁶)가 저스핀 상태가 될 때 나타나는 변화로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 홀전자 수가 4개로 늘어난다.</button>
+            <button class="choice-btn" data-idx="1">② 이온 반지름이 커진다.</button>
+            <button class="choice-btn" data-idx="2">③ 홀전자 수가 0개가 되고 이온 반지름이 작아진다.</button>
+            <button class="choice-btn" data-idx="3">④ d 전자 수가 5개로 줄어든다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 산소와 결합할 수 없게 된다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            d⁶의 저스핀은 t<sub>2g</sub>⁶ e<sub>g</sub>⁰로 <strong>홀전자 0개(반자성)</strong>이고, 전자가 낮은 층에 모여 이온 반지름이 0.78 → 0.61 Å로 <strong>작아집니다</strong>. 바로 이 수축이 포르피린 평면 안쪽으로 철을 당겨 헤모글로빈의 T→R 전환을 일으킵니다. d 전자 수(6개) 자체는 변하지 않습니다.
+          </div>
+        </div>
+      </div>
+
+      <h3>기초 10. 적정 — 아는 농도로 모르는 농도를 잰다</h3>
+      <p><strong>적정</strong>은 농도를 아는 용액(표준 용액)을 <strong>뷰렛</strong>에 담아 미지 용액에 한 방울씩 떨어뜨리며, 반응이 딱 끝나는 지점까지 쓴 부피를 재는 실험입니다. 산과 염기가 정확히 반응한 지점을 <strong>당량점</strong>이라 하고, 지시약 색이 변해 눈으로 확인한 지점을 <strong>종말점</strong>이라 합니다. 이상적으로는 둘이 같지만, 실제로는 지시약이 변하는 pH 범위 때문에 약간 어긋납니다.</p>
+      <div class="eq">
+        당량 관계: (산의 H⁺ 수) × M<sub>산</sub> × V<sub>산</sub> = (염기의 OH⁻ 수) × M<sub>염기</sub> × V<sub>염기</sub>
+        <small>H₂SO₄는 H⁺를 2개 내놓으므로 n = 2입니다. 이 n을 빼먹는 것이 계산 실수의 절반입니다.</small>
+      </div>
+      <p><strong>적정 곡선</strong>은 가로축에 넣은 염기 부피, 세로축에 pH를 놓은 그래프입니다. 처음에는 완만하게 오르다가 당량점 근처에서 거의 수직으로 치솟고, 그 뒤 다시 완만해집니다. 왜 급격할까요. 당량점 근처에서는 넣은 염기가 <strong>중화에 거의 다 쓰여</strong> 남는 산이 극히 적습니다. 그래서 한 방울만 더 넣어도 pH를 결정하는 화학종이 산에서 염기로 <strong>뒤집히기</strong> 때문입니다.</p>
+      <p><strong>지시약</strong>은 그 자체가 약산으로, 산성형과 염기성형의 색이 다릅니다. 두 형태의 비율이 1:10~10:1 사이에서 색이 변하므로 변색 범위가 대략 <strong>pKₐ ± 1</strong>입니다. 따라서 <strong>당량점 pH를 품는 범위</strong>의 지시약을 골라야 합니다. 약산을 강염기로 적정하면 당량점이 염기성(pH &gt; 7)이라 페놀프탈레인(8.2~10.0)이 맞고, 강산을 약염기로 적정하면 당량점이 산성이라 메틸오렌지(3.1~4.4)가 맞습니다.</p>
+      <div class="point">
+        <strong>한 줄 정리</strong> — 적정은 <strong>당량점까지 쓴 부피</strong>로 농도를 구하는 실험입니다. 곡선은 당량점에서 급격히 꺾이고, 지시약은 그 지점의 pH를 품는 것을 고릅니다.
+      </div>
+      <div class="mini-check">
+        <div class="mc-title">확인 문제 · 기초 10</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 0-19</div>
+          <div class="q-text">0.10 M HCl 20.0 mL를 정확히 중화하는 데 필요한 0.20 M NaOH의 부피는?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 5.0 mL</button>
+            <button class="choice-btn" data-idx="1">② 10.0 mL</button>
+            <button class="choice-btn" data-idx="2">③ 20.0 mL</button>
+            <button class="choice-btn" data-idx="3">④ 40.0 mL</button>
+            <button class="choice-btn" data-idx="4">⑤ 80.0 mL</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            HCl의 몰수 = 0.10 × 0.020 = 2.0 × 10⁻³ mol. 1:1 반응이므로 NaOH도 같은 몰수가 필요하고, 부피 = 2.0 × 10⁻³ ÷ 0.20 = <strong>0.010 L = 10.0 mL</strong>입니다. 농도가 두 배 진한 염기이므로 부피는 절반이 됩니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 0-20</div>
+          <div class="q-text">적정 곡선이 당량점 근처에서 거의 수직으로 변하는 이유로 가장 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 온도가 급격히 변하기 때문이다.</button>
+            <button class="choice-btn" data-idx="1">② 지시약이 열을 내기 때문이다.</button>
+            <button class="choice-btn" data-idx="2">③ 뷰렛 눈금을 읽는 오차 때문이다.</button>
+            <button class="choice-btn" data-idx="3">④ 소량의 염기로 pH를 결정하는 화학종이 산에서 염기로 뒤집히기 때문이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 염기의 농도가 갑자기 진해지기 때문이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            당량점 직전에는 남은 산이 아주 적고, 한 방울만 지나면 남는 염기가 pH를 지배합니다. 그 사이에서 pH를 정하는 화학종이 <strong>산 → 염기</strong>로 바뀌므로 pH가 몇 단위씩 뛰게 됩니다. 이 급격 구간이 지시약을 고르는 근거가 됩니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="point">
+        <strong>기초 10가지 정리 카드 (여기까지만 확실히 하면 본문이 읽힙니다)</strong><br>
+        ① 분압 = 비율 × 전체 압력, 체온 공기는 수증기 47 mmHg를 먼저 뺀다.<br>
+        ② 확산은 기울기가 있어야 일어나고, O₂·CO₂는 단순확산.<br>
+        ③ 몰은 개수 묶음, M은 mol/L, mEq/L은 전하까지 센 농도.<br>
+        ④ pH는 로그 눈금, 0.3 차이 = 2배, 1 차이 = 10배.<br>
+        ⑤ 평형은 정지가 아니고, K는 온도만 바꾼다.<br>
+        ⑥ 동맥·정맥은 심장 기준, 폐동맥은 정맥혈, 폐순환은 저압.<br>
+        ⑦ 단백질은 접혀서 일하고, 효소는 활성화 에너지만 낮춘다.<br>
+        ⑧ 산화는 전자 잃기, Fe²⁺ → Fe³⁺면 산소를 못 싣는다.<br>
+        ⑨ 배위결합은 리간드가 전자쌍을 다 준다, d 갈라짐이 크면 저스핀.<br>
+        ⑩ 적정은 당량점 부피로 농도를 구하고, 지시약은 당량점 pH를 품는 것.
+      </div>
+    </section>
+<section class="zoom" id="m1-bio">
       <div class="step-tag">줌인 1단계 · 생물 (동물 생리 · 중요도 S · 평균 8.0문항 중 호흡·순환축)</div>
       <h2>폐포의 가스교환과 헤모글로빈의 협동</h2>
       <p>공기 중 산소는 폐포 안쪽에서 혈관 쪽으로 <strong>단순 확산</strong>으로 건너갑니다. 펌프도, 운반체도 없습니다. 오직 <strong>양쪽의 분압 차이</strong>만으로 움직입니다. 이 한 문장이 1장 생물 파트의 뼈대이고, 뒤에 나오는 돌턴·헨리의 법칙이 그 뼈대에 붙는 살입니다.</p>
+      <h3>1-0. 먼저 그림부터 — 폐는 어떤 구조이고, 왜 피와 공기가 만나나</h3>
+      <p>숨을 들이마시면 공기는 코 → 인두 → 후두 → 기관 → 기관지 → 세기관지 순으로 들어가고, 마지막에 <strong>폐포</strong>라는 작은 공기 주머니에 도착합니다. 폐포는 포도송이처럼 수억 개가 모여 있고, 벽은 <strong>세포 한 층</strong>으로 되어 있습니다. 그 벽 바로 바깥에 모세혈관이 붙어 있어서, 공기와 피가 <strong>0.5 µm</strong>밖에 떨어지지 않은 채 마주 봅니다.</p>
+      <p>여기서 교환이 일어나는 방식이 아주 단순합니다. 폐포 쪽 공기는 산소가 많고(PO₂ 100 mmHg), 폐로 들어온 피는 산소가 적습니다(PO₂ 40 mmHg). 그래서 산소는 <strong>높은 쪽에서 낮은 쪽으로</strong>, 즉 공기에서 피로 스며 들어갑니다. 반대로 이산화탄소는 피가 45 mmHg, 공기가 40 mmHg라서 <strong>피에서 공기로</strong> 나옵니다. 두 방향이 동시에 일어나고, 둘 다 에너지를 쓰지 않는 <strong>단순확산</strong>입니다.</p>
+      <p>그런데 산소는 물에 거의 녹지 않습니다. 혈장(피의 물 부분)에 그냥 녹는 산소는 100 mmHg에서 <strong>0.3 mL/dL</strong>뿐인데, 몸이 1분에 쓰는 양은 250 mL입니다. 혈장만으로는 <strong>60배 이상 부족</strong>합니다. 그래서 적혈구 안에 <strong>헤모글로빈</strong>이라는 단백질을 넣어 두고, 산소를 화학적으로 붙잡아 실어 나릅니다. 헤모글로빈이 있으면 20 mL/dL까지 실을 수 있어 60배 차이가 메워집니다.</p>
+      <div class="point">
+        <strong>이 장을 읽는 지도</strong> — ① 산소가 폐포에서 피로 건너간다(확산·분압) → ② 헤모글로빈이 산소를 싣는다(협동성·S자 곡선) → ③ 조직에서 내려놓는다(보어 효과) → ④ 남은 CO₂를 중탄산으로 실어 온다 → ⑤ 그 과정에서 pH가 흔들리지 않게 완충한다 → ⑥ 이 모든 결합의 중심에 철 이온이 있다.
+      </div>
+
+      <h3>1-0-1. 산소운반을 '배'에 비유하면</h3>
+      <p>헤모글로빈을 산소를 실은 배, 혈장을 물길이라고 생각하면 이해가 쉽습니다. 물길(혈장)만으로는 화물이 거의 나르지 못하고, 배(헤모글로빈)가 화물의 대부분을 싣습니다. 배는 <strong>부두(폐)에서 가득 싣고, 창고(조직)에서 내립니다.</strong> 시험은 결국 세 가지를 묻습니다.</p>
+      <ul>
+        <li><strong>배에 몇 개까지 실리나</strong> — 포화도, P50, 해리 곡선의 위치.</li>
+        <li><strong>어디서 더 많이 내리나</strong> — 조직의 pH·CO₂·온도가 배를 '내리기 좋은 상태'로 만드는가.</li>
+        <li><strong>배가 고장 나면</strong> — 빈혈(배가 적음), CO 중독(짐칸을 빼앗김), 메트헤모글로빈(짐을 못 실음).</li>
+      </ul>
+      <p>이 세 질문으로 1단원의 거의 모든 문항이 만들어진다고 봐도 됩니다. 문제를 읽다가 길을 잃으면 "지금 배 이야기의 어느 부분인가"로 돌아오세요.</p>
 
       <h3>1-1. 가스교환을 결정하는 네 가지 — 확산 법칙</h3>
       <p>확산 속도는 피크의 법칙(Fick's law)을 따릅니다. 확산량 V ∝ (A × ΔP × S) / (d × √MW). 시험에서는 식을 그대로 쓰기보다 <strong>“무엇이 커지면 교환이 빨라지고 무엇이 커지면 느려지는가”</strong>로 물어봅니다.</p>
@@ -810,7 +1438,14 @@
       </div>
       <p><strong>심박출량 수치:</strong> 심박출량 CO = 심박수 HR × 1회 박출량 SV ≒ 70회/분 × 70 mL = <strong>약 5 L/분</strong>입니다. 격한 운동에서는 20~25 L/분까지 올라가고, 이때 폐포–모세혈관 평형 시간이 0.25초까지 짧아집니다.</p>
 
-      <h3>1-3. 헤모글로빈 4량체 — T 상태와 R 상태</h3>
+            <h3>1-2-1. 헤모글로빈을 눈으로 그려 보기</h3>
+      <p>적혈구 하나에는 헤모글로빈 분자가 약 <strong>2억 7천만 개</strong> 들어 있습니다. 한 분자가 산소 4개를 실으니 적혈구 하나가 약 10억 개의 산소를 나릅니다. 이 숫자가 감이 안 오면 그냥 "적혈구 하나가 산소 수십억 개를 나르는 아주 작은 배"라고 기억하면 됩니다.</p>
+      <p>헤모글로빈은 <strong>α 사슬 2개 + β 사슬 2개</strong>가 짝을 이룬 4량체입니다. 사슬 하나하나가 헴을 하나씩 품고 있으므로, 산소가 붙는 자리는 분자당 <strong>네 곳</strong>입니다. 중요한 것은 이 네 자리가 <strong>서로 독립적이지 않다</strong>는 점입니다. 한 자리에 산소가 붙으면 나머지 자리의 문이 열려 다음 산소가 훨씬 쉽게 들어갑니다. 이것이 <strong>양성 협동성</strong>이고, 그래서 곡선이 S자가 됩니다.</p>
+      <p><strong>포화도</strong>는 "네 자리 중 몇 퍼센트가 산소로 찼는가"입니다. 100 mmHg에서 97~98%, 40 mmHg에서 약 75%입니다. 이 말은 폐를 떠날 때 거의 가득 실었는데(98%) 조직을 지나며 75%까지 내려놓았다는 뜻이고, <strong>한 번 왕복에 약 23%p를 실제로 배달</strong>했다는 계산이 됩니다. 이 23%p가 뒤에 나오는 동정맥 차 계산의 뿌리입니다.</p>
+      <div class="point">
+        <strong>왜 협동성이 이득인가</strong> — 협동성이 없어 직선형 곡선이라면, 폐(100 mmHg)에서 100%를 채우려면 아주 높은 분압이 필요하고, 조직(40 mmHg)에서는 조금밖에 못 내려놓습니다. S자 곡선은 <strong>높은 곳에서는 거의 만땅, 낮은 곳에서는 급하게 하차</strong>를 가능하게 해서, 좁은 분압 범위 안에서 많은 양을 실었다 내렸다 할 수 있게 합니다.
+      </div>
+<h3>1-3. 헤모글로빈 4량체 — T 상태와 R 상태</h3>
       <p>헤모글로빈은 <strong>α 소단위 2개 + β 소단위 2개(α₂β₂)</strong>가 짝지은 4량체이고, 소단위마다 헴(Fe²⁺–포르피린)이 하나씩 들어 있습니다. 즉 한 분자가 O₂를 <strong>최대 4개</strong> 실을 수 있습니다.</p>
       <div class="step">
         <div class="step-label">O₂가 하나씩 붙을 때 벌어지는 일 (협동성의 단계별 기작)</div>
@@ -834,7 +1469,29 @@
         </table>
       </div>
 
-      <h3>1-4. P50과 해리 곡선 읽는 법</h3>
+            <h3>1-3-1. 해리 곡선을 처음 보는 사람을 위한 축 읽기</h3>
+      <p>해리 곡선(산소해리곡선)은 그림이 낯설어서 어렵게 느껴지지만, 축만 알면 단순합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>축</th><th>무엇을 뜻하나</th><th>이 장의 기준값</th></tr></thead>
+          <tbody>
+            <tr><td>가로축</td><td>혈액 주변의 <strong>산소 분압</strong>(PO₂, mmHg)</td><td>폐포 100 · 안정 시 조직 40 · 운동 중 조직 20</td></tr>
+            <tr><td>세로축</td><td>헤모글로빈의 <strong>산소 포화도</strong>(%)</td><td>0~100%</td></tr>
+            <tr><td>곡선 위의 점</td><td>"이 분압에서 산소를 몇 % 실었나"</td><td>(100, 98%) · (40, 75%) · (26.6, 50%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>그래서 곡선을 <strong>오른쪽으로 옮긴다</strong>는 것은 같은 산소 분압에서 포화도가 <strong>더 낮아진다</strong>는 뜻입니다. 즉 "산소를 더 잘 놓아준다"입니다. 반대로 <strong>왼쪽으로 옮긴다</strong>는 같은 분압에서 포화도가 <strong>더 높아진다</strong>, 즉 "산소를 더 붙잡는다"입니다. 이 방향 감각 하나가 곡선 문제의 절반입니다.</p>
+      <div class="step">
+        <div class="step-label">곡선 문제를 푸는 3단계 (어떤 조건이 나와도 이 순서)</div>
+        <ul>
+          <li><strong>① 조건을 확인한다</strong> — pH, PCO₂, 온도, 2,3-BPG, Hb 종류(F/A), CO 유무.</li>
+          <li><strong>② 그 조건이 친화도를 올리는가, 내리는가</strong>를 판단한다. 조직처럼 산성·고CO₂·고온이면 <strong>내린다</strong>. 폐처럼 알칼리·저CO₂·저온이면 <strong>올린다</strong>.</li>
+          <li><strong>③ 친화도가 내려가면 곡선은 우측(P50↑), 올라가면 좌측(P50↓)</strong>으로 적는다. 답을 쓸 때는 반드시 "같은 PO₂에서 포화도가 어떻게 되는가"로 한 번 더 확인한다.</li>
+        </ul>
+      </div>
+      <p><strong>2,3-BPG</strong>는 적혈구 안에서 해당과정의 중간산물로 만들어지는 작은 인산 화합물입니다. 헤모글로빈 중심 공동에 결합해 T 상태를 붙잡아 산소를 놓게 만듭니다. 고지대에 오래 있거나 만성 빈혈처럼 산소가 부족한 상태에서는 2,3-BPG가 늘어 조직 쪽 산소 공급을 돕습니다. 반대로 수혈용 저장혈액에서는 2,3-BPG가 줄어들어, 수혈 직후 산소 전달이 일시적으로 떨어질 수 있습니다.</p>
+<h3>1-4. P50과 해리 곡선 읽는 법</h3>
       <p><strong>P50은 헤모글로빈이 50% 포화되는 산소 분압</strong>입니다. 친화도의 지표이며, <strong>P50이 커지면 친화도가 낮아져 O₂를 더 잘 놓아주고(우측 이동), P50이 작아지면 친화도가 높아져 O₂를 더 붙잡습니다(좌측 이동)</strong>. 이 방향 하나만 확실히 잡으면 곡선 문제의 절반이 풀립니다.</p>
       <div class="tbl-wrap">
         <table>
@@ -920,12 +1577,102 @@
           <li><strong>확산 변수 매칭</strong> — 폐기종(면적 A↓)과 폐섬유화(두께 d↑)를 같은 “확산 장애”로 묶고 <strong>어느 변수가 변했는지</strong>를 고르게 합니다. 고산(ΔP↓)과 운동(통과시간↓)도 같은 틀에서 비교됩니다.</li>
         </ul>
       </div>
+          <div class="mini-check">
+        <div class="mc-title">개념 확인 · 1단계 생물 (폐포 가스교환 · 헤모글로빈 · CO₂ 수송)</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 1-1</div>
+          <div class="q-text">혈장에 녹아 있는 산소만으로는 조직의 산소 요구를 채울 수 없다. 그 이유를 가장 정확히 설명한 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 혈장에는 산소가 전혀 녹지 않기 때문이다.</button>
+            <button class="choice-btn" data-idx="1">② 산소의 물에 대한 용해도가 낮아 100 mmHg에서도 0.3 mL/dL 정도만 녹기 때문이다.</button>
+            <button class="choice-btn" data-idx="2">③ 혈장의 pH가 낮아 산소가 모두 H⁺로 바뀌기 때문이다.</button>
+            <button class="choice-btn" data-idx="3">④ 혈장은 산소를 화학적으로 결합하는 단백질을 가지고 있기 때문이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 폐포의 산소 분압이 혈장보다 낮기 때문이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            산소는 물에 잘 녹지 않아 동맥혈 기준 용존량이 약 0.3 mL/dL이고, 이는 전체 산소 함량의 1.5% 정도입니다. 나머지 98.5%를 헤모글로빈이 나릅니다. ①은 "전혀"가 틀렸고, ④는 헤모글로빈이 혈장이 아니라 <strong>적혈구 안</strong>에 있다는 점이 틀렸습니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 1-2</div>
+          <div class="q-text">심박출량이 5 L/분에서 15 L/분으로 늘었을 때, 폐모세혈관을 지나는 시간은? (안정 시 0.75초)</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 2.25초</button>
+            <button class="choice-btn" data-idx="1">② 0.75초</button>
+            <button class="choice-btn" data-idx="2">③ 0.50초</button>
+            <button class="choice-btn" data-idx="3">④ 0.25초</button>
+            <button class="choice-btn" data-idx="4">⑤ 0.15초</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            심박출량이 3배가 되면 같은 혈관을 3배 빠르게 지나므로 통과 시간은 1/3인 <strong>0.25초</strong>가 됩니다. 평형 도달에 필요한 시간도 약 0.25초이므로 <strong>겨우 유지</strong>되는 것이지, 여유가 남는 것은 아닙니다. 이 "3배 여유"가 운동 시에도 동맥혈 산소 포화도가 거의 떨어지지 않는 이유로 출제됩니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="0">
+          <div class="q-num">확인 1-3</div>
+          <div class="q-text">pH가 낮아지고 PCO₂가 높아지며 온도가 오르는 조직 모세혈관에서 헤모글로빈의 산소해리곡선은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 우측으로 이동해 같은 PO₂에서 포화도가 낮아진다.</button>
+            <button class="choice-btn" data-idx="1">② 우측으로 이동해 같은 PO₂에서 포화도가 높아진다.</button>
+            <button class="choice-btn" data-idx="2">③ 좌측으로 이동해 산소를 더 붙잡는다.</button>
+            <button class="choice-btn" data-idx="3">④ 이동하지 않고 P50만 변하지 않는다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 곡선의 모양이 S자에서 직선으로 바뀐다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ①</strong><br>
+            세 조건 모두 친화도를 <strong>낮추는</strong> 방향이라 곡선은 우측으로 갑니다. 우측 이동은 같은 PO₂에서 포화도가 <strong>낮아지는</strong> 것이므로(더 많이 내려놓음), ②는 방향과 결과를 뒤섞은 대표 오답입니다. 곡선의 S자 모양 자체는 유지됩니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="4">
+          <div class="q-num">확인 1-4</div>
+          <div class="q-text">CO₂ 운반에 대한 설명으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 대부분이 혈장에 단순 용해된 상태로 운반된다.</button>
+            <button class="choice-btn" data-idx="1">② 탈산소 헤모글로빈은 산소화 헤모글로빈보다 CO₂를 덜 결합한다.</button>
+            <button class="choice-btn" data-idx="2">③ 카바미노헤모글로빈은 전체의 약 70%를 차지한다.</button>
+            <button class="choice-btn" data-idx="3">④ 중탄산이온 생성은 혈장의 탄산탈수효소가 주로 촉매한다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 적혈구의 탄산탈수효소가 만든 HCO₃⁻가 혈장으로 나가고 Cl⁻가 적혈구로 들어온다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ⑤</strong><br>
+            염화물 이동(chloride shift)의 정의입니다. 비율은 <strong>중탄산 70% &gt; 카바미노 23% &gt; 용존 7%</strong>이고, 탄산탈수효소는 <strong>적혈구 안</strong>에 풍부합니다. 탈산소 헤모글로빈이 CO₂를 <strong>더 잘</strong> 결합하므로 ②도 반대입니다.
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="zoom" id="m1-gas">
       <div class="step-tag">줌인 2단계 · 일반화학 (기체·용액 · 중요도 S · 평균 3.0문항)</div>
       <h2>돌턴의 분압 법칙과 헨리의 법칙</h2>
       <p>폐포의 PO₂ 100 mmHg는 어디서 나온 숫자일까요. 대기 760 mmHg에 산소 비율 21%를 곱하면 159인데, 폐포에서는 100으로 떨어집니다. 그 사이를 설명하는 것이 <strong>돌턴의 분압 법칙</strong>(혼합 기체), <strong>수증기압 보정</strong>(습윤 공기), <strong>폐포가스식</strong>, 그리고 <strong>헨리의 법칙</strong>(기체의 용해)입니다.</p>
+      <h3>2-0. 폐포의 100 mmHg가 만들어지는 순서 (한 장면으로 따라가기)</h3>
+      <p>숫자가 여기저기 흩어져 있으면 외울 것이 많아 보입니다. 하지만 폐포 산소 분압 100 mmHg는 <strong>네 단계의 뺄셈과 곱셈</strong>으로만 만들어집니다. 순서대로 따라가면 됩니다.</p>
+      <div class="step">
+        <div class="step-label">대기 760 → 폐포 100 (4단계)</div>
+        <ul>
+          <li><strong>① 대기압 760 mmHg</strong> — 해수면 기준. 산소 비율 21%이므로 건조 공기의 산소 분압은 0.21 × 760 = <strong>160 mmHg</strong>.</li>
+          <li><strong>② 수증기 47 mmHg를 뺀다</strong> — 체온 37℃에서 기도 점막의 물이 증발해 공기를 포화시킵니다. 다른 기체가 나눠 가질 압력은 760 − 47 = 713 mmHg. 산소는 0.21 × 713 = <strong>150 mmHg</strong>.</li>
+          <li><strong>③ 이산화탄소가 자리를 차지한다</strong> — 폐포에는 몸에서 나온 CO₂가 40 mmHg 있습니다. 폐포가스식에서는 호흡교환율 R(0.8)로 나눠 40 ÷ 0.8 = 50 mmHg만큼을 뺍니다. 150 − 50 = <strong>100 mmHg</strong>.</li>
+          <li><strong>④ 그 100 mmHg가 동맥혈로 넘어간다</strong> — 폐정맥·동맥혈 PO₂는 95~100 mmHg가 됩니다(완전 평형에 약간 못 미쳐 95 안팎).</li>
+        </ul>
+      </div>
+      <p><strong>몰분율</strong>은 "전체 입자 중 그 기체가 몇 %인가"를 0~1 사이 소수로 쓴 것입니다. 공기 중 산소의 몰분율은 0.21이고, 모든 기체의 몰분율 합은 1입니다. 분압 = 몰분율 × 전체 압력이므로, 몰분율을 구하는 문제는 결국 <strong>몰수를 세는 문제</strong>로 바뀝니다. 혼합 기체에서 "O₂ 0.2 mol + N₂ 0.3 mol"이라고 주어지면, O₂ 몰분율은 0.2/0.5 = 0.4입니다.</p>
+      <p><strong>이상기체 상태방정식 PV = nRT</strong>는 기체의 압력·부피·온도·몰수를 한 줄로 묶는 식입니다. 실제 기체는 분자 사이 인력이 있어 이 식에서 조금 벗어나지만, <strong>저압·고온</strong>에서는 거의 맞습니다. 시험 문제는 대부분 이 근사가 통하는 조건을 줍니다. 주의할 것은 <strong>온도는 반드시 절대온도 K</strong>라는 점입니다(℃ + 273).</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>단위</th><th>환산</th><th>어디에 쓰나</th></tr></thead>
+          <tbody>
+            <tr><td>1 atm</td><td>760 mmHg = 101.3 kPa</td><td>기체 문제의 기준</td></tr>
+            <tr><td>1 kPa</td><td>7.50 mmHg</td><td>기상 자료·기압계</td></tr>
+            <tr><td>1 hPa</td><td>0.750 mmHg</td><td>일기예보 기압(1,013 hPa)</td></tr>
+            <tr><td>R</td><td>0.08206 L·atm/(mol·K) = 62.36 L·mmHg/(mol·K)</td><td>단위에 맞는 R을 골라야 함</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="point">
+        <strong>단위를 섞지 않는 요령</strong> — 문제에 kPa가 나오면 <strong>전부 mmHg로 바꿔 계산</strong>하는 편이 안전합니다. R도 62.36을 쓰면 되고, 답을 낼 때만 요구 단위로 되돌리면 됩니다. 중간에 atm과 mmHg를 섞으면 760배 오차가 납니다.
+      </div>
 
       <h3>2-1. 단위부터 통일한다</h3>
       <div class="eq">
@@ -1022,11 +1769,93 @@
           <li><strong>고압 산소 치료의 원리</strong> — 3 atm 순수 O₂에서 용존 O₂가 약 6 mL/dL로 늘어나 헤모글로빈 없이도 조직 산소 공급이 가능하다는 계산·서술이 나옵니다.</li>
         </ul>
       </div>
+          <div class="mini-check">
+        <div class="mc-title">개념 확인 · 2단계 기체·용액 (돌턴 · 헨리 · 폐포가스식)</div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 2-1</div>
+          <div class="q-text">37℃에서 기도 점막을 지난 공기의 산소 분압이 약 150 mmHg인 이유로 가장 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 산소의 21%가 점막에서 흡수되기 때문이다.</button>
+            <button class="choice-btn" data-idx="1">② 온도가 높아져 기체 전체 압력이 760 mmHg보다 커지기 때문이다.</button>
+            <button class="choice-btn" data-idx="2">③ 수증기가 47 mmHg를 차지해 남은 713 mmHg의 21%가 산소 몫이 되기 때문이다.</button>
+            <button class="choice-btn" data-idx="3">④ 이산화탄소가 40 mmHg를 차지하기 때문이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 산소의 몰분율이 0.21에서 0.15로 줄기 때문이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            수증기압 47 mmHg를 먼저 빼고 남은 압력에 산소 몰분율 0.21을 곱합니다: (760 − 47) × 0.21 = 149.7. 몰분율은 그대로이고 <strong>전체 압력에서 수증기 몫을 뺀 것</strong>이 핵심입니다. CO₂ 40 mmHg는 폐포 안에서 빠지는 몫이지 기도에서 빠지는 몫이 아닙니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 2-2</div>
+          <div class="q-text">25℃, 760 mmHg에서 물 위로 포집한 어떤 기체 500 mL의 건조 기체 분압은? (25℃ 수증기압 24 mmHg)</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 24 mmHg</button>
+            <button class="choice-btn" data-idx="1">② 736 mmHg</button>
+            <button class="choice-btn" data-idx="2">③ 760 mmHg</button>
+            <button class="choice-btn" data-idx="3">④ 784 mmHg</button>
+            <button class="choice-btn" data-idx="4">⑤ 380 mmHg</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            용기 안 전체 압력 760 mmHg는 <strong>건조 기체 + 수증기</strong>의 합입니다. 따라서 건조 기체 분압 = 760 − 24 = <strong>736 mmHg</strong>. ④처럼 더하는 실수, ③처럼 보정을 생략하는 실수가 단골입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="0">
+          <div class="q-num">확인 2-3</div>
+          <div class="q-text">헨리의 법칙에 대한 설명으로 옳지 않은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 온도가 오르면 기체의 용해도가 커진다.</button>
+            <button class="choice-btn" data-idx="1">② 용해도는 그 기체의 분압에 비례한다.</button>
+            <button class="choice-btn" data-idx="2">③ 같은 분압에서 CO₂가 O₂보다 잘 녹는다.</button>
+            <button class="choice-btn" data-idx="3">④ 잠수 시 수심이 깊어지면 혈액에 질소가 더 많이 녹는다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 탄산음료를 따뜻하게 두면 기체가 빠져나온다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ① (옳지 않음)</strong><br>
+            기체의 용해도는 온도가 오르면 <strong>작아집니다</strong>. 끓는 물에서 기포가 올라오는 것이 그 증거입니다. ④는 수심 30 m에서 전체 압력이 4 atm이 되어 질소 분압이 0.79×4 = 3.16 atm으로 커지기 때문에 맞는 설명입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 2-4</div>
+          <div class="q-text">해수면에서 흡입 산소 비율을 1.0(순수 산소)으로 높였을 때 폐포 산소 분압(P<sub>A</sub>O₂)은? (PCO₂ 40, R 0.8)</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 약 50 mmHg</button>
+            <button class="choice-btn" data-idx="1">② 약 100 mmHg</button>
+            <button class="choice-btn" data-idx="2">③ 약 150 mmHg</button>
+            <button class="choice-btn" data-idx="3">④ 약 663 mmHg</button>
+            <button class="choice-btn" data-idx="4">⑤ 약 760 mmHg</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            P<sub>A</sub>O₂ = (760 − 47) × 1.0 − 40/0.8 = 713 − 50 = <strong>663 mmHg</strong>. ③은 같은 식에 0.21을 넣은 값(공기 호흡 시의 150)입니다. 이 계산이 고압 산소 치료에서 용존 산소가 크게 늘어나는 이유의 출발점입니다.
+          </div>
+        </div>
+      </div>
     </section>
     <section class="zoom" id="m1-eq">
       <div class="step-tag">줌인 3단계 · 일반화학 (화학 평형 · 중요도 A · 평균 2.0문항)</div>
       <h2>혈액 속 탄산 평형과 르샤틀리에 원리</h2>
       <p>혈액의 pH가 흔들리지 않는 첫 번째 이유는 <strong>CO₂가 물과 만나 만드는 평형</strong>이 즉시 반응하기 때문입니다. 반응은 세 단계로 이어지고, 어느 쪽으로든 밀리면 pH가 따라 움직입니다.</p>
+      <h3>3-0. 왜 이산화탄소가 '산'인가</h3>
+      <p>CO₂는 그 자체로는 H⁺를 내놓지 않습니다. 그런데 물에 녹으면 <strong>탄산(H₂CO₃)</strong>이 되고, 탄산이 H⁺를 내놓기 때문에 결과적으로 <strong>산처럼</strong> 작동합니다. 몸에서 이 반응은 적혈구의 <strong>탄산탈수효소</strong>가 초당 수백만 번씩 촉매하기 때문에 거의 즉시 일어납니다.</p>
+      <div class="eq">
+        CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻
+        <small>왼쪽(CO₂)은 <strong>폐의 환기</strong>가 조절하고, 오른쪽(H⁺·HCO₃⁻)은 <strong>콩팥의 배설·재흡수</strong>가 조절합니다. 그래서 이 평형은 '양쪽 끝에 손잡이가 두 개 달린' 계입니다.</small>
+      </div>
+      <p>이 구조 때문에 <strong>호흡은 pH를 즉시 바꾸고, 콩팥은 며칠에 걸쳐 바꿉니다.</strong> 숨을 몇 초만 빨리 쉬어도 CO₂가 빠져나가 pH가 오르고(호흡성 알칼리증), 숨을 참으면 CO₂가 쌓여 pH가 내려갑니다(호흡성 산증). 반면 콩팥이 HCO₃⁻를 재흡수하거나 H⁺를 내보내는 조절은 시간이 걸립니다. 그래서 급성 상황은 폐가, 만성 보상은 콩팥이 담당한다고 정리합니다.</p>
+      <div class="step">
+        <div class="step-label">과호흡이 알칼리증이 되는 과정 (3단계로 말로 풀기)</div>
+        <ul>
+          <li><strong>①</strong> 불안해서 숨이 빨라진다 → 폐에서 CO₂가 평소보다 많이 나간다.</li>
+          <li><strong>②</strong> 혈중 PCO₂가 40 → 30으로 떨어진다. 반응물이 줄었으니 평형이 <strong>왼쪽</strong>으로 밀린다.</li>
+          <li><strong>③</strong> H⁺와 HCO₃⁻가 줄어 pH가 <strong>올라간다</strong>. 이것이 호흡성 알칼리증이고, 보상은 콩팥이 HCO₃⁻를 내보내는 쪽(수일 소요)입니다.</li>
+        </ul>
+      </div>
+      <p>이 장에서 평형을 배우는 이유는 결국 <strong>"무엇을 넣거나 빼면 pH가 어느 쪽으로 가는가"</strong>를 스스로 말할 수 있게 되기 위해서입니다. 반응식을 외우는 것이 아니라, <strong>CO₂·H⁺·HCO₃⁻ 세 개의 장부</strong>를 머릿속에 두고 하나가 늘면 나머지가 어떻게 되는지 따져 보는 연습을 하세요.</p>
+      <div class="point">
+        <strong>장부 읽는 법</strong> — CO₂가 늘면 → H⁺ 늘고 HCO₃⁻도 늘지만, pH를 결정하는 것은 H⁺이므로 <strong>pH는 내려간다</strong>. HCO₃⁻를 잃으면(설사) → 평형이 오른쪽으로 가 H⁺가 늘어 <strong>pH 내려간다</strong>. H⁺를 잃으면(구토) → 왼쪽으로 가 <strong>pH 올라간다</strong>. 이 세 줄이 산증·알칼리증 문제의 뼈대입니다.
+      </div>
       <div class="eq">
         CO₂(g) ⇌ CO₂(aq) + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻
         <small>왼쪽 끝 CO₂는 <strong>폐의 환기</strong>가, 오른쪽 끝 H⁺·HCO₃⁻는 <strong>콩팥의 배설·재흡수</strong>가 조절합니다. 37℃에서 겉보기 pKₐ₁ ≈ 6.1, pKₐ₂ ≈ 10.3.</small>
@@ -1093,12 +1922,95 @@
           <li><strong>음이온 차 계산</strong> — Na·Cl·HCO₃⁻를 주고 AG를 계산해 <strong>정상 AG(설사) vs 증가 AG(케톤산·젖산·요독)</strong>를 가르게 합니다.</li>
         </ul>
       </div>
+          <div class="mini-check">
+        <div class="mc-title">개념 확인 · 3단계 화학 평형 (탄산 평형 · 르샤틀리에)</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 3-1</div>
+          <div class="q-text">구토로 위산(HCl)이 많이 소실된 환자에서 나타나는 변화로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① H⁺가 늘어 pH가 내려가고 호흡성 산증이 된다.</button>
+            <button class="choice-btn" data-idx="1">② H⁺가 줄어 탄산 평형이 왼쪽으로 이동하고 pH가 올라간다.</button>
+            <button class="choice-btn" data-idx="2">③ CO₂가 축적되어 평형이 오른쪽으로 이동한다.</button>
+            <button class="choice-btn" data-idx="3">④ 평형상수 K가 커져 pH가 내려간다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 콩팥이 HCO₃⁻를 배설해 pH를 더 올린다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            H⁺가 소실되면 H⁺ + HCO₃⁻ ⇌ H₂CO₃ ⇌ CO₂ + H₂O 반응이 <strong>왼쪽</strong>으로 밀려 CO₂ 쪽으로 가고, 남는 HCO₃⁻가 상대적으로 많아져 pH가 <strong>올라갑니다</strong>(대사성 알칼리증). 보상은 폐가 환기를 줄여 CO₂를 붙잡는 쪽이고, 콩팥은 오히려 HCO₃⁻ 배설을 늘려 pH를 낮추는 방향으로 작동합니다(⑤ 반대).
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 3-2</div>
+          <div class="q-text">다음 중 평형상수 K를 실제로 변화시키는 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 반응물의 농도를 높인다.</button>
+            <button class="choice-btn" data-idx="1">② 용기의 부피를 줄여 압력을 높인다.</button>
+            <button class="choice-btn" data-idx="2">③ 촉매를 넣는다.</button>
+            <button class="choice-btn" data-idx="3">④ 온도를 높인다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 생성물을 계속 제거한다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            K는 <strong>온도만의 함수</strong>입니다. 농도·압력·부피·촉매·생성물 제거는 모두 <strong>Q를 바꿔 이동 방향</strong>을 정할 뿐 K는 건드리지 못합니다. 온도를 바꾸면 흡열·발열 방향에 따라 K 자체가 커지거나 작아집니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 3-3</div>
+          <div class="q-text">pH 7.30, PCO₂ 30 mmHg, [HCO₃⁻] 15 mEq/L인 환자의 해석으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 호흡성 산증이며 콩팥이 HCO₃⁻를 재흡수해 보상한다.</button>
+            <button class="choice-btn" data-idx="1">② 호흡성 알칼리증이며 폐가 환기를 줄여 보상한다.</button>
+            <button class="choice-btn" data-idx="2">③ 대사성 산증이며 폐가 과호흡(PCO₂↓)으로 보상한다.</button>
+            <button class="choice-btn" data-idx="3">④ 대사성 알칼리증이며 폐가 환기를 늘려 보상한다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 정상 pH 범위이며 보상이 필요 없다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            pH 7.30은 산증이고, pH와 <strong>같은 방향</strong>(감소)으로 움직인 것이 HCO₃⁻(24 → 15)이므로 일차 원인은 <strong>대사성</strong>입니다. PCO₂ 30은 pH를 올리려는 폐의 보상(과호흡)입니다. 판별 순서는 ① pH → ② PCO₂·HCO₃⁻ 중 pH와 같은 방향으로 변한 것 → ③ 나머지는 보상입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="0">
+          <div class="q-num">확인 3-4</div>
+          <div class="q-text">Na⁺ 140, Cl⁻ 100, HCO₃⁻ 20 mEq/L일 때 음이온 차(AG)와 그 해석으로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 20 mEq/L로 정상보다 커, 측정되지 않는 산이 쌓인 대사성 산증을 시사한다.</button>
+            <button class="choice-btn" data-idx="1">② 8 mEq/L로 정상이며 설사형 산증을 시사한다.</button>
+            <button class="choice-btn" data-idx="2">③ 12 mEq/L로 정상이며 원인을 알 수 없다.</button>
+            <button class="choice-btn" data-idx="3">④ 40 mEq/L로 너무 높아 계산 오류이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 음이온 차는 산증과 무관하다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ①</strong><br>
+            AG = Na⁺ − (Cl⁻ + HCO₃⁻) = 140 − (100 + 20) = <strong>20 mEq/L</strong>로 정상(8~16)보다 큽니다. 젖산·케톤·요독처럼 측정되지 않는 산이 쌓이면 AG가 커지고, HCO₃⁻가 직접 빠지는 설사는 Cl⁻가 그 자리를 채워 <strong>AG가 정상</strong>입니다.
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="zoom" id="m1-acid">
       <div class="step-tag">줌인 4단계 · 일반화학 (산과 염기 · 중요도 S · 평균 3.0문항)</div>
       <h2>완충 용액과 헨더슨-하셀발흐 식</h2>
       <p>혈액이 pH 7.4를 지키는 두 번째 이유는 <strong>완충 용액</strong>입니다. 완충 용액은 <strong>약산과 그 짝염기가 함께 녹아 있는 용액</strong>으로, 강산을 넣으면 짝염기가, 강염기를 넣으면 약산이 즉시 받아내 pH 변화를 작게 만듭니다.</p>
+      <h3>4-0. 산·염기·pH를 처음 잡는 사람을 위한 정리</h3>
+      <p><strong>산</strong>은 H⁺(양성자)를 내놓는 물질, <strong>염기</strong>는 H⁺를 받는 물질입니다(브뢴스테드-로우리 정의). HCl은 물에서 H⁺와 Cl⁻로 <strong>거의 100%</strong> 나뉘므로 <strong>강산</strong>, CH₃COOH(식초의 성분)는 일부만 나뉘고 대부분 분자로 남으므로 <strong>약산</strong>입니다. 몸속의 산은 거의 다 약산입니다. 탄산(pKₐ 6.1), 인산(pKₐ 7.2), 젖산(pKₐ 3.9) 모두 일부만 이온화합니다.</p>
+      <div class="eq">
+        약산 HA ⇌ H⁺ + A⁻ &nbsp;·&nbsp; K<sub>a</sub> = [H⁺][A⁻] / [HA] &nbsp;·&nbsp; pK<sub>a</sub> = −log K<sub>a</sub>
+        <small>Kₐ가 크면 강한 산, pKₐ가 작으면 강한 산입니다. pKₐ는 "이 산이 H⁺를 얼마나 붙잡고 있는가"의 지표이고, <strong>pKₐ가 낮을수록 H⁺를 잘 놓습니다</strong>.</small>
+      </div>
+      <p>pH 눈금을 몸의 여러 곳에 견주어 보면 감이 잡힙니다. 위산은 pH 1.5~3.5로 아주 강한 산이고, 혈액은 7.35~7.45로 약알칼리, 췌액은 8 정도입니다. <strong>혈액의 pH 범위가 이렇게 좁은 것</strong>이 1장의 출발점입니다. 7.35 아래로 내려가면 산증, 7.45 위로 올라가면 알칼리증이라 부릅니다.</p>
+      <div class="step">
+        <div class="step-label">약산 용액의 pH를 구하는 법 (근사식의 원리)</div>
+        <ul>
+          <li><strong>①</strong> HA가 x만큼 이온화했다고 두면 [H⁺] = [A⁻] = x, [HA] = C − x.</li>
+          <li><strong>②</strong> Kₐ = x² / (C − x). 약산은 x가 C에 비해 아주 작으므로 C − x ≈ C로 근사.</li>
+          <li><strong>③</strong> x = √(Kₐ × C). 이 근사는 <strong>이온화율이 5% 미만</strong>일 때 씁니다.</li>
+          <li><strong>④</strong> 0.1 M 아세트산(Kₐ 1.8×10⁻⁵)이면 x = √(1.8×10⁻⁶) = 1.3×10⁻³ M → pH 2.87. 같은 농도의 HCl(pH 1.0)보다 훨씬 약한 산입니다.</li>
+        </ul>
+      </div>
+      <p><strong>완충 용액</strong>은 약산과 그 짝염기(A⁻)를 <strong>둘 다 넣어 둔</strong> 용액입니다. 강산이 들어오면 짝염기 A⁻가 H⁺를 받아 HA로 변하고, 강염기가 들어오면 HA가 H⁺를 내주어 OH⁻를 중화합니다. 어느 쪽이 들어와도 <strong>이미 둘 다 있으므로</strong> 큰 pH 변화 없이 흡수됩니다. 혈액에서는 H₂CO₃(약산)와 HCO₃⁻(짝염기)가 이 역할을 합니다.</p>
+      <div class="point">
+        <strong>완충이 되는 조건</strong> — ① 약산과 짝염기가 함께 있어야 하고, ② 두 농도가 비슷해야(비율 1:10~10:1) 하고, ③ 넣는 산·염기의 양이 완충 용량보다 적어야 합니다. 이 세 조건 중 하나라도 무너지면 pH는 급격히 흔들립니다.
+      </div>
 
       <h3>4-1. 산·염기의 정의와 세기</h3>
       <ul>
@@ -1135,7 +2047,35 @@
         </ul>
       </div>
 
-      <h3>4-3. 완충 용량 — 언제 최대이고 언제 무너지나</h3>
+            <h3>4-2-1. 로그 계산이 약한 사람을 위한 실전 요령</h3>
+      <p>헨더슨-하셀발흐 식은 결국 <strong>로그 하나</strong>를 계산하는 문제입니다. 시험에서는 계산기를 쓰지 않으므로, 다음 세 가지만 몸에 붙이면 됩니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>비율 [A⁻]/[HA]</th><th class="c">log</th><th>pH = pKₐ + log</th></tr></thead>
+          <tbody>
+            <tr><td>1 : 1</td><td class="c">0</td><td>pH = pKₐ</td></tr>
+            <tr><td>2 : 1</td><td class="c">+0.30</td><td>pKₐ + 0.30</td></tr>
+            <tr><td>1 : 2</td><td class="c">−0.30</td><td>pKₐ − 0.30</td></tr>
+            <tr><td>10 : 1</td><td class="c">+1</td><td>pKₐ + 1</td></tr>
+            <tr><td>1 : 10</td><td class="c">−1</td><td>pKₐ − 1</td></tr>
+            <tr><td>20 : 1</td><td class="c">+1.30</td><td>pKₐ + 1.30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>보기 값이 7.40, 7.23, 7.10처럼 <strong>0.1 단위로 흩어져 있으면</strong> 정확한 로그값을 몰라도 됩니다. "비율이 20보다 작으면 7.40보다 낮다", "10보다 작으면 7.10보다 높다"처럼 <strong>구간으로 걸러</strong> 답을 고르면 됩니다.</p>
+      <div class="step">
+        <div class="step-label">헨더슨-하셀발흐 식의 세 가지 얼굴 (같은 식, 쓰임이 다름)</div>
+        <ul>
+          <li><strong>① pH 구하기</strong> — pH = 6.1 + log([HCO₃⁻] / (0.03 × PCO₂)). 혈액가스 표를 해석할 때.</li>
+          <li><strong>② 필요한 짝염기 비율 구하기</strong> — [A⁻]/[HA] = 10<sup>(pH − pKₐ)</sup>. 목표 pH의 완충 용액을 설계할 때.</li>
+          <li><strong>③ pKₐ 구하기</strong> — pKₐ = pH − log([A⁻]/[HA]). 적정 곡선의 반당량점에서 pKₐ를 읽을 때.</li>
+        </ul>
+      </div>
+      <p><strong>그런데 왜 pKₐ 6.1인 탄산이 pH 7.4에서 완충을 할까요.</strong> 원리상 완충 효율은 pKₐ와 pH가 같을 때 최대입니다. 6.1과 7.4는 1.3 차이라 효율은 최대가 아닙니다. 그런데도 탄산계가 혈액 완충의 절반 이상을 담당하는 이유는 <strong>CO₂와 HCO₃⁻를 각각 폐와 콩팥이 따로 조절하는 '열린 계'</strong>이기 때문입니다. 비율 20:1을 몸이 계속 유지·조정할 수 있으므로, 닫힌 계의 인산 완충계(pKₐ 6.8)보다 실질 용량이 훨씬 큽니다.</p>
+      <div class="point">
+        <strong>20:1을 외우는 이유</strong> — pH 7.40 = 6.1 + 1.30이고 log 20 = 1.30입니다. 즉 정상 혈액은 "HCO₃⁻가 용존 CO₂의 20배"인 상태입니다. 시험은 이 관계를 이용해 <strong>PCO₂만 바꿔 pH를 계산</strong>시키거나, <strong>pH 변화로 PCO₂ 변화를 역산</strong>시킵니다.
+      </div>
+<h3>4-3. 완충 용량 — 언제 최대이고 언제 무너지나</h3>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>조건</th><th>완충 능력</th><th>이유</th></tr></thead>
@@ -1190,12 +2130,101 @@
           <li><strong>완충 범위 밖</strong> — pH가 pKₐ에서 1 이상 떨어진 완충계를 제시하고 “완충 능력이 크다”고 서술한 선지를 찾게 합니다.</li>
         </ul>
       </div>
+          <div class="mini-check">
+        <div class="mc-title">개념 확인 · 4단계 산과 염기 (완충 · 헨더슨-하셀발흐)</div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 4-1</div>
+          <div class="q-text">0.10 M 약산 HA(pKₐ 4.74)와 0.10 M 짝염기 A⁻를 같은 부피로 섞은 완충 용액의 pH는?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 1.00</button>
+            <button class="choice-btn" data-idx="1">② 4.44</button>
+            <button class="choice-btn" data-idx="2">③ 4.74</button>
+            <button class="choice-btn" data-idx="3">④ 5.04</button>
+            <button class="choice-btn" data-idx="4">⑤ 7.00</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③</strong><br>
+            [A⁻] = [HA]이므로 비율이 1이고 log 1 = 0입니다. 따라서 pH = pKₐ = <strong>4.74</strong>. 이 점이 완충 용량이 최대인 지점이고, 적정 곡선에서는 <strong>반당량점</strong>에 해당합니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 4-2</div>
+          <div class="q-text">완충 용액 1 L에 0.10 mol의 HA와 0.10 mol의 A⁻가 들어 있다. 여기에 0.02 mol의 NaOH를 넣었을 때 HA와 A⁻의 몰수는?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① HA 0.12, A⁻ 0.08</button>
+            <button class="choice-btn" data-idx="1">② HA 0.08, A⁻ 0.12</button>
+            <button class="choice-btn" data-idx="2">③ HA 0.10, A⁻ 0.10</button>
+            <button class="choice-btn" data-idx="3">④ HA 0.02, A⁻ 0.18</button>
+            <button class="choice-btn" data-idx="4">⑤ HA 0.18, A⁻ 0.02</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            넣은 OH⁻는 <strong>HA를 소모해 A⁻를 만듭니다</strong>(HA + OH⁻ → A⁻ + H₂O). 따라서 HA는 0.10 − 0.02 = <strong>0.08</strong>, A⁻는 0.10 + 0.02 = <strong>0.12</strong>. 강산을 넣을 때와 장부 방향이 반대이므로, 문제를 읽을 때 "무엇이 무엇으로 바뀌는가"를 먼저 쓰는 습관이 필요합니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 4-3</div>
+          <div class="q-text">완충 용액을 물로 10배 희석했을 때 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① pH가 1 단위 내려간다.</button>
+            <button class="choice-btn" data-idx="1">② pH가 1 단위 올라간다.</button>
+            <button class="choice-btn" data-idx="2">③ pH는 그대로이고 완충 용량도 그대로다.</button>
+            <button class="choice-btn" data-idx="3">④ pH는 거의 그대로이나 완충 용량은 줄어든다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 두 화학종이 모두 사라져 완충 작용이 없어진다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            HA와 A⁻가 <strong>같은 비율로</strong> 묽어지므로 헨더슨-하셀발흐 식의 비율이 유지되어 pH는 거의 변하지 않습니다. 그러나 절대량이 줄어 <strong>완충 용량</strong>은 감소합니다. "희석하면 pH가 7에 가까워진다"는 강산·강염기 용액에는 맞지만 완충 용액에는 틀린 문장입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="0">
+          <div class="q-num">확인 4-4</div>
+          <div class="q-text">혈장 [HCO₃⁻] 14 mEq/L, PCO₂ 30 mmHg일 때 pH와 해석으로 옳은 것은? (pKₐ′ 6.1)</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 약 7.30 — 대사성 산증, 폐의 과호흡이 보상 중</button>
+            <button class="choice-btn" data-idx="1">② 약 7.30 — 호흡성 산증, 콩팥이 보상 중</button>
+            <button class="choice-btn" data-idx="2">③ 약 7.50 — 호흡성 알칼리증</button>
+            <button class="choice-btn" data-idx="3">④ 약 7.10 — 대사성 알칼리증</button>
+            <button class="choice-btn" data-idx="4">⑤ 약 7.40 — 정상</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ①</strong><br>
+            분모 = 0.03 × 30 = 0.9, 비율 = 14/0.9 = 15.6, log 15.6 = 1.19 → pH = 6.1 + 1.19 = <strong>7.29 ≈ 7.30</strong>. 산증이고, pH와 같은 방향(감소)으로 크게 움직인 것이 [HCO₃⁻](정상 24 → 14)이므로 <strong>대사성 산증</strong>이며, PCO₂ 30은 폐가 과호흡으로 CO₂를 내보내 pH를 올리려는 <strong>보상</strong>입니다. 계산으로 pH를 구한 뒤에도 <strong>어느 값이 일차 변화인지</strong>를 따로 판정해야 해석이 완성됩니다.
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="zoom" id="m1-heme">
       <div class="step-tag">줌인 5단계 · 일반화학 (배위 화합물 · 중요도 B · 평균 1.0문항)</div>
       <h2>헤모글로빈 헴 속 Fe²⁺와 일산화탄소 중독</h2>
       <p>지금까지 본 산소 운반의 모든 장면 — S자 곡선, 보어 효과, CO 중독 — 은 <strong>철 이온 하나의 전자 배치</strong>에서 출발합니다. 이 소단원은 배위화합물 단원이면서 동시에 1장 생물의 마지막 퍼즐입니다.</p>
+      <h3>5-0. 원자·전자·오비탈부터 — 배위화학이 낯선 사람을 위한 최소한의 배경</h3>
+      <p>배위화합물 단원이 어렵게 느껴지는 이유는 대부분 <strong>원자 구조 이야기가 생략</strong>되어 있기 때문입니다. 여기서 필요한 만큼만 깔고 갑니다.</p>
+      <div class="step">
+        <div class="step-label">원자에서 전자가 사는 방식</div>
+        <ul>
+          <li><strong>①</strong> 원자는 양성자(+)와 중성자로 된 핵, 그 둘레를 도는 <strong>전자(−)</strong>로 되어 있습니다. 화학 반응은 거의 전부 <strong>가장 바깥 전자</strong>의 이동입니다.</li>
+          <li><strong>②</strong> 전자는 아무 데나 있는 것이 아니라 <strong>오비탈</strong>이라는 자리에 들어갑니다. 오비탈은 "전자가 있을 확률이 높은 공간의 모양"입니다.</li>
+          <li><strong>③</strong> 전이 금속은 <strong>d 오비탈</strong>에 전자가 들어 있는 금속입니다. d 오비탈은 모양이 다른 <strong>5개</strong>가 한 묶음으로 존재합니다(Fe, Cu, Zn, Mn 등).</li>
+          <li><strong>④</strong> 이 5개는 원래 에너지가 같지만, 리간드가 다가오면 <strong>두 층으로 갈라집니다</strong>. 리간드와 정면으로 마주보는 2개(e<sub>g</sub>)는 반발로 올라가고, 비껴 있는 3개(t<sub>2g</sub>)는 내려갑니다. 이 간격이 <strong>Δ(결정장 갈라짐)</strong>입니다.</li>
+        </ul>
+      </div>
+      <p><strong>전자 배치를 읽는 법</strong> — Fe의 원자 번호는 26이고, 중성 원자는 전자 26개를 가집니다. Fe²⁺는 전자 2개를 잃은 상태라 <strong>24개</strong>가 되고, 이 중 d 오비탈에 <strong>6개</strong>가 남습니다. 그래서 "Fe²⁺는 d⁶"이라고 씁니다. Fe³⁺는 d⁵입니다. 이 숫자 하나로 홀전자 수, 자기적 성질, 이온 반지름이 모두 결정됩니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>이온</th><th>d 전자 수</th><th>고스핀일 때</th><th>저스핀일 때</th></tr></thead>
+          <tbody>
+            <tr><td>Fe²⁺</td><td class="c">6</td><td>t<sub>2g</sub>⁴ e<sub>g</sub>², 홀전자 4</td><td>t<sub>2g</sub>⁶ e<sub>g</sub>⁰, 홀전자 0</td></tr>
+            <tr><td>Fe³⁺</td><td class="c">5</td><td>t<sub>2g</sub>³ e<sub>g</sub>², 홀전자 5</td><td>t<sub>2g</sub>⁵ e<sub>g</sub>⁰, 홀전자 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>리간드</strong>는 금속에 전자쌍을 주는 분자·이온입니다. 리간드마다 전자를 끌어당기는 힘이 달라서, 강한 리간드(CN⁻, CO)는 Δ를 크게 벌려 저스핀을 만들고, 약한 리간드(H₂O, Cl⁻)는 Δ를 작게 해 고스핀을 만듭니다. 이 순서를 <strong>분광화학적 서열</strong>이라 합니다.</p>
+      <p><strong>색이 나는 이유</strong>도 같은 원리입니다. 갈라진 두 층 사이의 에너지 차이 Δ에 해당하는 빛을 흡수하고, 흡수되지 않은 빛(보색)이 눈에 들어옵니다. 헴이 붉은색인 것, 황산구리 수용액이 파란색인 것 모두 d 전자의 층 사이 이동(d–d 전이)입니다. d⁰(Sc³⁺)이나 d¹⁰(Zn²⁺)은 이동할 전자가 없거나 자리가 없어 <strong>무색</strong>입니다.</p>
+      <div class="point">
+        <strong>왜 철이 산소를 붙잡을 수 있나</strong> — Fe²⁺는 d 전자가 채워지지 않은 빈자리가 있어 리간드의 전자쌍을 받을 수 있습니다(루이스 산). 산소 분자는 전자쌍을 내놓을 수 있는 쪽(루이스 염기)이라 배위결합이 만들어집니다. 즉 "철이 산소를 좋아한다"가 아니라, <strong>전자쌍을 주고받을 수 있는 구조</strong>라서 결합합니다.
+      </div>
 
       <h3>5-1. 배위화합물의 기본 언어</h3>
       <ul>
@@ -1275,12 +2304,87 @@
           <li><strong>단골 함정</strong> — “헴 중심 금속은 Fe³⁺”, “포르피린은 한자리 리간드”, “CO는 해리 곡선을 우측으로”, “CO가 O₂보다 약하게 결합해 쉽게 밀려난다” — 네 문장 모두 오답입니다.</li>
         </ul>
       </div>
+          <div class="mini-check">
+        <div class="mc-title">개념 확인 · 5단계 배위화합물 (헴 Fe²⁺ · 스핀 상태 · CO)</div>
+        <div class="q-item" data-ans="2">
+          <div class="q-num">확인 5-1</div>
+          <div class="q-text">정상 헤모글로빈의 헴에 대한 설명으로 옳지 않은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 중심 금속은 Fe²⁺이고 d 전자 6개를 가진다.</button>
+            <button class="choice-btn" data-idx="1">② 포르피린은 네 자리 리간드로 작동한다.</button>
+            <button class="choice-btn" data-idx="2">③ 산소가 결합하지 않은 상태에서도 항상 6배위 팔면체이다.</button>
+            <button class="choice-btn" data-idx="3">④ 산소가 결합하면 6배위가 된다.</button>
+            <button class="choice-btn" data-idx="4">⑤ Fe³⁺로 산화되면 산소를 결합하지 못한다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ③ (옳지 않음)</strong><br>
+            탈산소 헤모글로빈은 근위 히스티딘 1자리 + 포르피린 4자리 = <strong>5배위</strong>이고, 산소가 결합할 때 여섯 번째 자리가 채워져 6배위가 됩니다. "항상 6배위"는 대표 오답입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 5-2</div>
+          <div class="q-text">O₂가 헴에 결합할 때 일어나는 변화의 순서로 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 저스핀 → 고스핀 → 반지름 증가 → T 상태</button>
+            <button class="choice-btn" data-idx="1">② 고스핀 → 저스핀 → 반지름 감소 → 평면 안쪽 이동 → R 상태</button>
+            <button class="choice-btn" data-idx="2">③ 고스핀 → 저스핀 → 반지름 증가 → 평면 밖 이동 → T 상태</button>
+            <button class="choice-btn" data-idx="3">④ Fe²⁺ → Fe³⁺ 산화 → 산소 결합 불가</button>
+            <button class="choice-btn" data-idx="4">⑤ 리간드 교체 없이 곡선만 좌측으로 이동</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            산소가 결합하면 강한 장 리간드가 되어 Δ가 커지고 <strong>고스핀 → 저스핀</strong>으로 바뀝니다. 이온 반지름이 0.78 → 0.61 Å로 줄어 철이 포르피린 평면 <strong>안쪽</strong>으로 당겨지고, 그 힘이 F8 히스티딘을 끌어 염다리를 끊어 <strong>R 상태</strong>로 전환됩니다. 이 연쇄가 협동성과 S자 곡선의 구조적 원인입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 5-3</div>
+          <div class="q-text">CN⁻ 중독에서 동맥혈 산소 분압과 포화도가 정상인데도 조직이 질식하는 이유로 가장 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 헴의 Fe²⁺에 결합해 산소 운반을 막기 때문이다.</button>
+            <button class="choice-btn" data-idx="1">② 헤모글로빈을 분해해 빈혈을 일으키기 때문이다.</button>
+            <button class="choice-btn" data-idx="2">③ 해리 곡선을 우측으로 이동시켜 산소를 빨리 내놓기 때문이다.</button>
+            <button class="choice-btn" data-idx="3">④ 시토크롬 c 산화효소의 Fe³⁺에 결합해 전자전달계를 차단하기 때문이다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 폐포의 확산 면적을 줄이기 때문이다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            CN⁻는 헴이 아니라 <strong>시토크롬 c 산화효소</strong>에 결합해 세포가 산소를 이용하는 마지막 단계를 막습니다. 그래서 혈액에는 산소가 충분한데 세포가 못 쓰는 <strong>조직독성 저산소증</strong>이 됩니다. ①은 CO의 기전이고, CO는 해리 곡선을 <strong>좌측</strong>으로 옮깁니다(③은 방향도 반대).
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="zoom" id="m1-titr">
       <div class="step-tag">줌인 6단계 · 일반화학 실험 (적정 곡선 · 중요도 B · 평균 1.0문항)</div>
       <h2>약산(HA)을 강염기(NaOH)로 적정할 때 4지점</h2>
       <p>적정은 농도를 아는 용액(표준 용액)을 뷰렛으로 떨어뜨려 <strong>당량점</strong>까지 넣은 부피로 미지 농도를 구하는 실험입니다. 당량점(화학량론적 점)과 <strong>종말점</strong>(지시약 색이 변한 점)은 다르며, 지시약은 이 둘을 최대한 가깝게 만드는 장치입니다.</p>
+      <h3>6-0. 적정을 한 번도 해 본 적 없는 사람을 위한 실험 그림</h3>
+      <p>적정은 <strong>농도를 아는 용액으로 농도를 모르는 용액을 재는</strong> 방법입니다. 실험대 위 그림은 이렇습니다. 삼각플라스크에 미지 농도의 산을 일정 부피 넣고 지시약을 두세 방울 떨어뜨립니다. 그 위에 <strong>뷰렛</strong>이라는 가는 눈금관을 세우고, 표준 염기 용액을 채웁니다. 콕을 조금씩 열어 한 방울씩 떨어뜨리다가 플라스크의 색이 <strong>한 방울에 확 변하는 순간</strong>을 잡습니다. 그때까지 쓴 부피를 눈금에서 읽습니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>용어</th><th>뜻</th><th>시험에서의 포인트</th></tr></thead>
+          <tbody>
+            <tr><td>표준 용액</td><td>농도를 정확히 아는 용액</td><td>농도가 부정확하면 전체 계산이 틀어짐</td></tr>
+            <tr><td>당량점</td><td>산과 염기가 화학량론적으로 정확히 반응한 점</td><td>계산으로만 알 수 있음</td></tr>
+            <tr><td>종말점</td><td>지시약 색이 변한 점</td><td>눈으로 확인하는 값, 당량점과 다름</td></tr>
+            <tr><td>뷰렛 눈금</td><td>0.05 mL까지 읽음</td><td>"0.1 mL까지 읽는다"는 선지는 오답</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>왜 곡선이 S자를 거꾸로 세운 모양인가.</strong> 가로축은 넣은 염기 부피, 세로축은 pH입니다. 초기에는 약산이라 pH가 2~3에서 시작하고, 완충 구간에서는 넣어도 pH가 조금씩만 오릅니다. 당량점 근처에서는 남은 산이 거의 없어져 한 방울에 pH가 3~4 단위 뛰고, 지나면 과량의 OH⁻가 pH를 정해 다시 완만해집니다. 이 <strong>급격 구간의 위치</strong>가 지시약을 고르는 기준입니다.</p>
+      <div class="step">
+        <div class="step-label">적정 계산 4단계 (어떤 문제든 이 순서)</div>
+        <ul>
+          <li><strong>①</strong> 산의 몰수 = M × V(L). H₂SO₄처럼 H⁺가 2개면 여기에 2를 곱한다.</li>
+          <li><strong>②</strong> 반응 비율(1:1, 1:2)로 필요한 염기의 몰수를 구한다.</li>
+          <li><strong>③</strong> 염기 부피 = 몰수 ÷ 염기 농도.</li>
+          <li><strong>④</strong> 단위를 mL로 되돌리고, 유효숫자와 단위를 확인한다.</li>
+        </ul>
+      </div>
+      <p><strong>당량점의 pH는 왜 7이 아닌가.</strong> 당량점에서 용액에 남는 것은 원래의 약산이 아니라 <strong>그 짝염기 A⁻</strong>입니다. A⁻는 물에서 염기로 작동(A⁻ + H₂O ⇌ HA + OH⁻)하므로 용액이 염기성이 됩니다. 강산–강염기만 당량점이 정확히 7이고, 약산–강염기는 7보다 높고, 약염기–강산은 7보다 낮습니다.</p>
+      <div class="point">
+        <strong>실험 문제 단골 유의점</strong> — ① 뷰렛은 표준 용액으로 2~3회 헹군 뒤 채운다. ② 콕 아래 공기 방울을 제거한다. ③ 플라스크를 흔들며 천천히 떨어뜨리고, 당량점 근처에서는 반 방울씩 넣는다. ④ 지시약은 2~3방울만(많이 넣으면 그 자체가 pH를 바꾼다). ⑤ 눈금은 눈높이에서 읽는다(시차).
+      </div>
       <div class="eq">
         당량 관계: n<sub>산</sub> × M<sub>산</sub> × V<sub>산</sub> = n<sub>염기</sub> × M<sub>염기</sub> × V<sub>염기</sub>
         <small>n은 산·염기 1분자당 H⁺·OH⁻의 개수입니다. H₂SO₄는 n=2, Ca(OH)₂는 n=2. V는 L로 통일합니다.</small>
@@ -1356,6 +2460,54 @@
           <li><strong>H₂A 곡선</strong> — 완만한 단이 두 개인 곡선을 주고 “첫 당량점의 pH는 pKₐ₁이다”라고 쓴 선지를 찾게 합니다(정답은 <strong>양쪽성 이온</strong>이라 (pKₐ₁+pKₐ₂)/2).</li>
           <li><strong>실험 유의점</strong> — 뷰렛 눈금은 <strong>0.05 mL까지</strong> 읽고, 공기 방울 제거·세척·표준용액 농도 보정이 필요하며, <strong>당량점과 종말점은 다르다</strong>는 서술이 자주 나옵니다.</li>
         </ul>
+      </div>
+          <div class="mini-check">
+        <div class="mc-title">개념 확인 · 6단계 적정 (곡선 · 지시약 · 계산)</div>
+        <div class="q-item" data-ans="1">
+          <div class="q-num">확인 6-1</div>
+          <div class="q-text">0.050 M H₂SO₄ 20.0 mL를 중화하는 데 필요한 0.10 M NaOH의 부피는?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① 5.0 mL</button>
+            <button class="choice-btn" data-idx="1">② 20.0 mL</button>
+            <button class="choice-btn" data-idx="2">③ 10.0 mL</button>
+            <button class="choice-btn" data-idx="3">④ 40.0 mL</button>
+            <button class="choice-btn" data-idx="4">⑤ 80.0 mL</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ②</strong><br>
+            H₂SO₄는 H⁺를 2개 내놓으므로 H⁺ 몰수 = 0.050 × 0.020 × 2 = 2.0 × 10⁻³ mol. 필요한 NaOH 몰수도 2.0 × 10⁻³ mol이고, 부피 = 2.0 × 10⁻³ ÷ 0.10 = 0.020 L = <strong>20.0 mL</strong>. n = 2를 빼먹으면 10.0 mL(③)가 되어 딱 절반으로 틀립니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="3">
+          <div class="q-num">확인 6-2</div>
+          <div class="q-text">0.10 M NH₃(약염기)를 0.10 M HCl로 적정할 때 당량점의 pH와 알맞은 지시약은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① pH 7.00, 브로모티몰블루</button>
+            <button class="choice-btn" data-idx="1">② pH 8.7, 페놀프탈레인</button>
+            <button class="choice-btn" data-idx="2">③ pH 9.3, 페놀프탈레인</button>
+            <button class="choice-btn" data-idx="3">④ pH 5.3, 메틸오렌지</button>
+            <button class="choice-btn" data-idx="4">⑤ pH 2.0, 메틸오렌지</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ④</strong><br>
+            약염기를 강산으로 적정하면 당량점에서 <strong>짝산 NH₄⁺</strong>만 남아 산성(pH 약 5.3)이 됩니다. 따라서 변색 범위 3.1~4.4의 <strong>메틸오렌지</strong>가 맞습니다. 약산–강염기에서 페놀프탈레인을 고르는 것과 정확히 대칭입니다.
+          </div>
+        </div>
+        <div class="q-item" data-ans="0">
+          <div class="q-num">확인 6-3</div>
+          <div class="q-text">다량체 산 H₂A를 NaOH로 적정할 때 첫 당량점의 pH로 가장 옳은 것은?</div>
+          <div class="choices">
+            <button class="choice-btn" data-idx="0">① (pKₐ₁ + pKₐ₂) / 2 에 가깝다.</button>
+            <button class="choice-btn" data-idx="1">② pKₐ₁과 정확히 같다.</button>
+            <button class="choice-btn" data-idx="2">③ 항상 7.00이다.</button>
+            <button class="choice-btn" data-idx="3">④ pKₐ₂와 정확히 같다.</button>
+            <button class="choice-btn" data-idx="4">⑤ 0.1 M 농도와 같다.</button>
+          </div>
+          <div class="q-exp">
+            <strong>정답 ①</strong><br>
+            첫 당량점에 남는 것은 <strong>양쪽성 이온 HA⁻</strong>입니다. HA⁻는 산으로도 염기로도 작동하므로 pH ≈ (pKₐ₁ + pKₐ₂)/2가 됩니다. 탄산(6.1·10.3)이라면 약 8.2로 염기성입니다. 반당량점에서 pH = pKₐ인 것과 헷갈리지 않아야 합니다.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1448,6 +2600,605 @@
         </div>
       </div>
     </div>
+
+        <section class="zoom print-only-wrap" id="m1-worksheet">
+      <div class="step-tag">1장 문제집 · 인쇄해서 종이로 푸는 30문항</div>
+      <h2>1장 개념확인 문제 (30문항)</h2>
+      <p>앞에서 읽은 내용을 <strong>종이에서 한 번 더</strong> 확인하는 문제입니다. 화면에서 선택지를 누르면 정답이 표시되지만 해설은 나오지 않습니다. <strong>해설은 이 페이지 맨 아래 ‘정답 및 해설’</strong>에 모아 두었으니, 먼저 끝까지 풀고 나서 넘겨 보세요. 인쇄할 때는 문제지만 나오고 해설은 뒤에 따로 붙습니다.</p>
+      <div class="point">
+        <strong>푸는 순서</strong> — ① 문제 1~30을 시간 제한 없이 푼다. ② 채점은 맨 아래 답안으로 한다. ③ 틀린 문항의 해설을 읽고, 해설에 적힌 <strong>본문 위치(단계 번호)</strong>로 돌아가 다시 읽는다. ④ 다음 날 같은 문제를 다시 풀어 2회 연속 만점이 되면 그 단원은 넘어간다.
+      </div>
+
+      <h3>1단계 · 생물 (폐포 가스교환 · 헤모글로빈 · CO₂ 수송)</h3>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문제 1</div>
+        <div class="q-text">폐기종과 폐섬유화가 모두 저산소혈증을 일으킨다. 두 질환에서 확산을 떨어뜨리는 변수를 바르게 짝지은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 폐기종 — 막 두께 증가 / 폐섬유화 — 면적 감소</button>
+          <button class="choice-btn" data-idx="1">② 폐기종 — 분압 차 감소 / 폐섬유화 — 용해도 감소</button>
+          <button class="choice-btn" data-idx="2">③ 폐기종 — 면적 감소 / 폐섬유화 — 막 두께 증가</button>
+          <button class="choice-btn" data-idx="3">④ 폐기종 — 막 두께 증가 / 폐섬유화 — 분자량 증가</button>
+          <button class="choice-btn" data-idx="4">⑤ 폐기종 — 용해도 증가 / 폐섬유화 — 면적 증가</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문제 2</div>
+        <div class="q-text">안정 시 폐모세혈관 통과 시간은 0.75초, 평형 도달 시간은 0.25초이다. 격한 운동으로 심박출량이 3배가 될 때 나타나는 변화로 가장 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 통과 시간이 2.25초가 되어 평형에 여유가 생긴다.</button>
+          <button class="choice-btn" data-idx="1">② 통과 시간이 0.25초로 줄어 평형은 겨우 유지된다.</button>
+          <button class="choice-btn" data-idx="2">③ 통과 시간은 그대로이고 평형 도달 시간이 길어진다.</button>
+          <button class="choice-btn" data-idx="3">④ 통과 시간이 0.05초가 되어 평형에 도달하지 못한다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 심박출량과 무관하게 동맥혈 포화도는 항상 100%이다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문제 3</div>
+        <div class="q-text">태아 헤모글로빈(HbF)에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① α₂β₂ 구조이며 성인 Hb와 같은 P50을 가진다.</button>
+          <button class="choice-btn" data-idx="1">② 해리 곡선이 우측으로 이동해 조직에 산소를 더 잘 내려놓는다.</button>
+          <button class="choice-btn" data-idx="2">③ 2,3-BPG와 강하게 결합해 산소 친화도가 낮다.</button>
+          <button class="choice-btn" data-idx="3">④ α₂γ₂ 구조이며 P50이 약 20 mmHg로 모체 혈액에서 산소를 받아온다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 단량체이며 쌍곡선의 해리 곡선을 보인다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문제 4</div>
+        <div class="q-text">보어 효과와 할데인 효과에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 보어 효과 — 조직의 CO₂·H⁺가 헤모글로빈의 O₂ 방출을 돕는다.</button>
+          <button class="choice-btn" data-idx="1">② 보어 효과 — 폐에서 O₂ 결합이 CO₂ 배출을 돕는다.</button>
+          <button class="choice-btn" data-idx="2">③ 할데인 효과 — 조직의 H⁺가 O₂ 방출을 돕는다.</button>
+          <button class="choice-btn" data-idx="3">④ 할데인 효과 — CO₂가 헴의 Fe²⁺에 직접 결합한다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 두 효과는 같은 현상의 다른 이름이다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문제 5</div>
+        <div class="q-text">Hb 15 g/dL, 동맥혈 포화도 98%, 정맥혈 포화도 70%, 심박출량 5 L/분일 때 분당 조직 산소 전달량은? (Hb 1 g당 1.34 mL, 혈장 용존은 무시)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 약 140 mL/분</button>
+          <button class="choice-btn" data-idx="1">② 약 280 mL/분</button>
+          <button class="choice-btn" data-idx="2">③ 약 500 mL/분</button>
+          <button class="choice-btn" data-idx="3">④ 약 1,000 mL/분</button>
+          <button class="choice-btn" data-idx="4">⑤ 약 2,000 mL/분</button>
+        </div>
+      </div>
+
+      <h3>2단계 · 기체·용액 (돌턴 · 헨리 · 폐포가스식)</h3>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문제 6</div>
+        <div class="q-text">O₂ 0.40 mol과 N₂ 0.60 mol을 5.0 L 용기에 넣고 27℃로 유지했다. O₂의 분압은 약 얼마인가?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 0.40 atm (약 300 mmHg)</button>
+          <button class="choice-btn" data-idx="1">② 1.00 atm (약 760 mmHg)</button>
+          <button class="choice-btn" data-idx="2">③ 1.48 atm (약 1,120 mmHg)</button>
+          <button class="choice-btn" data-idx="3">④ 1.97 atm (약 1,500 mmHg)</button>
+          <button class="choice-btn" data-idx="4">⑤ 4.92 atm (약 3,740 mmHg)</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문제 7</div>
+        <div class="q-text">37℃, 740 mmHg에서 물 위로 산소 500 mL를 포집했다. 건조 산소의 몰수는 약 얼마인가? (37℃ 수증기압 47 mmHg)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 4.5 mmol</button>
+          <button class="choice-btn" data-idx="1">② 9.0 mmol</button>
+          <button class="choice-btn" data-idx="2">③ 18 mmol</button>
+          <button class="choice-btn" data-idx="3">④ 36 mmol</button>
+          <button class="choice-btn" data-idx="4">⑤ 180 mmol</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문제 8</div>
+        <div class="q-text">해발 5,000 m(대기압 405 mmHg)에서 PCO₂ 30 mmHg, R 0.8일 때 폐포 산소 분압(P<sub>A</sub>O₂)은 약 얼마인가?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 약 10 mmHg</button>
+          <button class="choice-btn" data-idx="1">② 약 38 mmHg</button>
+          <button class="choice-btn" data-idx="2">③ 약 75 mmHg</button>
+          <button class="choice-btn" data-idx="3">④ 약 100 mmHg</button>
+          <button class="choice-btn" data-idx="4">⑤ 약 150 mmHg</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="4">
+        <div class="q-num">문제 9</div>
+        <div class="q-text">37℃에서 혈장 1 dL에 산소가 녹는 양은 분압 1 mmHg당 0.003 mL이다. 3 atm의 순수 산소를 호흡할 때 혈장에 녹는 산소량은 약 얼마인가? (수증기압 47 mmHg)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 0.3 mL/dL</button>
+          <button class="choice-btn" data-idx="1">② 1.5 mL/dL</button>
+          <button class="choice-btn" data-idx="2">③ 3.0 mL/dL</button>
+          <button class="choice-btn" data-idx="3">④ 4.5 mL/dL</button>
+          <button class="choice-btn" data-idx="4">⑤ 6.7 mL/dL</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문제 10</div>
+        <div class="q-text">수심 40 m(절대압 5 atm)까지 잠수했을 때 폐에 들어가는 질소의 분압은? (공기 중 질소 79%)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 0.79 atm</button>
+          <button class="choice-btn" data-idx="1">② 1.00 atm</button>
+          <button class="choice-btn" data-idx="2">③ 3.16 atm</button>
+          <button class="choice-btn" data-idx="3">④ 3.95 atm</button>
+          <button class="choice-btn" data-idx="4">⑤ 5.00 atm</button>
+        </div>
+      </div>
+
+      <h3>3단계 · 화학 평형 (탄산 평형 · 르샤틀리에)</h3>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문제 11</div>
+        <div class="q-text">pH 7.25, PCO₂ 25 mmHg, [HCO₃⁻] 11 mEq/L인 환자에 대한 해석으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 호흡성 산증이며 콩팥이 HCO₃⁻를 재흡수해 보상한다.</button>
+          <button class="choice-btn" data-idx="1">② 호흡성 알칼리증이며 콩팥이 HCO₃⁻를 배설해 보상한다.</button>
+          <button class="choice-btn" data-idx="2">③ 대사성 산증이며 폐가 과호흡으로 PCO₂를 낮춰 보상한다.</button>
+          <button class="choice-btn" data-idx="3">④ 대사성 알칼리증이며 폐가 환기를 줄여 보상한다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 혼합형 알칼리증이며 보상이 필요 없다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문제 12</div>
+        <div class="q-text">공황 발작으로 과호흡하는 환자에서 pH 7.52, PCO₂ 28 mmHg, [HCO₃⁻] 22 mEq/L가 나왔다. 이 상태와 보상에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 호흡성 산증이며 폐가 환기를 줄여 보상한다.</button>
+          <button class="choice-btn" data-idx="1">② 호흡성 알칼리증이며 콩팥이 HCO₃⁻ 배설을 늘려 보상한다.</button>
+          <button class="choice-btn" data-idx="2">③ 대사성 알칼리증이며 폐가 과호흡으로 보상한다.</button>
+          <button class="choice-btn" data-idx="3">④ 대사성 산증이며 콩팥이 H⁺ 배설을 늘려 보상한다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 정상 범위이며 보상이 일어나지 않는다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문제 13</div>
+        <div class="q-text">어떤 반응의 반응지수 Q가 평형상수 K보다 클 때(Q &gt; K) 일어나는 변화로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 생성물이 소모되는 역반응이 진행되어 Q가 K로 내려간다.</button>
+          <button class="choice-btn" data-idx="1">② 정반응이 진행되어 Q가 더 커진다.</button>
+          <button class="choice-btn" data-idx="2">③ K가 커져 Q와 같아진다.</button>
+          <button class="choice-btn" data-idx="3">④ 반응이 완전히 멈춘다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 촉매가 없으면 아무 일도 일어나지 않는다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문제 14</div>
+        <div class="q-text">흡열 반응(ΔH &gt; 0)이 평형에 도달해 있다. 온도를 높였을 때 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① K가 작아지고 평형이 왼쪽으로 이동한다.</button>
+          <button class="choice-btn" data-idx="1">② K는 변하지 않고 평형만 왼쪽으로 이동한다.</button>
+          <button class="choice-btn" data-idx="2">③ K가 커지고 평형이 왼쪽으로 이동한다.</button>
+          <button class="choice-btn" data-idx="3">④ K가 커지고 평형이 오른쪽(생성물 쪽)으로 이동한다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 온도는 K와 무관하다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문제 15</div>
+        <div class="q-text">Na⁺ 140, Cl⁻ 100, HCO₃⁻ 14 mEq/L, pH 7.28인 환자에서 음이온 차(AG)와 원인 추정으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① AG 12 — 정상, 설사에 의한 산증</button>
+          <button class="choice-btn" data-idx="1">② AG 26 — 증가, HCO₃⁻ 소실형 산증</button>
+          <button class="choice-btn" data-idx="2">③ AG 26 — 증가, 젖산·케톤 같은 측정되지 않는 산의 축적</button>
+          <button class="choice-btn" data-idx="3">④ AG 40 — 증가, 호흡성 알칼리증</button>
+          <button class="choice-btn" data-idx="4">⑤ AG 14 — 정상, 보상성 알칼리증</button>
+        </div>
+      </div>
+
+      <h3>4단계 · 산과 염기 (완충 · 헨더슨-하셀발흐)</h3>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문제 16</div>
+        <div class="q-text">[HCO₃⁻] 24 mEq/L, PCO₂ 80 mmHg일 때 pH는? (pKₐ′ 6.1, CO₂ 용해도 0.03)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 7.70</button>
+          <button class="choice-btn" data-idx="1">② 7.10</button>
+          <button class="choice-btn" data-idx="2">③ 7.40</button>
+          <button class="choice-btn" data-idx="3">④ 6.40</button>
+          <button class="choice-btn" data-idx="4">⑤ 7.24</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문제 17</div>
+        <div class="q-text">pH 7.40의 완충 용액을 만들려 한다. 다음 약산 중 가장 적합한 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① pKₐ 7.2의 인산계</button>
+          <button class="choice-btn" data-idx="1">② pKₐ 4.76의 아세트산계</button>
+          <button class="choice-btn" data-idx="2">③ pKₐ 6.1의 탄산계</button>
+          <button class="choice-btn" data-idx="3">④ pKₐ 9.25의 암모늄계</button>
+          <button class="choice-btn" data-idx="4">⑤ pKₐ 1.0의 강산계</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문제 18</div>
+        <div class="q-text">0.10 M CH₃COOH(pKₐ 4.76) 1 L와 0.10 M CH₃COONa 1 L를 섞은 완충 용액에 0.02 mol NaOH를 넣었다. pH는?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 4.76</button>
+          <button class="choice-btn" data-idx="1">② 4.59</button>
+          <button class="choice-btn" data-idx="2">③ 4.67</button>
+          <button class="choice-btn" data-idx="3">④ 4.94</button>
+          <button class="choice-btn" data-idx="4">⑤ 12.30</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문제 19</div>
+        <div class="q-text">0.10 M 약산 HA(Kₐ = 1.0 × 10⁻⁵) 용액의 pH는? (이온화율 5% 미만 근사)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 1.00</button>
+          <button class="choice-btn" data-idx="1">② 2.00</button>
+          <button class="choice-btn" data-idx="2">③ 3.00</button>
+          <button class="choice-btn" data-idx="3">④ 5.00</button>
+          <button class="choice-btn" data-idx="4">⑤ 7.00</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문제 20</div>
+        <div class="q-text">[HCO₃⁻] 12 mEq/L, PCO₂ 30 mmHg인 당뇨병 환자의 pH와 해석으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 약 7.22 — 대사성 산증(케톤산), 폐가 과호흡으로 보상</button>
+          <button class="choice-btn" data-idx="1">② 약 7.52 — 호흡성 알칼리증, 콩팥이 보상</button>
+          <button class="choice-btn" data-idx="2">③ 약 7.40 — 정상, 보상 불필요</button>
+          <button class="choice-btn" data-idx="3">④ 약 6.90 — 호흡성 산증, 폐가 보상</button>
+          <button class="choice-btn" data-idx="4">⑤ 약 7.60 — 대사성 알칼리증, 폐가 환기를 줄임</button>
+        </div>
+      </div>
+
+      <h3>5단계 · 배위화합물 (헴 · 스핀 · CO)</h3>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문제 21</div>
+        <div class="q-text">Fe³⁺에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① d⁶이며 고스핀에서 홀전자 4개이다.</button>
+          <button class="choice-btn" data-idx="1">② d⁵이며 저스핀에서 홀전자 5개이다.</button>
+          <button class="choice-btn" data-idx="2">③ d⁵이며 고스핀에서 홀전자 5개이다.</button>
+          <button class="choice-btn" data-idx="3">④ d¹⁰이며 반자성이다.</button>
+          <button class="choice-btn" data-idx="4">⑤ d⁵이며 산소를 정상적으로 결합한다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문제 22</div>
+        <div class="q-text">다음 중 Fe²⁺를 가장 강한 장으로 만들어 저스핀 상태를 유도하는 리간드는?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① H₂O</button>
+          <button class="choice-btn" data-idx="1">② CN⁻</button>
+          <button class="choice-btn" data-idx="2">③ Cl⁻</button>
+          <button class="choice-btn" data-idx="3">④ F⁻</button>
+          <button class="choice-btn" data-idx="4">⑤ OH⁻</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문제 23</div>
+        <div class="q-text">일산화탄소(CO) 중독의 기전으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 시토크롬 c 산화효소를 차단해 세포 호흡을 멈춘다.</button>
+          <button class="choice-btn" data-idx="1">② 헤모글로빈을 분해해 빈혈을 일으킨다.</button>
+          <button class="choice-btn" data-idx="2">③ 해리 곡선을 우측으로 이동시켜 조직에 산소를 더 준다.</button>
+          <button class="choice-btn" data-idx="3">④ 헴 Fe²⁺에 O₂보다 강하게 결합하고 남은 헴의 P50을 낮춰 산소를 놓지 못하게 한다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 폐포의 확산 면적을 줄인다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문제 24</div>
+        <div class="q-text">CO 중독 환자에서 맥박산소측정기(SpO₂)가 정상으로 표시될 수 있는 이유로 가장 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 동맥혈의 산소 분압이 정상이고, 측정기가 HbCO와 HbO₂를 잘 구별하지 못하기 때문이다.</button>
+          <button class="choice-btn" data-idx="1">② 혈중 산소 분압이 실제로 매우 높아지기 때문이다.</button>
+          <button class="choice-btn" data-idx="2">③ 헤모글로빈 양이 늘어나기 때문이다.</button>
+          <button class="choice-btn" data-idx="3">④ 해리 곡선이 우측으로 이동하기 때문이다.</button>
+          <button class="choice-btn" data-idx="4">⑤ CO가 혈장에 산소를 더 많이 녹이기 때문이다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="4">
+        <div class="q-num">문제 25</div>
+        <div class="q-text">킬레이트 효과에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 한자리 리간드가 두자리 리간드보다 안정한 착물을 만든다.</button>
+          <button class="choice-btn" data-idx="1">② 킬레이트는 금속 이온을 불안정하게 만든다.</button>
+          <button class="choice-btn" data-idx="2">③ NH₃ 두 분자가 en 한 분자보다 안정하다.</button>
+          <button class="choice-btn" data-idx="3">④ 킬레이트 효과는 산화수를 바꾸는 현상이다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 여러 자리를 한 분자가 잡아 고리를 만들어 해리가 어려워지므로 더 안정하다.</button>
+        </div>
+      </div>
+
+      <h3>6단계 · 적정 (곡선 · 지시약 · 계산)</h3>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문제 26</div>
+        <div class="q-text">0.10 M 약산 HA 25.0 mL를 0.10 M NaOH로 적정할 때, 당량점의 pH가 7보다 큰 이유로 가장 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① NaOH가 과량으로 들어가기 때문이다.</button>
+          <button class="choice-btn" data-idx="1">② 약산이 남아 있기 때문이다.</button>
+          <button class="choice-btn" data-idx="2">③ 당량점에 남는 것이 약산이 아니라 염기성으로 가수분해하는 짝염기 A⁻이기 때문이다.</button>
+          <button class="choice-btn" data-idx="3">④ 물의 이온곱 Kw가 커지기 때문이다.</button>
+          <button class="choice-btn" data-idx="4">⑤ 지시약이 pH를 바꾸기 때문이다.</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문제 27</div>
+        <div class="q-text">약산을 강염기로 적정할 때 가장 알맞은 지시약은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 메틸오렌지(3.1~4.4)</button>
+          <button class="choice-btn" data-idx="1">② 메틸레드(4.4~6.2)</button>
+          <button class="choice-btn" data-idx="2">③ 브로모티몰블루(6.0~7.6)</button>
+          <button class="choice-btn" data-idx="3">④ 페놀프탈레인(8.2~10.0)</button>
+          <button class="choice-btn" data-idx="4">⑤ 리트머스(5.0~8.0)</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문제 28</div>
+        <div class="q-text">0.10 M 약산 HA 25.0 mL에 0.10 M NaOH를 35.0 mL 넣었을 때 pH는? (pKₐ 4.74, 과량 OH⁻가 pH 결정)</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 11.78</button>
+          <button class="choice-btn" data-idx="1">② 12.22</button>
+          <button class="choice-btn" data-idx="2">③ 12.52</button>
+          <button class="choice-btn" data-idx="3">④ 13.00</button>
+          <button class="choice-btn" data-idx="4">⑤ 8.72</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문제 29</div>
+        <div class="q-text">0.100 M 약산 HA(Kₐ 1.8 × 10⁻⁵) 25.0 mL를 적정할 때 처음 pH는?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 2.87</button>
+          <button class="choice-btn" data-idx="1">② 4.74</button>
+          <button class="choice-btn" data-idx="2">③ 7.00</button>
+          <button class="choice-btn" data-idx="3">④ 8.72</button>
+          <button class="choice-btn" data-idx="4">⑤ 1.00</button>
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="4">
+        <div class="q-num">문제 30</div>
+        <div class="q-text">약산 적정 곡선의 반당량점에 대한 설명으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① pH가 7보다 크고 완충 용량이 최소이다.</button>
+          <button class="choice-btn" data-idx="1">② pH가 pKₐ보다 0.3 높고 완충 용량이 최소이다.</button>
+          <button class="choice-btn" data-idx="2">③ pH가 pKₐ와 같고 완충 용량이 최소이다.</button>
+          <button class="choice-btn" data-idx="3">④ [HA]가 [A⁻]의 두 배이고 pH가 가장 급격히 변한다.</button>
+          <button class="choice-btn" data-idx="4">⑤ [HA] = [A⁻]이고 pH = pKₐ이며 완충 용량이 최대이다.</button>
+        </div>
+      </div>
+
+      <div class="point">
+        <strong>30문항을 다 풀었으면</strong> 아래 <strong>정답 및 해설</strong>로 넘어가세요. 해설에는 정답뿐 아니라 <strong>왜 다른 보기가 틀렸는지</strong>와 <strong>다시 읽을 본문 위치</strong>를 적어 두었습니다. 인쇄본에서는 해설이 새 페이지에 이어집니다.
+      </div>
+    </section>
+
+    <section class="zoom answer-key" id="m1-answers">
+      <div class="step-tag">1장 답안 · 인쇄용 (화면에서는 접었다 펼 수 있음)</div>
+      <h2>1장 정답 및 해설</h2>
+      <p class="screen-only">화면에서는 답안이 접혀 있습니다. <strong>‘답안 펼치기’</strong>를 누르면 열리고, 인쇄하면 항상 이 페이지가 문제집 뒤에 함께 인쇄됩니다.</p>
+      <button class="ak-toggle" id="ak-toggle">답안 펼치기 ▾</button>
+      <div class="ak-body collapsed" id="ak-body">
+
+        <h3>1. 소단원 확인 문제 정답 (빠른 채점용)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th class="c">번호</th><th class="c">정답</th><th class="c">번호</th><th class="c">정답</th><th class="c">번호</th><th class="c">정답</th></tr></thead>
+            <tbody>
+              <tr><td class="c">0-1</td><td class="c">②</td><td class="c">0-2</td><td class="c">③</td><td class="c">0-3</td><td class="c">①</td></tr>
+              <tr><td class="c">0-4</td><td class="c">④</td><td class="c">0-5</td><td class="c">②</td><td class="c">0-6</td><td class="c">⑤</td></tr>
+              <tr><td class="c">0-7</td><td class="c">③</td><td class="c">0-8</td><td class="c">②</td><td class="c">0-9</td><td class="c">④</td></tr>
+              <tr><td class="c">0-10</td><td class="c">③</td><td class="c">0-11</td><td class="c">②</td><td class="c">0-12</td><td class="c">①</td></tr>
+              <tr><td class="c">0-13</td><td class="c">③</td><td class="c">0-14</td><td class="c">④</td><td class="c">0-15</td><td class="c">④</td></tr>
+              <tr><td class="c">0-16</td><td class="c">③</td><td class="c">0-17</td><td class="c">②</td><td class="c">0-18</td><td class="c">③</td></tr>
+              <tr><td class="c">0-19</td><td class="c">②</td><td class="c">0-20</td><td class="c">④</td><td class="c">—</td><td class="c">—</td></tr>
+              <tr><td class="c">1-1</td><td class="c">②</td><td class="c">1-2</td><td class="c">④</td><td class="c">1-3</td><td class="c">①</td></tr>
+              <tr><td class="c">1-4</td><td class="c">⑤</td><td class="c">2-1</td><td class="c">③</td><td class="c">2-2</td><td class="c">②</td></tr>
+              <tr><td class="c">2-3</td><td class="c">①</td><td class="c">2-4</td><td class="c">④</td><td class="c">3-1</td><td class="c">②</td></tr>
+              <tr><td class="c">3-2</td><td class="c">④</td><td class="c">3-3</td><td class="c">③</td><td class="c">3-4</td><td class="c">①</td></tr>
+              <tr><td class="c">4-1</td><td class="c">③</td><td class="c">4-2</td><td class="c">②</td><td class="c">4-3</td><td class="c">④</td></tr>
+              <tr><td class="c">4-4</td><td class="c">①</td><td class="c">5-1</td><td class="c">③</td><td class="c">5-2</td><td class="c">②</td></tr>
+              <tr><td class="c">5-3</td><td class="c">④</td><td class="c">6-1</td><td class="c">②</td><td class="c">6-2</td><td class="c">④</td></tr>
+              <tr><td class="c">6-3</td><td class="c">①</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ak-note">각 확인 문제의 상세 해설은 문제 바로 아래에서 ‘선택지 클릭’으로도 볼 수 있습니다. 마지막 <strong>1장 확인 퀴즈 5문항</strong>은 문제 옆에 해설이 붙어 있습니다.</p>
+
+        <h3>2. 1장 개념확인 문제 30문항 정답 및 해설</h3>
+
+        <div class="ak-group">
+          <div class="ak-group-title">1단계 · 생물</div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 1 · 정답 ③</div>
+            <p>폐기종은 폐포 벽이 파괴되면서 폐포가 합쳐져 <strong>가스교환 면적 A가 줄어듭니다</strong>. 폐섬유화는 폐포 사이에 콜라겐이 쌓여 <strong>막 두께 d가 늘어납니다</strong>. 확산량은 A에 비례하고 d에 반비례하므로 둘 다 저산소혈증을 만들지만, <strong>변한 변수가 다릅니다</strong>. ②의 "용해도 감소"는 이 두 질환의 기전이 아닙니다. → 본문 1-1 확산 법칙 표.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 2 · 정답 ②</div>
+            <p>심박출량이 3배가 되면 폐모세혈관 통과 시간은 1/3인 <strong>0.25초</strong>가 됩니다. 평형 도달에 필요한 시간도 약 0.25초라서 <strong>겨우 평형에 도달</strong>합니다. 이 얇은 여유 덕분에 운동 중에도 동맥혈 산소 포화도가 거의 떨어지지 않습니다. ①은 심박출량이 줄 때의 방향이고, ④는 20배로 늘었을 때의 값입니다. → 본문 1-1 평형 도달 시간.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 3 · 정답 ④</div>
+            <p>HbF는 α₂γ₂ 구조로, γ사슬이 2,3-BPG와 잘 결합하지 못해 <strong>산소 친화도가 더 높습니다</strong>. 해리 곡선은 <strong>좌측 이동</strong>, P50은 약 20 mmHg입니다. 그래서 모체 혈액보다 낮은 산소 분압에서도 산소를 빼앗아 올 수 있습니다. "HbF가 우측으로 가서 산소를 잘 내놓는다"는 대표 오답입니다. → 본문 1-3 단백질 비교표.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 4 · 정답 ①</div>
+            <p><strong>보어 효과</strong>는 조직의 CO₂·H⁺가 헤모글로빈의 <strong>O₂ 방출</strong>을 돕는 현상, <strong>할데인 효과</strong>는 폐에서 O₂ 결합이 <strong>CO₂ 배출</strong>을 돕는 현상입니다. 두 이름을 바꿔 놓는 것이 가장 흔한 함정입니다. → 본문 1-7 할데인 vs 보어.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 5 · 정답 ②</div>
+            <p>Hb 운반 용량 = 15 × 1.34 = 20.1 mL/dL. 동맥혈 = 20.1 × 0.98 = 19.7, 정맥혈 = 20.1 × 0.70 = 14.1. 동정맥 차 = 5.6 mL/dL = 56 mL/L. 분당 = 56 × 5 = <strong>약 280 mL/분</strong>. 안정 시 산소 소비량 250 mL/분과 거의 맞습니다. → 본문 1-6 단계별 풀이.</p>
+          </div>
+        </div>
+
+        <div class="ak-group">
+          <div class="ak-group-title">2단계 · 기체·용액</div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 6 · 정답 ④</div>
+            <p>전체 몰수 1.0 mol, P = nRT/V = (1.0 × 0.08206 × 300)/5.0 = 4.92 atm. O₂ 몰분율 = 0.40, 분압 = 0.40 × 4.92 = <strong>1.97 atm</strong> = 1,497 mmHg. ⑤는 전체 압력, ③은 몰분율을 잘못 곱한 값입니다. → 본문 2-2 계산 예제.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 7 · 정답 ③</div>
+            <p>건조 O₂ 분압 = 740 − 47 = 693 mmHg = 0.912 atm. n = PV/RT = (0.912 × 0.500)/(0.08206 × 310) = 0.4559/25.44 = <strong>0.0179 mol ≈ 18 mmol</strong>. 740을 그대로 쓰면 값이 커지고, 37℃를 37 K로 넣으면 값이 완전히 달라집니다. → 본문 2-3 수증기압 보정.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 8 · 정답 ②</div>
+            <p>P<sub>A</sub>O₂ = (405 − 47) × 0.21 − 30/0.8 = 358 × 0.21 − 37.5 = 75.2 − 37.5 = <strong>약 38 mmHg</strong>. 해수면의 100 mmHg에 비해 크게 낮아져 저산소혈증이 생깁니다. ③은 CO₂ 항을 빼지 않은 값(75)입니다. → 본문 2-3 폐포가스식.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 9 · 정답 ⑤</div>
+            <p>3 atm = 2,280 mmHg, 수증기를 빼면 2,233 mmHg. 용존량 = 0.003 × 2,233 = <strong>6.7 mL/dL</strong>. 이는 1 atm 공기 호흡 시(0.3 mL/dL)의 20배가 넘어, 헤모글로빈이 거의 기능하지 못하는 CO 중독에서도 조직에 산소를 공급할 수 있는 근거가 됩니다. → 본문 2-4 계산 예제 ③.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 10 · 정답 ④</div>
+            <p>담수 10 m마다 1 atm이 더해지므로 수심 40 m는 <strong>절대압 5 atm</strong>입니다(1 + 4). 질소 분압 = 0.79 × 5 = <strong>3.95 atm</strong>. ③은 수심 30 m(4 atm)의 값입니다. "수심 40 m = 4 atm"으로 착각하면 전부 틀어집니다. → 본문 2-5 수심과 압력.</p>
+          </div>
+        </div>
+
+        <div class="ak-group">
+          <div class="ak-group-title">3단계 · 화학 평형</div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 11 · 정답 ③</div>
+            <p>pH 7.25는 산증. pH와 <strong>같은 방향</strong>(감소)으로 움직인 값은 HCO₃⁻(24 → 11)이므로 일차 변화는 <strong>대사성</strong>입니다. PCO₂ 25는 폐가 과호흡으로 CO₂를 더 내보내는 <strong>보상</strong>입니다. 보상은 원인을 없애지 못하고 pH를 정상 쪽으로 밀 뿐입니다. → 본문 3-2 표 읽는 순서.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 12 · 정답 ②</div>
+            <p>pH 7.52는 알칼리증, PCO₂ 28은 pH와 <strong>반대 방향</strong>(감소)이므로 호흡성이 일차 원인입니다. 즉 <strong>호흡성 알칼리증</strong>이고, 보상은 콩팥이 HCO₃⁻ 배설을 늘려(수일 소요) pH를 내리는 쪽입니다. 급성 과호흡에서는 HCO₃⁻가 아직 정상(22)인 것이 특징입니다. → 본문 3-2.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 13 · 정답 ①</div>
+            <p>Q &gt; K는 "생성물이 평형보다 많다"는 뜻이므로, 생성물을 소모하는 <strong>역반응</strong>이 진행되어 Q가 K 쪽으로 내려갑니다. Q &lt; K면 정반응입니다. K 자체는 변하지 않습니다(②③ 오답). → 본문 3-1 K와 Q.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 14 · 정답 ④</div>
+            <p>온도를 높이면 평형은 열을 <strong>흡수하는 방향</strong>으로 이동합니다. 흡열 반응(ΔH &gt; 0)이므로 정반응(생성물 쪽)이 촉진되고, 이때 <strong>K도 커집니다</strong>. 온도는 K를 바꾸는 유일한 요인입니다. → 본문 3-1.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 15 · 정답 ③</div>
+            <p>AG = Na⁺ − (Cl⁻ + HCO₃⁻) = 140 − (100 + 14) = <strong>26 mEq/L</strong>로 정상(8~16)보다 큽니다. 측정되지 않는 산(젖산·케톤·요독)이 쌓이면 그 음이온 몫만큼 AG가 커집니다. 설사처럼 HCO₃⁻가 직접 빠지면 Cl⁻가 자리를 채워 <strong>AG는 정상</strong>입니다. → 본문 3-2 음이온 차.</p>
+          </div>
+        </div>
+
+        <div class="ak-group">
+          <div class="ak-group-title">4단계 · 산과 염기</div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 16 · 정답 ①</div>
+            <p>분모 = 0.03 × 80 = 2.4 mmol/L. 비율 = 24/2.4 = 10. log 10 = 1. pH = 6.1 + 1 = <strong>7.10</strong>. PCO₂가 2배가 되면 pH가 약 0.3 내려간다는 감각(7.40 → 7.10)과도 맞습니다. → 본문 4-2 20:1 계산.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 17 · 정답 ①</div>
+            <p>완충 용액은 <strong>pKₐ가 목표 pH에 가까울수록</strong> 효율이 좋습니다(실용 범위 pKₐ ± 1). 목표 7.40에는 pKₐ 7.2의 인산계가 가장 가깝습니다. 혈액에서 실제로 가장 중요한 것은 탄산계(6.1)인데, 그 이유는 효율이 아니라 <strong>폐와 콩팥이 양쪽을 따로 조절하는 열린 계</strong>이기 때문입니다. → 본문 4-5.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 18 · 정답 ③ (약 4.94)</div>
+            <p>처음 장부: HA 0.10 mol, A⁻ 0.10 mol. NaOH 0.02 mol은 <strong>HA를 A⁻로 바꿉니다</strong> → HA 0.08, A⁻ 0.12. 비율 1.5, log 1.5 = 0.18 → pH = 4.76 + 0.18 = <strong>약 4.94</strong>. 부피가 2 L가 되어도 <strong>비율</strong>은 그대로이므로 pH에 영향이 없습니다. → 본문 4-4 풀이.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 19 · 정답 ③</div>
+            <p>[H⁺] = √(Kₐ × C) = √(1.0×10⁻⁵ × 0.10) = √(1.0×10⁻⁶) = 1.0×10⁻³ M → <strong>pH 3.00</strong>. 같은 농도의 강산(HCl)이라면 pH 1.00이므로, 약산은 같은 농도에서 훨씬 약한 산입니다. → 본문 4-0 근사식.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 20 · 정답 ①</div>
+            <p>분모 0.9, 비율 12/0.9 = 13.3, log 13.3 = 1.12 → <strong>pH 7.22</strong>. HCO₃⁻가 일차로 떨어졌으므로 대사성 산증이고, PCO₂ 30은 폐의 과호흡 보상(쿠스마울 호흡)입니다. 당뇨병에서 케톤산이 쌓이는 전형적 그림입니다. → 본문 3-3 계산 예제.</p>
+          </div>
+        </div>
+
+        <div class="ak-group">
+          <div class="ak-group-title">5단계 · 배위화합물</div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 21 · 정답 ③</div>
+            <p>Fe의 원자 번호 26에서 전자 3개를 잃으면 23개가 남고, d 오비탈에 5개가 들어 <strong>d⁵</strong>입니다. 고스핀에서 t₂g³ e_g²로 <strong>홀전자 5개</strong>, 저스핀에서는 홀전자 1개입니다. d⁵인 Fe³⁺는 산소를 결합하지 못합니다(메트헤모글로빈). → 본문 5-0 표.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 22 · 정답 ②</div>
+            <p>분광화학적 서열은 I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; H₂O &lt; NH₃ &lt; en &lt; NO₂⁻ &lt; CN⁻ ≈ CO입니다. 오른쪽으로 갈수록 Δ가 커져 <strong>저스핀</strong>을 만듭니다. H₂O·Cl⁻·F⁻는 약한 장입니다. → 본문 5-4 서열.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 23 · 정답 ④</div>
+            <p>CO는 σ 주개 + <strong>π 역결합</strong>으로 Fe²⁺에 O₂보다 <strong>200~250배</strong> 강하게 결합합니다. 게다가 남은 헴의 산소 친화도까지 높여 <strong>P50을 낮추므로</strong>(좌측 이동) 조직에 산소를 내려놓지 못합니다. ①은 CN⁻, ③은 방향이 반대입니다. → 본문 5-5.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 24 · 정답 ①</div>
+            <p>CO 중독에서는 산소가 헴에 붙지 못할 뿐 <strong>혈장에 녹아 있는 산소(분압)는 정상</strong>입니다. 게다가 일반 맥박산소측정기는 HbO₂와 HbCO를 잘 구별하지 못해 포화도를 정상처럼 표시할 수 있습니다. 그래서 SpO₂가 정상이라는 이유로 중독을 배제하면 안 됩니다. → 본문 1-6 빈혈과 CO 중독 비교.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 25 · 정답 ⑤</div>
+            <p>킬레이트 효과는 <strong>여러 자리를 가진 한 분자</strong>가 금속을 잡아 고리를 만들면, 같은 수의 한자리 리간드보다 <strong>해리가 어렵고 엔트로피상 유리</strong>해 더 안정한 착물이 되는 현상입니다. 그래서 en &gt; NH₃ 2개입니다. → 본문 5-4.</p>
+          </div>
+        </div>
+
+        <div class="ak-group">
+          <div class="ak-group-title">6단계 · 적정</div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 26 · 정답 ③</div>
+            <p>당량점에서 용액에 남는 것은 약산 HA가 아니라 <strong>짝염기 A⁻</strong>입니다. A⁻가 물에서 염기성 가수분해(A⁻ + H₂O ⇌ HA + OH⁻)를 하므로 pH &gt; 7이 됩니다. 정확히 7이 되는 것은 <strong>강산–강염기</strong> 적정뿐입니다. → 본문 6-1 당량점이 pH 7이 아닌 이유.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 27 · 정답 ④</div>
+            <p>약산–강염기 적정의 당량점은 약 8.7로 염기성입니다. 지시약은 변색 범위가 이 값을 품어야 하므로 <strong>페놀프탈레인(8.2~10.0)</strong>이 맞습니다. 메틸오렌지(3.1~4.4)는 색이 변하기도 전에 당량점을 지나 버립니다. → 본문 6-2.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 28 · 정답 ②</div>
+            <p>산 2.5 mmol, 넣은 OH⁻ 3.5 mmol → 과량 OH⁻ = 1.0 mmol. 전체 부피 60 mL이므로 [OH⁻] = 1.0/60 = 0.0167 M. pOH = −log(0.0167) = 1.78 → pH = 14 − 1.78 = <strong>12.22</strong>. 당량점을 지나면 약산의 성질은 사라지고 <strong>과량 강염기</strong>가 pH를 결정합니다. → 본문 6-1 ⑥.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 29 · 정답 ①</div>
+            <p>[H⁺] = √(1.8×10⁻⁵ × 0.100) = √(1.8×10⁻⁶) = 1.34×10⁻³ M → pH = <strong>2.87</strong>. 이온화율이 1.3%로 5% 미만이라 근사가 성립합니다. → 본문 6-1 ①.</p>
+          </div>
+
+          <div class="ak-item">
+            <div class="ak-head">문제 30 · 정답 ⑤</div>
+            <p>반당량점에서는 넣은 OH⁻가 산의 절반을 중화해 <strong>[HA] = [A⁻]</strong>가 되고, 헨더슨-하셀발흐 식에서 log 1 = 0이므로 <strong>pH = pKₐ</strong>입니다. 이 지점은 산과 염기를 양쪽으로 받아낼 여유가 가장 커 <strong>완충 용량이 최대</strong>이고, 곡선도 가장 평평합니다. → 본문 6-1 ③.</p>
+          </div>
+        </div>
+
+        <div class="point">
+          <strong>채점 후 할 일</strong> — 틀린 문항 번호를 적고, 해설 끝의 "→ 본문 위치"를 따라가 그 부분만 다시 읽습니다. 다음 날 같은 30문항을 다시 풀어 <strong>2회 연속 만점</strong>이 되면 1장은 통과입니다. 3회 이상 틀리는 단원은 기초 파트(0단계)로 돌아가 해당 기초를 다시 읽는 편이 빠릅니다.
+        </div>
+      </div>
+    </section>
 
     <div class="foot-nav">
       <button class="jump-link" data-open="view-roadmap">← 전체 로드맵 (7장)으로</button>
@@ -3188,6 +4939,15 @@
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  var akToggle = document.getElementById('ak-toggle');
+  var akBody = document.getElementById('ak-body');
+  if (akToggle && akBody) {
+    akToggle.addEventListener('click', function () {
+      var collapsed = akBody.classList.toggle('collapsed');
+      akToggle.textContent = collapsed ? '답안 펼치기 ▾' : '답안 접기 ▴';
+    });
+  }
+
   document.querySelectorAll('.q-item').forEach(function (item) {
     var ans = Number(item.getAttribute('data-ans'));
     var btns = item.querySelectorAll('.choice-btn');
@@ -3200,7 +4960,7 @@
           if (i === ans) b.classList.add('correct');
           else if (i === idx) b.classList.add('wrong');
         });
-        exp.classList.add('open');
+        if (exp) exp.classList.add('open');
       });
     });
   });
