@@ -362,6 +362,29 @@
     font-size: 14px;
   }
   .q-exp.open { display: block; }
+  .diag-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+  .diag-tab {
+    padding: 7px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: #f8f9fa;
+    color: var(--muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .diag-tab:hover {
+    background: #f1f5f9;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .diag-tab.active {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
   .foot-nav {
     margin-top: 26px;
     padding-top: 16px;
@@ -470,6 +493,8 @@
       break-inside: avoid;
       page-break-inside: avoid;
     }
+    .diag-switcher { display: none !important; }
+    #diag-circuit-view, #diag-anatomy-view { display: block !important; margin-bottom: 12pt; }
 
     .chapter, section.zoom { padding: 9pt 0; }
     .step { margin-top: 6pt; }
@@ -1435,7 +1460,12 @@
       <div class="step">
         <div class="step-label">순환 경로를 한 줄로 (산소가 어디서 어디로 가는지)</div>
         <p>우심실 → 폐동맥(PO₂ 40) → 폐포 모세혈관(가스교환, PO₂ 100) → 폐정맥(PO₂ 100) → 좌심방 → 좌심실 → 대동맥 → 조직 모세혈관(PO₂ 40) → 대정맥 → 우심방 → 우심실. <strong>폐순환은 저압(25/8), 체순환은 고압(120/80)</strong>이며, 폐혈관은 저항이 낮아 같은 심박출량을 훨씬 낮은 압력으로 통과시킵니다. 그래서 폐모세혈관 압력이 7~10 mmHg로 낮아 폐포가 물에 잠기지 않습니다.</p>
-        <div class="diagram-box" style="margin: 14px 0 6px; padding: 14px 12px 10px; border: 1px solid var(--line); border-radius: 10px; background: #ffffff;">
+        <div class="diag-switcher">
+          <button type="button" class="diag-tab active" onclick="switchDiag('circuit')" id="btn-diag-circuit">🔄 1. 개념 회로도 (분압·순환 인과)</button>
+          <button type="button" class="diag-tab" onclick="switchDiag('anatomy')" id="btn-diag-anatomy">🫀 2. 실제 해부학적 구조 (대혈관 X자 교차·비틀림)</button>
+        </div>
+
+        <div id="diag-circuit-view" class="diagram-box" style="margin: 0 0 10px; padding: 14px 12px 10px; border: 1px solid var(--line); border-radius: 10px; background: #ffffff;">
           <svg viewBox="0 0 760 532" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="폐순환과 체순환의 산소 이동 경로 모식도" style="display:block; height:auto;">
             <defs>
               <marker id="arrow-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
@@ -1533,6 +1563,149 @@
             <text x="218" y="392" text-anchor="end" font-size="11" fill="#1d4ed8">정맥혈 · PO₂ 40</text>
             <text x="218" y="407" text-anchor="end" font-size="10.5" fill="#6b7280">PCO₂ 45~46</text>
           </svg>
+        </div>
+
+        <div id="diag-anatomy-view" class="diagram-box" style="display:none; margin: 0 0 10px; padding: 14px 12px 10px; border: 1px solid var(--line); border-radius: 10px; background: #ffffff;">
+          <svg viewBox="0 0 760 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="실제 심장의 해부학적 구조와 대혈관 X자 교차 모식도" style="display:block; height:auto;">
+            <defs>
+              <marker id="anat-arrow-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+              </marker>
+              <marker id="anat-arrow-red" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626"/>
+              </marker>
+              <marker id="anat-arrow-gray" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6b7280"/>
+              </marker>
+            </defs>
+
+            <!-- Title & Legend -->
+            <text x="12" y="24" font-size="14" font-weight="700" fill="#111827">실제 심장의 해부학적 구조와 대혈관 X자 나선 교차</text>
+            <text x="12" y="42" font-size="11.5" fill="#4b5563">우심실 전면 배치 · 폐동맥이 대동맥 앞을 가로질러 X자로 교차 · 좌심방 후면 배치</text>
+
+            <g transform="translate(468, 10)">
+              <rect x="0" y="0" width="12" height="12" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="17" y="10" font-size="11" fill="#374151">정맥혈 (산소 적음 · PO₂ 40)</text>
+
+              <rect x="148" y="0" width="12" height="12" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="165" y="10" font-size="11" fill="#374151">동맥혈 (산소 많음 · PO₂ 100)</text>
+
+              <rect x="0" y="20" width="12" height="12" rx="3" fill="#f5f5f4" stroke="#78716c" stroke-width="1.5"/>
+              <text x="17" y="30" font-size="11" fill="#374151">가스교환 부위 (폐포·조직)</text>
+            </g>
+
+            <!-- Lungs Left & Right -->
+            <!-- Right Lung (우폐, viewer's left) -->
+            <ellipse cx="95" cy="240" rx="72" ry="100" fill="#f5f5f4" stroke="#78716c" stroke-width="1.6"/>
+            <text x="95" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">우폐 (Right Lung)</text>
+            <text x="95" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#1c1917">폐포 모세혈관</text>
+            <text x="95" y="248" text-anchor="middle" font-size="11" fill="#57534e">가스교환 O₂ 충전</text>
+            <text x="95" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">PO₂ 100 mmHg</text>
+
+            <!-- Left Lung (좌폐, viewer's right) -->
+            <ellipse cx="665" cy="240" rx="72" ry="100" fill="#f5f5f4" stroke="#78716c" stroke-width="1.6"/>
+            <text x="665" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">좌폐 (Left Lung)</text>
+            <text x="665" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#1c1917">폐포 모세혈관</text>
+            <text x="665" y="248" text-anchor="middle" font-size="11" fill="#57534e">가스교환 O₂ 충전</text>
+            <text x="665" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">PO₂ 100 mmHg</text>
+
+            <!-- Central Heart Anatomy Container -->
+            <!-- 1. Background layer: Left Atrium (좌심방 - 후면) & Descending Aorta (하행 대동맥) -->
+            <path d="M 440 180 L 440 450" fill="none" stroke="#dc2626" stroke-width="14" opacity="0.25"/>
+            <path d="M 440 180 L 440 450" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="4 3"/>
+
+            <!-- Left Atrium (후면 점선 박스) -->
+            <rect x="360" y="195" width="130" height="75" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="425" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">좌심방 (후면·뒤쪽에 위치)</text>
+            <text x="425" y="235" text-anchor="middle" font-size="10" fill="#9f1239">식도 바로 앞 / TEE 초음파 경로</text>
+
+            <!-- Pulmonary Veins entering Left Atrium (후면) -->
+            <path d="M 167 225 L 360 225" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" marker-end="url(#anat-arrow-red)"/>
+            <rect x="200" y="210" width="130" height="18" rx="4" fill="#ffffff" stroke="#fecdd3" stroke-width="0.8"/>
+            <text x="265" y="223" text-anchor="middle" font-size="10.5" font-weight="600" fill="#be123c">우폐정맥 (동맥혈 PO₂ 100)</text>
+
+            <path d="M 593 225 L 490 225" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" marker-end="url(#anat-arrow-red)"/>
+            <rect x="500" y="210" width="80" height="18" rx="4" fill="#ffffff" stroke="#fecdd3" stroke-width="0.8"/>
+            <text x="540" y="223" text-anchor="middle" font-size="10.5" font-weight="600" fill="#be123c">좌폐정맥</text>
+
+            <!-- 2. Mid layer: Ascending Aorta (상행 대동맥 & 대동맥궁) rising from LV -->
+            <path d="M 400 310 Q 395 240 375 190 Q 365 140 405 125 Q 445 125 440 180" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 400 310 Q 395 240 375 190 Q 365 140 405 125 Q 445 125 440 180" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+            <text x="405" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">대동맥궁 (Aortic Arch)</text>
+            <path d="M 385 130 L 375 95" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 405 125 L 405 92" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 425 128 L 435 95" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="405" y="82" text-anchor="middle" font-size="9.5" fill="#6b7280">머리·양팔로 분지</text>
+
+            <!-- 3. Front/Crossing layer: Pulmonary Trunk (폐동맥간) crossing IN FRONT OF Aorta -->
+            <path d="M 330 280 L 360 175" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 330 280 L 360 175" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/>
+
+            <!-- Left Pulmonary Artery (to Left Lung) -->
+            <path d="M 360 175 Q 480 170 593 190" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" marker-end="url(#anat-arrow-blue)"/>
+            <text x="510" y="165" font-size="10.5" font-weight="600" fill="#1d4ed8">좌폐동맥 (정맥혈 PO₂ 40)</text>
+
+            <!-- Right Pulmonary Artery (passes underneath aortic arch to Right Lung) -->
+            <path d="M 355 175 Q 260 165 167 190" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" marker-end="url(#anat-arrow-blue)"/>
+            <text x="210" y="165" font-size="10.5" font-weight="600" fill="#1d4ed8">우폐동맥 (정맥혈 PO₂ 40)</text>
+
+            <!-- X-Crossing Callout Badge -->
+            <g transform="translate(365, 185)">
+              <circle cx="0" cy="0" r="13" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">X</text>
+              <rect x="18" y="-12" width="135" height="24" rx="5" fill="#fefce8" stroke="#facc15" stroke-width="1"/>
+              <text x="24" y="4" font-size="10.5" font-weight="700" fill="#713f12">대혈관 교차 (X-Crossing)</text>
+            </g>
+
+            <!-- 4. Front Layer: Right Atrium, Right Ventricle, Left Ventricle -->
+            <!-- 우심방 -->
+            <rect x="230" y="240" width="85" height="95" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="272" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">우심방</text>
+            <text x="272" y="296" text-anchor="middle" font-size="10" fill="#1d4ed8">(체순환 회수)</text>
+            <text x="272" y="312" text-anchor="middle" font-size="10" fill="#1d4ed8">PO₂ 40</text>
+
+            <!-- Superior Vena Cava (상대정맥) -->
+            <path d="M 272 135 L 272 235" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#anat-arrow-blue)"/>
+            <text x="260" y="155" text-anchor="end" font-size="11" font-weight="600" fill="#1e40af">상대정맥 (SVC)</text>
+
+            <!-- Inferior Vena Cava (하대정맥) -->
+            <path d="M 272 450 L 272 340" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#anat-arrow-blue)"/>
+            <text x="260" y="420" text-anchor="end" font-size="11" font-weight="600" fill="#1e40af">하대정맥 (IVC)</text>
+
+            <!-- 삼첨판 -->
+            <path d="M 295 330 Q 315 350 335 345" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#anat-arrow-gray)"/>
+            <text x="310" y="325" font-size="9.5" fill="#6b7280">삼첨판</text>
+
+            <!-- 우심실 - 전면(가장 앞쪽)에 넓게 위치 -->
+            <path d="M 315 285 L 350 285 Q 400 300 405 385 Q 350 420 320 380 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+            <text x="355" y="340" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">우심실</text>
+            <text x="355" y="358" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">전면(앞쪽) 위치</text>
+            <text x="355" y="373" text-anchor="middle" font-size="10" fill="#1d4ed8">저압 25/8 mmHg</text>
+
+            <!-- 좌심실 - 좌측 두꺼운 근육벽 & 심첨부 -->
+            <path d="M 405 285 Q 465 295 475 365 Q 470 435 410 445 Q 400 390 405 285 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="440" y="350" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">좌심실</text>
+            <text x="440" y="368" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">심첨부(Apex)</text>
+            <text x="440" y="384" text-anchor="middle" font-size="10" fill="#b91c1c">고압 120/80</text>
+            <text x="440" y="400" text-anchor="middle" font-size="9.5" fill="#991b1b">두께 우심실의 3배</text>
+
+            <!-- 온몸 조직 모세혈관 -->
+            <rect x="230" y="475" width="350" height="64" rx="12" fill="#f5f5f4" stroke="#78716c" stroke-width="1.6"/>
+            <text x="405" y="500" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c1917">온몸 조직 모세혈관 (체순환 말단)</text>
+            <text x="405" y="521" text-anchor="middle" font-size="11" fill="#57534e">가스교환 O₂ 방출(PO₂ 40) · CO₂ 회수(PCO₂ 45~46 mmHg)</text>
+
+            <!-- Aorta reaching Tissue -->
+            <path d="M 440 450 L 440 470" fill="none" stroke="#dc2626" stroke-width="3.5" marker-end="url(#anat-arrow-red)"/>
+          </svg>
+        </div>
+
+        <div class="point" style="margin-top: 10px;">
+          <strong>💡 러닝 디자이너의 비교 분석 — 왜 실제 심장은 꼬여 있는가?</strong>
+          <ul style="margin: 6px 0 2px; padding-left: 18px; font-size: 13.5px; line-height: 1.6;">
+            <li><strong>개념 회로도(Circuit)의 목적</strong>: 심장을 2×2 평면 격자로 추상화하여, <strong>산소 분압(PO₂ 40 ➔ 100 ➔ 40)</strong>과 <strong>폐순환(25/8 mmHg, 저압) vs 체순환(120/80 mmHg, 고압)</strong>의 직렬 인과관계를 1초 만에 직관하기 위한 기능적 개념 지도입니다.</li>
+            <li><strong>실제 해부 구조(Anatomy)의 꼬임</strong>: 발생학적으로 좁은 심낭 안에서 심장관이 180도 나선형으로 비틀리며(Cardiac Looping) 자랍니다. 그 결과 ① <strong>우심실이 가슴뼈 바로 뒤(가장 앞쪽)</strong>에 넓게 오고, ② <strong>좌심방은 등/식도 쪽(가장 뒤쪽)</strong>에 숨으며, ③ 우심실에서 나가는 <strong>폐동맥이 대동맥 앞을 대각선으로 휘감으며 X자로 교차</strong>합니다.</li>
+            <li><strong>임상·기출 연계</strong>: 심폐소생술(CPR) 시 가장 먼저 압박받는 곳이 우심실인 이유, 식도로 초음파관을 넣어 좌심방을 관찰하는 '경식도 심초음파(TEE)'의 경로, 그리고 <strong>대동맥판 청진 위치(우측 제2늑간)와 폐동맥판 청진 위치(좌측 제2늑간)가 X자 교차 때문에 반대로 뒤바뀌어 들리는 원리</strong>가 모두 이 꼬임에서 출발합니다.</li>
+          </ul>
         </div>
       </div>
       <p><strong>심박출량 수치:</strong> 심박출량 CO = 심박수 HR × 1회 박출량 SV ≒ 70회/분 × 70 mL = <strong>약 5 L/분</strong>입니다. 격한 운동에서는 20~25 L/분까지 올라가고, 이때 폐포–모세혈관 평형 시간이 0.25초까지 짧아집니다.</p>
@@ -5088,6 +5261,25 @@
       });
     });
   });
+
+  window.switchDiag = function(mode) {
+    var c = document.getElementById('diag-circuit-view');
+    var a = document.getElementById('diag-anatomy-view');
+    var btnC = document.getElementById('btn-diag-circuit');
+    var btnA = document.getElementById('btn-diag-anatomy');
+    if (!c || !a) return;
+    if (mode === 'circuit') {
+      c.style.display = 'block';
+      a.style.display = 'none';
+      if (btnC) btnC.classList.add('active');
+      if (btnA) btnA.classList.remove('active');
+    } else {
+      c.style.display = 'none';
+      a.style.display = 'block';
+      if (btnA) btnA.classList.add('active');
+      if (btnC) btnC.classList.remove('active');
+    }
+  };
 </script>
 </body>
 </html>
