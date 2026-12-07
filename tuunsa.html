@@ -533,7 +533,7 @@
     <div class="principles">
       <p><strong>시험 기본 틀 (금융투자협회 기준):</strong> 3과목 총 100문항 · 120분 (4지선다). 과목별 정답률 40% 이상(1과목 8개 · 2과목 12개 · 3과목 20개)이면서 전체 <strong>70문항(70%) 이상</strong> 합격. 공식 기출은 비공개이지만 핵심 개념·계산·법규 포인트가 반복 출제됩니다.</p>
       <p><strong>공부 순서 원칙:</strong> 차트 → 기업 숫자 → 분산투자 → 거시·채권 → 파생·부동산 → 계좌·세금·법규 순으로 따라오면, 주식 실전 감각과 투운사 시험 범위가 한 줄로 연결됩니다.</p>
-      <p><strong>레슨 완결:</strong> 1~3장은 <strong>0단계 기초 10가지 + 계산 예시 + 투운사 포인트 + 선지별 해설이 붙은 확인 퀴즈</strong>까지 갖춘 자습서이고, 4~6장은 핵심 요약 레슨입니다. 위쪽 장 이름이나 각 장 카드의 링크로 들어갑니다.</p>
+      <p><strong>레슨 완결:</strong> 1~4장은 <strong>0단계 기초 10가지 + 계산 예시 + 투운사 포인트 + 선지별 해설이 붙은 확인 퀴즈</strong>까지 갖춘 자습서이고, 5~6장은 핵심 요약 레슨입니다. 위쪽 장 이름이나 각 장 카드의 링크로 들어갑니다.</p>
     </div>
 
     <article class="chapter" id="rm-ch1">
@@ -605,7 +605,7 @@
         </ul>
       </div>
       <div class="inline-jump">
-        <button class="jump-link" data-open="view-ch04">4장 · 금리·채권·해외 레슨 바로 읽기 →</button>
+        <button class="jump-link" data-open="view-ch04">4장 · 금리·채권·해외 레슨(12문항) 바로 읽기 →</button>
       </div>
     </article>
 
@@ -1950,138 +1950,375 @@
   <!-- ================= 4장 레슨 뷰 ================= -->
   <div id="view-ch04" class="view">
     <header>
-      <div class="eyebrow">주식 × 투운사 네 번째 레슨 · 4장</div>
+      <div class="eyebrow">주식 × 투운사 네 번째 레슨 · 4장 · 금리·채권·해외</div>
       <h1>금리·환율 뉴스가 뜨면 시장이 출렁인다</h1>
-      <p class="lead">"기준금리 동결", "원/달러 1,400원 돌파" 같은 헤드라인이 왜 성장주·채권·해외 ETF를 서로 다르게 흔드는지, 그 연결 고리를 처음부터 놓습니다.</p>
-      <p class="guide-note">투운사 <strong>거시경제 4 + 채권투자운용 6 + 해외증권투자운용 5 = 15문항</strong> 구간입니다. 공식은 세 개만 외우면 됩니다.</p>
+      <p class="lead">“기준금리 동결”, “원/달러 1,400원 돌파” 같은 헤드라인이 왜 성장주·채권·해외 ETF를 서로 다르게 흔드는지, 그 연결 고리를 처음부터 놓습니다. 계산은 <strong>가상의 1,000만 원 계좌와 3년 만기 채권 한 장</strong>으로 끝까지 따라갑니다.</p>
+      <p class="guide-note">이 장도 이 페이지만 읽고 독학할 수 있게 만들었습니다. ① <strong>0단계 기초 10가지</strong>로 금리·채권·환율의 언어를 깔고, ② 1~8단계가 <strong>공식 → 숫자 예시 → 투운사 포인트</strong> 순서로 내려갑니다. ③ 맨 아래 <strong>확인 퀴즈 12문항</strong>은 선택지를 누르면 정답 표시와 <strong>선지별 해설</strong>이 열리고, 인쇄해서 채점할 <strong>정답·해설 요약</strong>이 따로 붙습니다. 이 장이 덮는 투운사 범위는 <strong>거시경제 4 + 채권투자운용 6 + 해외증권투자운용 5 = 15문항</strong>입니다.</p>
     </header>
 
     <div class="toc-box" id="toc-ch04">
       <div class="toc-title">4장 목차 (누르면 해당 부분으로 이동)</div>
       <ul class="toc-list">
         <li><a href="#t4-scene"><span>0단계 · 오늘의 장면</span><span class="toc-sub">출발점</span></a></li>
+        <li><a href="#t4-basics"><span>0단계 기초 · 금리·채권·환율을 재기 전 10가지</span><span class="toc-sub">왕초보 기초</span></a></li>
         <li><a href="#t4-macro"><span>1. GDP·물가·고용과 경기순환</span><span class="toc-sub">거시 4문항</span></a></li>
-        <li><a href="#t4-policy"><span>2. 통화정책과 재정정책</span><span class="toc-sub">거시</span></a></li>
-        <li><a href="#t4-bond"><span>3. 채권 기초: 가격과 금리는 왜 반대로 가나</span><span class="toc-sub">채권 6문항</span></a></li>
-        <li><a href="#t4-duration"><span>4. 듀레이션·볼록성과 채권 전략</span><span class="toc-sub">채권 핵심</span></a></li>
-        <li><a href="#t4-fx"><span>5. 환율과 해외투자: 환헤지 vs 환노출</span><span class="toc-sub">해외 5문항</span></a></li>
-        <li><a href="#t4-quiz"><span>6. 4장 확인 퀴즈 (4문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+        <li><a href="#t4-policy"><span>2. 통화·재정정책과 금리의 전달경로</span><span class="toc-sub">2단계</span></a></li>
+        <li><a href="#t4-price"><span>3. 채권의 가격과 YTM: 할인 계산</span><span class="toc-sub">채권 6문항</span></a></li>
+        <li><a href="#t4-risk"><span>4. 채권 위험과 채권의 종류</span><span class="toc-sub">4단계</span></a></li>
+        <li><a href="#t4-duration"><span>5. 듀레이션과 볼록성: 금리 1%p의 값</span><span class="toc-sub">채권 핵심</span></a></li>
+        <li><a href="#t4-strategy"><span>6. 수익률곡선과 채권 전략</span><span class="toc-sub">6단계</span></a></li>
+        <li><a href="#t4-fx"><span>7. 환율과 환헤지·환노출</span><span class="toc-sub">해외 5문항</span></a></li>
+        <li><a href="#t4-global"><span>8. 해외투자 원화 수익률과 글로벌 배분</span><span class="toc-sub">8단계</span></a></li>
+        <li><a href="#t4-quiz"><span>9. 4장 확인 퀴즈 (12문항)</span><span class="toc-sub">바로 풀기</span></a></li>
+        <li><a href="#t4-answers"><span>10. 정답 및 해설 요약</span><span class="toc-sub">채점용</span></a></li>
       </ul>
     </div>
 
     <div class="scene-box" id="t4-scene">
       <div class="scene-label">오늘의 장면</div>
-      <p>미국 연준이 금리를 0.25%p 올리겠다고 발표한 날, 국내 성장주는 -4%, 은행주는 +1%, 국채 ETF는 -2%, 미국 지수 ETF는 +1%로 갈렸습니다. 같은 뉴스 하나가 자산마다 다른 방향으로 작동하는 이유는 <strong>각 자산이 금리와 환율에 어떻게 연결되어 있는지</strong>가 다르기 때문입니다.</p>
+      <p>미국 연준이 기준금리를 0.25%p 올리겠다고 발표한 날, 국내 성장주는 −4%, 은행주는 +1%, 국채 ETF는 −2%, 미국 지수 ETF는 +1%로 갈렸습니다. 같은 뉴스 하나가 자산마다 다른 방향으로 움직인 이유는 <strong>각 자산이 금리와 환율에 연결된 방식이 다르기</strong> 때문입니다.</p>
+      <p style="margin-bottom:0">성장주는 <strong>미래 이익을 할인하는 비율</strong>이 올라서, 채권은 <strong>이미 정해진 이자를 시장금리로 다시 깎아서</strong>, 미국 ETF는 <strong>달러 자산의 원화 환산</strong>이 달라져서 움직입니다. 이 장은 그 세 연결을 숫자로 확인하는 순서로 갑니다.</p>
     </div>
+
+    <section class="zoom" id="t4-basics">
+      <div class="step-tag">0단계 기초 · 금리·채권·환율의 언어</div>
+      <h2>금리·채권·환율을 재기 전에 알아야 할 10가지</h2>
+      <p>투운사 3과목에서 계산 문제가 두 번째로 많이 나오는 구간입니다. 그런데 재료는 <strong>현금흐름 몇 개, 금리 몇 개, 환율 두 개</strong>뿐입니다. 아래 10개가 몸에 붙으면 뒤의 공식은 같은 이야기의 반복으로 보입니다.</p>
+      <ul>
+        <li><strong>① 금리는 돈의 가격이다.</strong> 명목금리 = 실질금리 + 기대인플레이션(피셔 효과). 은행 예금 6%인데 물가가 2% 오르면 실제 구매력은 약 4% 늘어납니다. 정확한 값은 (1.06 ÷ 1.02) − 1 = <strong>3.92%</strong>이고, 빼기로 근사하면 4%입니다.</li>
+        <li><strong>② 채권에는 네 숫자만 있다.</strong> <strong>액면가</strong>(만기에 돌려받는 원금) · <strong>표면금리</strong>(액면가에 붙는 연 이자율) · <strong>만기</strong>(원금을 돌려받는 날) · <strong>발행자</strong>(누가 빌렸는지). 액면 1만 원·표면 4%면 1년에 400원을 받습니다.</li>
+        <li><strong>③ 채권가격과 시장금리는 반대로 움직인다.</strong> 이미 발행된 채권의 이자는 고정입니다. 시장금리가 오르면 새 채권이 더 많은 이자를 주므로, 기존 채권은 <strong>가격을 내려야</strong> 수익률이 맞춰집니다.</li>
+        <li><strong>④ YTM(만기수익률)은 “지금 가격에 사서 만기까지 들고 있을 때”의 연평균 수익률이다.</strong> 가격이 오르면 YTM은 내려갑니다. 시험에서 “수익률”이라고만 하면 대개 YTM을 말합니다.</li>
+        <li><strong>⑤ 현재수익률 = 표면이자 ÷ 현재가격.</strong> 가격 변동으로 생기는 손익(자본손익)을 빼고 이자만 본 값입니다. 그래서 할인 발행 채권에서는 <strong>표면금리 &lt; 현재수익률 &lt; YTM</strong> 순서가 됩니다.</li>
+        <li><strong>⑥ 할인은 미래의 돈을 오늘 가치로 되돌리는 일이다.</strong> 3년 뒤 1만 원은 오늘의 1만 원이 아닙니다. <strong>현재가치 = 미래금액 ÷ (1 + r)<sup>n</sup></strong>. 금리 r이 클수록, 기간 n이 길수록 더 많이 깎입니다.</li>
+        <li><strong>⑦ 신용스프레드 = 같은 만기 회사채 YTM − 국채 YTM.</strong> 돈을 못 갚을 위험의 값입니다. 등급이 낮을수록, 경기가 나빠 보일수록 벌어집니다(확대).</li>
+        <li><strong>⑧ 듀레이션은 두 가지를 동시에 말한다.</strong> 현금을 회수하는 <strong>평균 기간</strong>이고, 동시에 <strong>금리 민감도</strong>입니다. 수정듀레이션 5는 “금리 1%p에 가격이 약 5% 움직인다”는 뜻입니다.</li>
+        <li><strong>⑨ 환율은 두 나라 돈의 교환비다.</strong> <strong>원/달러 상승 = 원화 약세</strong>입니다. 1,300원에서 1,400원이 되면 같은 1달러가 더 비싸지므로, 달러 자산을 가진 사람의 원화 평가액은 늘어납니다.</li>
+        <li><strong>⑩ 환헤지(H)는 환율 변동을 없애고 비용을 낸다.</strong> 환노출(UH)은 환율 변동을 그대로 안습니다. 헤지 비용은 대략 <strong>두 나라 금리차</strong>에서 나옵니다. 미국 금리가 한국보다 2% 높으면 헤지에 연 2% 정도가 붙습니다.</li>
+      </ul>
+
+      <div class="point">
+        <strong>이 장에서 끝까지 따라갈 계좌 (가상)</strong><br>
+        총 1,000만 원 · 3년 만기 채권 한 장(액면 10,000원 · 표면금리 연 4% · 연 1회 이자) · 시작 시장금리 3% · 원/달러 1,300원 · 미국 지수 ETF 300만 원.<br>
+        뒤에 나오는 계산은 이 계좌의 숫자와, 필요할 때만 바꾼 가정으로 이어집니다. 숫자가 헷갈릴 때 이 줄로 돌아오세요.
+      </div>
+    </section>
 
     <section class="zoom" id="t4-macro">
       <div class="step-tag">줌인 1단계 · 거시경제 (4문항)</div>
       <h2>경제를 재는 세 자: 성장·물가·일자리</h2>
+      <p>금리·채권·환율은 모두 “경제가 지금 어떤 상태인가”에서 출발합니다. 그 상태를 재는 자가 셋입니다.</p>
+      <div class="eq">
+        GDP = C + I + G + (X − M)
+        <small>소비 + 투자 + 정부지출 + 순수출(수출 − 수입)입니다. <strong>순수출은 반드시 들어갑니다.</strong> 실질GDP는 물가 영향을 걷어낸 값이고, GDP 디플레이터 = 명목GDP ÷ 실질GDP × 100입니다.</small>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>재는 자</th><th>대표 지표</th><th>금리와의 연결</th></tr></thead>
+          <tbody>
+            <tr><td><strong>성장</strong></td><td>실질GDP, 설비투자, 경기선행지수</td><td>성장이 뜨거우면 금리를 올려 식힙니다</td></tr>
+            <tr><td><strong>물가</strong></td><td>소비자물가(CPI), 생산자물가(PPI), 근원CPI</td><td>물가↑ → 긴축 압력↑ → 금리↑</td></tr>
+            <tr><td><strong>고용</strong></td><td>실업률, 신규 고용, 시간당 임금</td><td>임금↑ → 물가 압력↑ → 금리↑</td></tr>
+          </tbody>
+        </table>
+      </div>
       <ul>
-        <li><strong>GDP</strong> = 소비(C) + 투자(I) + 정부지출(G) + 순수출(X−M). 실질GDP는 물가 영향을 걷어낸 값입니다.</li>
-        <li><strong>물가</strong>: 소비자물가지수(CPI)와 생산자물가지수(PPI). 인플레이션이 높으면 중앙은행이 금리를 올립니다.</li>
-        <li><strong>고용</strong>: 실업률, 신규 고용, 임금 상승률. 고용이 너무 뜨거우면 물가 압력이 커집니다.</li>
-        <li><strong>경기순환 4국면</strong>: 회복 → 확장 → 후퇴 → 침체. 전통적으로 회복기엔 주식, 확장 후반엔 원자재, 후퇴기엔 채권, 침체기엔 현금이 상대적으로 강했습니다.</li>
-        <li><strong>장단기 금리차 역전</strong>(단기금리 &gt; 장기금리)은 역사적으로 침체의 선행 신호로 읽혀 왔습니다.</li>
+        <li><strong>실업률의 분모</strong>는 전체 인구가 아니라 <strong>경제활동인구</strong>(일할 의사가 있는 사람)입니다. 고용률은 <strong>15세 이상 인구</strong> 중 취업자 비율이라 분모가 다릅니다.</li>
+        <li><strong>실질금리 = 명목금리 − 물가상승률</strong>(근사). 물가가 오르면 같은 명목금리라도 실질금리는 낮아져 채권 매력이 줄어듭니다.</li>
+        <li><strong>경기순환 4국면</strong>: 회복 → 확장 → 후퇴 → 침체. 전통적으로 <strong>회복기엔 주식, 확장 후반엔 원자재, 후퇴기엔 채권, 침체기엔 현금</strong>이 상대적으로 강했습니다.</li>
+        <li><strong>장단기 금리차 역전</strong>(단기금리 &gt; 장기금리, 예: 2년 5.0% &gt; 10년 4.6%)은 역사적으로 침체의 선행 신호로 읽혀 왔습니다. 다만 시차가 6~24개월이라 “역전 = 즉시 침체”는 아닙니다.</li>
+        <li><strong>생산자물가(PPI)는 소비자물가(CPI)보다 먼저 움직이는 경향</strong>이 있습니다. 원자재·중간재 가격이 먼저 오르고 소비자가격으로 전가되기 때문입니다.</li>
       </ul>
+      <div class="eq">
+        실질성장률 = (1 + 명목성장률) ÷ (1 + 물가상승률) − 1
+        <small>예: 명목성장률 6%, GDP 디플레이터 상승률 2%면 실질성장률 = 1.06 ÷ 1.02 − 1 ≈ <strong>3.9%</strong>입니다. 빼기로 근사하면 4%지만, 정확한 계산 문제에서는 나눗셈을 씁니다.</small>
+      </div>
       <div class="point">
-        <strong>투운사 포인트:</strong> 경기 국면별 자산 배분 표가 거의 매번 나옵니다. "물가 상승 → 실질금리 하락 → 채권 매력 감소"의 연결도 자주 물어요. GDP에서 순수출이 빠지면 안 됩니다.
+        <strong>투운사 포인트:</strong> 경기 국면별 자산 배분 표가 거의 매번 나옵니다. “물가 상승 → 실질금리 하락 → 채권 매력 감소”의 연결도 자주 물어요. GDP에서 순수출을 빼먹은 선지, 실업률 분모를 “전체 인구”로 바꾼 선지가 단골 함정입니다.
       </div>
     </section>
 
     <section class="zoom" id="t4-policy">
-      <div class="step-tag">줌인 2단계 · 정책</div>
+      <div class="step-tag">줌인 2단계 · 통화정책과 재정정책</div>
       <h2>금리를 올리는 쪽과 세금을 쓰는 쪽</h2>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th></th><th>통화정책</th><th>재정정책</th></tr></thead>
           <tbody>
-            <tr><td>주체</td><td>중앙은행(한국은행·연준)</td><td>정부·국회</td></tr>
+            <tr><td>주체</td><td>중앙은행(한국은행·미 연준)</td><td>정부·국회</td></tr>
             <tr><td>도구</td><td>기준금리, 공개시장조작, 지급준비율</td><td>정부지출, 세율</td></tr>
-            <tr><td>긴축의 효과</td><td>금리↑, 채권가격↓, 성장주 부담, 통화 강세</td><td>지출↓·증세 → 총수요↓</td></tr>
-            <tr><td>완화의 효과</td><td>금리↓, 유동성↑, 위험자산 선호</td><td>지출↑·감세 → 총수요↑</td></tr>
+            <tr><td>긴축의 효과</td><td>금리↑ · 채권가격↓ · 성장주 부담 · 통화 강세</td><td>지출↓·증세 → 총수요↓</td></tr>
+            <tr><td>완화의 효과</td><td>금리↓ · 유동성↑ · 위험자산 선호</td><td>지출↑·감세 → 총수요↑</td></tr>
+            <tr><td>시차</td><td>짧음(수 주~수 개월)</td><td>김(예산 편성·집행)</td></tr>
           </tbody>
         </table>
       </div>
       <ul>
-        <li><strong>금리 인상이 주식에 미치는 경로</strong>: 할인율↑ → 미래 이익의 현재가치↓(특히 성장주), 기업 이자비용↑, 채권 대비 주식 매력↓.</li>
-        <li><strong>금리 인하</strong>는 반대로 작동하지만, 경기 침체 때문에 내리는 경우에는 주가가 오히려 빠질 수 있습니다. <strong>왜 내리는지</strong>가 중요합니다.</li>
-        <li>환율도 금리차를 따라 움직입니다. 한국 금리가 미국보다 낮아지면 원화 약세 압력이 커집니다.</li>
+        <li><strong>금리 인상이 주식에 미치는 세 경로</strong>: ① 할인율↑ → 미래 이익의 현재가치↓(특히 성장주) ② 기업 이자비용↑ ③ 채권 대비 주식 매력↓.</li>
+        <li><strong>왜 내리는지가 중요합니다.</strong> 경기가 좋아서가 아니라 <strong>침체를 막으려고</strong> 내리면, 금리 인하에도 주가는 오히려 빠질 수 있습니다.</li>
+        <li><strong>환율도 금리차를 따라 움직입니다.</strong> 한국 금리가 미국보다 상대적으로 낮아지면 원화를 팔고 달러를 사려는 압력이 커져 <strong>원화 약세(원/달러 상승)</strong>가 됩니다.</li>
+        <li><strong>재정정책의 부작용</strong>: 정부 지출이 민간 투자를 밀어내는 <strong>구축효과</strong>, 국가 부채 증가, 집행 시차. 감세·지출 확대는 총수요를 키우지만 물가를 자극할 수 있습니다.</li>
+        <li><strong>양적완화(QE)</strong>는 중앙은행이 국채를 사서 시중에 돈을 푸는 것, <strong>양적긴축(QT)</strong>은 반대입니다. 기준금리가 0에 가까울 때 쓰는 비전통 수단입니다.</li>
       </ul>
+      <div class="eq">
+        고든 성장모형 P = D ÷ (r − g) 로 보는 금리 민감도
+        <small>배당 D 1, 성장률 g 3%, 할인율 r이 8%→9%로 오르면 P는 1÷0.05 = 20에서 1÷0.06 ≈ 16.67로, <strong>−16.7%</strong>입니다. 분모가 작을수록(성장주일수록 r 변화에 더 크게 흔들립니다).</small>
+      </div>
       <div class="point">
-        <strong>투운사 포인트:</strong> "금리 상승기에 유리한 자산/불리한 자산"을 고르는 문제, 그리고 재정정책과 통화정책의 주체를 바꿔 놓는 문제가 나옵니다.
+        <strong>투운사 포인트:</strong> “금리 상승기에 유리한 자산/불리한 자산”을 고르는 문제, 통화정책과 재정정책의 <strong>주체를 바꿔 놓는 문제</strong>가 나옵니다. 중앙은행이 세율을 정한다거나 정부가 기준금리를 정한다는 선지는 틀립니다.
       </div>
     </section>
 
-    <section class="zoom" id="t4-bond">
+    <section class="zoom" id="t4-price">
       <div class="step-tag">줌인 3단계 · 채권투자운용 (6문항)</div>
-      <h2>채권은 빌려주고 이자를 받는 종이</h2>
+      <h2>채권 가격은 미래의 이자를 오늘로 끌어오는 계산이다</h2>
+      <p>채권 가격은 “앞으로 받을 이자와 원금을 시장금리로 할인한 값의 합”입니다. 이 한 줄이 3장의 핵심입니다.</p>
       <div class="eq">
-        채권가격 = Σ [표면이자 ÷ (1+y)<sup>t</sup>] + 액면가 ÷ (1+y)<sup>n</sup>
-        <small>y는 시장금리(할인율). 금리가 오르면 미래의 이자·원금을 더 세게 깎아 현재가치가 낮아집니다.</small>
+        P = Σ<sub>t=1..n</sub> [ C ÷ (1+y)<sup>t</sup> ] + F ÷ (1+y)<sup>n</sup>
+        <small>P는 가격, C는 매년 이자(액면가 × 표면금리), F는 액면가, y는 시장금리(YTM), n은 남은 햇수입니다. 금리 y가 오르면 분모가 커져 P가 작아집니다.</small>
+      </div>
+      <p>계좌의 채권 한 장(액면 10,000원 · 표면 4% · 3년)을 시장금리별로 계산해 봅니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>시장금리 y</th><th>계산</th><th>가격</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td>3%</td><td>400÷1.03 + 400÷1.0609 + 10,400÷1.092727</td><td><strong>10,283원</strong></td><td>할증발행(프리미엄)</td></tr>
+            <tr><td>4%</td><td>표면금리 = 시장금리</td><td><strong>10,000원</strong></td><td>액면발행</td></tr>
+            <tr><td>5%</td><td>400÷1.05 + 400÷1.1025 + 10,400÷1.157625</td><td><strong>9,728원</strong></td><td>할인발행(디스카운트)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eq">
+        현재수익률 = 400 ÷ 9,728 = <strong>4.11%</strong> &nbsp;|&nbsp; 표면금리 4% &lt; 현재수익률 4.11% &lt; YTM 5%
+        <small>할인 발행 채권은 만기에 액면가 10,000원을 돌려받으므로 연 272원의 자본이득이 더해집니다. 그래서 YTM이 가장 큽니다. 반대로 할증 발행 채권은 <strong>YTM &lt; 현재수익률 &lt; 표면금리</strong>가 됩니다.</small>
       </div>
       <ul>
-        <li><strong>가격과 금리는 반대로</strong> 움직입니다. 이미 발행된 채권의 이자는 고정인데 시장금리가 오르면 새 채권이 더 매력적이므로, 기존 채권 가격이 내려가 수익률이 맞춰집니다.</li>
-        <li><strong>YTM(만기수익률)</strong>: 지금 가격에 사서 만기까지 들고 있을 때의 연평균 수익률. 가격이 오르면 YTM은 내려갑니다.</li>
-        <li><strong>신용등급</strong>이 낮을수록 부도 위험이 커 <strong>신용스프레드</strong>(국채 대비 추가 금리)가 붙습니다.</li>
-        <li><strong>만기 구조</strong>: 단기채는 금리 변동에 덜 민감하고, 장기채는 크게 흔들립니다.</li>
-        <li><strong>채권 종류</strong>: 국채·지방채·회사채, 물가연동채, 후순위채, 전환사채(CB: 주식으로 전환 가능).</li>
+        <li><strong>표면금리 = YTM은 액면발행일 때만</strong> 성립합니다. 시험은 이 등식을 깨뜨리는 선지를 자주 냅니다.</li>
+        <li><strong>만기가 길수록 가격 변동이 큽니다.</strong> 같은 금리 변화라도 3년 채권보다 10년 채권이 더 크게 흔들립니다(5단계 듀레이션).</li>
+        <li><strong>YTM을 모를 때 근사식</strong>: YTM ≈ [C + (F − P) ÷ n] ÷ [(F + P) ÷ 2]. 9,728원이면 [400 + 272÷3] ÷ [(10,000+9,728)÷2] = 490.7 ÷ 9,864 ≈ <strong>4.97%</strong>로 5%에 가깝습니다.</li>
       </ul>
       <div class="point">
-        <strong>투운사 포인트:</strong> "금리 상승 → 채권가격 하락"은 기본이고, 그 위에 <strong>만기가 길수록·표면금리가 낮을수록 더 크게 빠진다</strong>는 조건이 붙습니다. YTM과 현재 수익률을 구분하는 문제도 나옵니다.
+        <strong>투운사 포인트:</strong> “금리 상승 → 채권가격 하락”은 기본이고, 그 위에 <strong>만기가 길수록·표면금리가 낮을수록 더 크게 빠진다</strong>는 조건이 붙습니다. 가격을 직접 계산시키는 문제는 할인 계수 (1+y)<sup>t</sup>를 정확히 쓰는지 봅니다.
+      </div>
+    </section>
+
+    <section class="zoom" id="t4-risk">
+      <div class="step-tag">줌인 4단계 · 채권의 위험과 종류</div>
+      <h2>채권은 안전자산이 아니라 ‘덜 흔들리는 자산’이다</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>위험</th><th>내용</th><th>금리와의 관계</th></tr></thead>
+          <tbody>
+            <tr><td><strong>금리위험</strong></td><td>시장금리가 올라 보유 채권 가격이 하락</td><td>금리↑ → 손실. 듀레이션으로 측정</td></tr>
+            <tr><td><strong>재투자위험</strong></td><td>받은 이자를 더 낮은 금리로 굴려야 함</td><td>금리↓ → 손실. 금리위험과 <strong>반대 방향</strong></td></tr>
+            <tr><td><strong>신용위험</strong></td><td>발행자가 이자·원금을 못 갚음</td><td>스프레드로 측정, 등급으로 가늠</td></tr>
+            <tr><td><strong>유동성위험</strong></td><td>팔고 싶을 때 제값에 못 팜</td><td>거래량 적은 회사채에서 큼</td></tr>
+            <tr><td><strong>인플레이션위험</strong></td><td>물가가 이자보다 빨리 올라 실질가치 하락</td><td>실질금리 하락과 같음</td></tr>
+            <tr><td><strong>콜위험</strong></td><td>발행자가 조기 상환(콜)해 원하는 수익을 못 얻음</td><td>금리 하락기에 커짐</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>금리위험과 재투자위험은 서로 상쇄됩니다.</strong> 금리가 오르면 보유 채권 가격은 떨어지지만 받은 이자는 높은 금리로 굴릴 수 있습니다. 두 힘이 정확히 상쇄되는 지점이 <strong>면역(immunization)</strong>입니다(6단계).</li>
+        <li><strong>신용등급</strong>: AAA~BBB−가 <strong>투자등급</strong>, BB+ 이하는 <strong>투기등급(하이일드)</strong>입니다. 등급이 내려가면 스프레드가 벌어져 가격이 떨어집니다.</li>
+        <li><strong>신용스프레드 확대는 경기 악화·위험 회피의 신호</strong>입니다. 같은 시기에 국채금리는 오히려 내려가는(안전자산 선호) 경우가 많아, 회사채와 국채가 반대로 움직이기도 합니다.</li>
+        <li><strong>채권 종류</strong>: 국채·지방채·특수채·회사채·금융채, 이표채·할인채·복리채, <strong>물가연동채</strong>(원금 또는 이자를 CPI에 연동), <strong>후순위채</strong>(갚는 순서가 뒤), <strong>CB</strong>(주식 전환사채)·<strong>EB</strong>(교환사채)·<strong>BW</strong>(신주인수권부사채), ABS·MBS(자산·주택저당증권).</li>
+        <li><strong>CB는 주가가 오르면 주식으로 바뀌어</strong> 발행사 입장에서 부채가 줄고, 투자자 입장에서 주가 상승의 이익을 얻습니다. 대신 표면금리는 낮습니다.</li>
+      </ul>
+      <div class="eq">
+        회사채 YTM = 국채 YTM + 신용스프레드
+        <small>예: 3년 국채 3.5%에 신용스프레드 250bp(2.5%p)가 붙으면 회사채 YTM은 <strong>6.0%</strong>입니다. bp는 0.01%p이므로 100bp = 1%p입니다.</small>
+      </div>
+      <div class="point">
+        <strong>투운사 포인트:</strong> “채권은 원금이 보장되므로 위험이 없다”는 대표적 오답입니다. <strong>금리위험 vs 재투자위험의 방향</strong>을 뒤집는 문제, 신용등급과 스프레드 방향을 묻는 문제가 자주 나옵니다.
       </div>
     </section>
 
     <section class="zoom" id="t4-duration">
-      <div class="step-tag">줌인 4단계 · 채권 핵심 공식</div>
-      <h2>듀레이션: 금리 1%p에 얼마나 흔들리는가</h2>
+      <div class="step-tag">줌인 5단계 · 채권 핵심 공식</div>
+      <h2>듀레이션: 금리 1%p가 내 채권에 얼마인가</h2>
+      <p>맥컬레이 듀레이션은 <strong>현금흐름을 받는 시점을 금액으로 가중평균한 값</strong>입니다. “평균 회수기간”이면서, 동시에 금리 민감도의 재료가 됩니다.</p>
       <div class="eq">
-        수정듀레이션 = 맥컬레이 듀레이션 ÷ (1 + y/m) &nbsp;|&nbsp; 가격변화율 ≈ −수정듀레이션 × Δy
-        <small>수정듀레이션 5인 채권은 금리가 1%p 오르면 가격이 약 5% 하락합니다. 실제로는 볼록성 때문에 조금 덜 빠집니다.</small>
+        D<sub>Mac</sub> = Σ [ t × PV(CF<sub>t</sub>) ] ÷ P &nbsp;&nbsp;|&nbsp;&nbsp; D<sub>mod</sub> = D<sub>Mac</sub> ÷ (1 + y/m)<br>
+        ΔP ÷ P ≈ −D<sub>mod</sub> × Δy
+        <small>m은 연간 이자 지급 횟수(연 1회면 1). 수정듀레이션 5인 채권은 금리 1%p 상승에 가격이 약 5% 하락합니다.</small>
       </div>
-      <ul>
-        <li><strong>맥컬레이 듀레이션</strong>은 현금흐름을 받는 시점의 가중평균, 즉 <strong>평균 회수기간</strong>입니다.</li>
-        <li><strong>듀레이션이 큰 조건</strong>: 만기가 길다, 표면금리가 낮다, YTM이 낮다. 제로쿠폰채는 만기와 듀레이션이 같습니다.</li>
-        <li><strong>볼록성</strong>: 금리가 크게 움직일 때 듀레이션만으로는 부족해 보정하는 값. 금리가 오르면 예상보다 덜 빠지고, 내리면 더 오르는 비대칭입니다.</li>
-        <li><strong>면역(Immunization)</strong>: 자산과 부채의 듀레이션을 맞춰 금리 변동이 순자산에 영향을 주지 않게 합니다.</li>
-      </ul>
+      <p>계좌의 채권(3년 · 표면 4% · y 4% · 액면발행 가격 10,000원)으로 직접 계산합니다.</p>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>전략</th><th>모양</th><th>기대</th></tr></thead>
+          <thead><tr><th>시점 t</th><th>현금흐름</th><th>현재가치(÷1.04<sup>t</sup>)</th><th>t × PV</th></tr></thead>
           <tbody>
-            <tr><td>사다리</td><td>만기를 고르게 분산</td><td>안정적 이자 재투자</td></tr>
-            <tr><td>바벨</td><td>단기 + 장기 집중</td><td>금리 급변 시 유연</td></tr>
-            <tr><td>면역</td><td>듀레이션 일치</td><td>금리 위험 제거</td></tr>
-            <tr><td>캐리</td><td>고금리 채권 보유</td><td>이자수익 극대화</td></tr>
+            <tr><td>1년</td><td>400</td><td>384.62</td><td>384.62</td></tr>
+            <tr><td>2년</td><td>400</td><td>369.82</td><td>739.65</td></tr>
+            <tr><td>3년</td><td>10,400</td><td>9,245.56</td><td>27,736.68</td></tr>
+            <tr><td><strong>합계</strong></td><td>—</td><td><strong>10,000.00</strong></td><td><strong>28,860.95</strong></td></tr>
           </tbody>
         </table>
       </div>
+      <div class="eq">
+        D<sub>Mac</sub> = 28,860.95 ÷ 10,000 = <strong>2.886년</strong> &nbsp;|&nbsp; D<sub>mod</sub> = 2.886 ÷ 1.04 = <strong>2.775</strong>
+        <small>금리가 1%p 오르면 가격은 약 2.775% 하락해 10,000 → 9,722원이 됩니다. 실제 가격(5%일 때)은 9,728원으로, 계산보다 조금 덜 빠집니다. 이 차이가 볼록성입니다.</small>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>듀레이션이 커지는 조건</th><th>이유</th></tr></thead>
+          <tbody>
+            <tr><td><strong>만기가 길다</strong></td><td>먼 미래 현금흐름의 비중이 커 할인 영향이 큼</td></tr>
+            <tr><td><strong>표면금리가 낮다</strong></td><td>중간 이자가 적어 원금 회수가 늦어짐</td></tr>
+            <tr><td><strong>YTM이 낮다</strong></td><td>할인율이 작아 먼 현금흐름의 가치가 커짐</td></tr>
+            <tr><td><strong>제로쿠폰채</strong></td><td>중간 현금흐름이 없어 <strong>D<sub>Mac</sub> = 만기</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>볼록성(convexity)</strong>은 가격-금리 곡선의 휘어짐입니다. 금리가 크게 움직일 때 듀레이션만으로는 부족해 <strong>+½ × 볼록성 × (Δy)²</strong>을 더합니다.</li>
+        <li><strong>볼록성은 양(+)입니다.</strong> 금리가 오르면 예상보다 <strong>덜</strong> 빠지고, 내리면 예상보다 <strong>더</strong> 오릅니다. 그래서 같은 듀레이션이면 볼록성이 큰 채권이 유리합니다.</li>
+        <li><strong>면역(immunization)</strong>: 자산과 부채의 듀레이션을 맞춰 금리 변동이 순자산에 영향을 주지 않게 합니다. 시간이 지나면 듀레이션이 변하므로 <strong>주기적 재조정</strong>이 필요합니다.</li>
+      </ul>
+      <div class="eq">
+        볼록성 보정 계산: D<sub>mod</sub> 5, 볼록성 30, Δy = +1%p
+        <small>ΔP/P ≈ −5 × 0.01 + ½ × 30 × (0.01)² = −0.05 + 0.0015 = <strong>−4.85%</strong>. 듀레이션만 쓰면 −5%로 과대평가합니다.</small>
+      </div>
       <div class="point">
-        <strong>투운사 포인트:</strong> 수정듀레이션으로 가격 변화율을 계산하는 문제가 가장 많이 나옵니다. "듀레이션은 만기와 같다"(제로쿠폰만 같음)는 함정도 기억하세요. 금리 하락기에는 듀레이션이 긴 채권이 유리합니다.
+        <strong>투운사 포인트:</strong> 수정듀레이션으로 <strong>가격 변화율을 계산</strong>하는 문제가 가장 많이 나옵니다. “듀레이션은 만기와 같다”(제로쿠폰만 같음)는 함정, “금리 하락기에는 듀레이션이 <strong>긴</strong> 채권이 유리”라는 방향을 확인하세요.
+      </div>
+    </section>
+
+    <section class="zoom" id="t4-strategy">
+      <div class="step-tag">줌인 6단계 · 수익률곡선과 채권 전략</div>
+      <h2>같은 채권인데 만기마다 금리가 다른 이유</h2>
+      <p>만기별 YTM을 이은 선이 <strong>수익률곡선</strong>입니다. 보통은 우상향(정상)이지만, 모양이 바뀌면 시장의 기대가 바뀐 신호입니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>모양</th><th>의미</th><th>해석</th></tr></thead>
+          <tbody>
+            <tr><td>정상(우상향)</td><td>장기금리 &gt; 단기금리</td><td>경기 확장 기대, 만기 프리미엄</td></tr>
+            <tr><td>평평</td><td>장단기 차이 거의 없음</td><td>경기 둔화·정책 전환의 경계</td></tr>
+            <tr><td><strong>역전(우하향)</strong></td><td>단기금리 &gt; 장기금리</td><td>긴축으로 단기는 높고, 미래 경기·금리 하락을 반영 → <strong>침체 선행 신호</strong></td></tr>
+            <tr><td>험프(혹)</td><td>중기 금리만 높음</td><td>일시적 자금 수급 불균형</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>기대가설</strong>: 장기금리 = 앞으로의 단기금리 기대의 평균. <strong>유동성프리미엄가설</strong>: 장기는 불확실성이 커서 프리미엄이 더 붙습니다. <strong>시장분할가설</strong>: 만기별로 수요·공급이 따로 움직입니다.</li>
+        <li><strong>사다리(ladder)</strong>: 만기를 고르게 분산해 매년 만기가 돌아오게 합니다. 재투자 시점이 나뉘어 안정적입니다.</li>
+        <li><strong>바벨(barbell)</strong>: 단기와 장기에 집중하고 중기는 비웁니다. 금리 급변 시 대응이 유연하지만 변동성이 큽니다.</li>
+        <li><strong>금리 방향 베팅</strong>: 하락기엔 <strong>듀레이션을 길게</strong>(장기채), 상승기엔 <strong>짧게</strong>(단기채·변동금리).</li>
+        <li><strong>캐리 전략</strong>: 우상향 곡선에서 단기로 빌려 장기에 투자해 금리차를 먹는 것. 곡선이 역전되면 손실이 납니다.</li>
+      </ul>
+      <div class="eq">
+        기대가설로 1년 뒤 1년 금리 구하기: 1년 3%, 2년 4%
+        <small>(1.04)² ÷ 1.03 − 1 = 1.0816 ÷ 1.03 − 1 = <strong>5.01%</strong>. 시장은 1년 뒤 1년 금리가 약 5%가 되리라고 보고 있다는 뜻입니다.</small>
+      </div>
+      <div class="point">
+        <strong>투운사 포인트:</strong> “금리 하락기에는 장기채가 유리”가 기본이고, <strong>역전된 수익률곡선 = 침체 신호</strong>가 단골입니다. 사다리·바벨·면역 전략의 특징을 서로 바꿔 놓는 선지도 나옵니다.
       </div>
     </section>
 
     <section class="zoom" id="t4-fx">
-      <div class="step-tag">줌인 5단계 · 해외증권투자운용 (5문항)</div>
+      <div class="step-tag">줌인 7단계 · 해외증권투자운용 (5문항)</div>
       <h2>달러로 벌어도 원화로 바꾸면 달라진다</h2>
+      <p>해외투자 수익률에는 <strong>자산 수익률</strong>과 <strong>환율 변동</strong>이 곱해집니다. 둘 중 하나만 봐서는 실제 통장에 들어오는 돈을 알 수 없습니다.</p>
+      <div class="eq">
+        (1 + R<sub>원화</sub>) = (1 + R<sub>현지통화</sub>) × (1 + 환율변화율)
+        <small>환율변화율 = (나중 환율 ÷ 처음 환율) − 1입니다. 원/달러가 1,300 → 1,400이면 +7.69%입니다.</small>
+      </div>
       <ul>
-        <li><strong>원/달러 환율 상승</strong> = 원화 약세. 미국 주식에 투자한 사람은 같은 달러 수익이라도 원화로 바꾸면 이익이 커집니다. 수출기업에는 유리, 수입기업에는 불리합니다.</li>
-        <li><strong>환헤지(H)</strong>: 환율 변동 손익을 없애는 상품. 대신 헤지 비용(양국 금리차)이 발생합니다.</li>
-        <li><strong>환노출(UH)</strong>: 환율 변동을 그대로 반영. 원화 약세기에 유리하고 강세기에 불리합니다.</li>
-        <li><strong>ADR·GDR</strong>: 외국 기업 주식을 자국 거래소에서 사고팔 수 있게 만든 예탁증서. 원주와 가격 차이가 생기면 차익거래가 작동합니다.</li>
-        <li><strong>글로벌 자산배분</strong>: 국가 간 상관계수가 낮아 분산효과가 생기지만, 환율이라는 위험이 하나 더 붙습니다.</li>
+        <li><strong>원/달러 상승 = 원화 약세</strong>. 미국 주식에 투자한 사람은 같은 달러 수익이라도 원화로 바꾸면 이익이 커집니다. <strong>수출기업에 유리, 수입기업·외화 부채 기업에 불리</strong>합니다.</li>
+        <li><strong>환헤지(H)</strong>: 선물환 매도 등으로 환율 변동 손익을 상쇄합니다. 대신 <strong>헤지 비용</strong>이 듭니다. 상품 이름 뒤의 (H)가 표시입니다.</li>
+        <li><strong>환노출(UH)</strong>: 환율 변동을 그대로 반영합니다. 원화 약세기에 유리하고 강세기에 불리합니다.</li>
+        <li><strong>환율 결정이론</strong>: 장기적으로는 <strong>구매력평가(PPP)</strong>, 단기적으로는 <strong>이자율평가</strong>(금리가 높은 통화는 선물환에서 할인), 물가·금리 차이는 <strong>국제피셔효과</strong>로 연결됩니다.</li>
+        <li><strong>ADR·GDR</strong>: 외국 기업 주식을 자국 거래소에서 사고팔 수 있게 만든 <strong>예탁증서</strong>입니다. 원주와 가격이 벌어지면 차익거래가 작동해 다시 좁혀집니다.</li>
+      </ul>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>상황</th><th>환노출(UH)</th><th>환헤지(H)</th></tr></thead>
+          <tbody>
+            <tr><td>원화 약세(환율↑)</td><td><strong>환차익</strong>이 더해짐</td><td>환율 영향 제거, 자산 수익률만</td></tr>
+            <tr><td>원화 강세(환율↓)</td><td>환차손이 깎아먹음</td><td>환율 영향 제거</td></tr>
+            <tr><td>비용</td><td>없음(변동성은 큼)</td><td>헤지 비용 ≈ 양국 금리차</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="point">
+        <strong>투운사 포인트:</strong> “원화 강세기에는 환노출 상품이 불리하다”를 방향으로 묻습니다. <strong>헤지 비용이 금리차에서 나온다</strong>는 점, ADR 가격이 원주와 괴리되면 차익거래로 수렴한다는 점도 단골입니다.
+      </div>
+    </section>
+
+    <section class="zoom" id="t4-global">
+      <div class="step-tag">줌인 8단계 · 계좌에서 실제로 계산하는 해외투자</div>
+      <h2>해외투자 원화 수익률과 글로벌 자산배분</h2>
+      <p>이제 계좌의 미국 지수 ETF 300만 원으로 실제 숫자를 만들어 봅니다.</p>
+      <div class="eq">
+        예 ①: 미국 지수 +10%, 원/달러 1,300 → 1,400
+        <small>환율변화율 = 1,400 ÷ 1,300 − 1 = +7.69%. 원화수익률 = 1.10 × 1.0769 − 1 = <strong>+18.46%</strong>. 달러로 10% 벌었는데 원화로는 18.5%가 된 것입니다.</small>
+      </div>
+      <div class="eq">
+        예 ②: 미국 지수 +10%, 원/달러 1,300 → 1,200 (원화 강세)
+        <small>환율변화율 = 1,200 ÷ 1,300 − 1 = −7.69%. 원화수익률 = 1.10 × 0.9231 − 1 = <strong>+1.54%</strong>. 자산이 10% 올랐는데 환차손이 대부분을 먹었습니다.</small>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>자산</th><th>현지 수익률</th><th>환율 변화</th><th>원화 수익률</th></tr></thead>
+          <tbody>
+            <tr><td>미국 주식 ETF (환노출)</td><td>+8%</td><td>+5%</td><td>1.08 × 1.05 − 1 = <strong>+13.40%</strong></td></tr>
+            <tr><td>일본 주식 ETF (환노출)</td><td>−3%</td><td>엔 +5%</td><td>0.97 × 1.05 − 1 = <strong>+1.85%</strong></td></tr>
+            <tr><td>국내 채권</td><td>+4%</td><td>—</td><td><strong>+4.00%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eq">
+        포트폴리오 원화 수익률(비중 40 / 30 / 30)
+        <small>0.4 × 13.40 + 0.3 × 1.85 + 0.3 × 4.00 = 5.36 + 0.555 + 1.20 = <strong>+7.12%</strong>. 자산 수익률만 보면 8·(−3)·4%였는데, 환율을 넣으면 순위와 총액이 모두 달라집니다.</small>
+      </div>
+      <ul>
+        <li><strong>글로벌 분산의 효과</strong>는 국가 간 상관계수가 낮아서 생깁니다. 대신 <strong>환율이라는 위험이 하나 더</strong> 붙고, 세금·거래시간·유동성 차이도 따라옵니다.</li>
+        <li><strong>환헤지 비중을 정하는 것</strong>이 글로벌 배분의 한 축입니다. 환율 방향을 맞히려는 것이 아니라, 감당할 변동성을 정하는 일입니다.</li>
+        <li><strong>해외 채권</strong>은 금리와 환율 <strong>두 축</strong>이 겹칩니다. 미국 금리가 오르고 달러가 강해지면 두 효과가 상쇄될 수도, 같은 방향으로 겹칠 수도 있습니다.</li>
       </ul>
       <div class="point">
-        <strong>투운사 포인트:</strong> "원화 강세기에는 환노출 상품이 불리하다"를 방향으로 묻습니다. 헤지 비용이 금리차에서 나온다는 점, ADR 가격이 원주와 괴리되면 차익거래로 수렴한다는 점도 단골입니다.
+        <strong>투운사 포인트:</strong> 원화 수익률 계산은 <strong>곱셈</strong>입니다. “10% + 7.69% = 17.69%”처럼 더하는 선지가 대표적 함정입니다. 정확한 값은 18.46%입니다.
       </div>
     </section>
 
     <div class="quiz-wrap" id="t4-quiz">
-      <h2 class="quiz-head">4장 확인 퀴즈 (4문항)</h2>
-      <p class="quiz-sub">선택지를 누르면 바로 정답과 해설이 열립니다.</p>
+      <h2 class="quiz-head">4장 확인 퀴즈 (12문항)</h2>
+      <p class="quiz-sub">선택지를 누르면 정답이 표시되고, 아래에 <strong>정답 풀이와 선지별 해설</strong>이 함께 열립니다. 인쇄해서 풀 때는 해설을 접어 두고 먼저 풀어 보세요.</p>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 1 · 피셔 효과</div>
+        <div class="q-text">명목금리가 6%, 기대 인플레이션이 2%일 때 실질금리에 가장 가까운 값은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 8%</button>
+          <button class="choice-btn" data-idx="1">② 약 4%</button>
+          <button class="choice-btn" data-idx="2">③ 약 8.1%</button>
+          <button class="choice-btn" data-idx="3">④ 약 3%</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          실질금리 ≈ 명목금리 − 물가상승률 = 6 − 2 = 4%이고, 정확히는 (1.06 ÷ 1.02) − 1 = <strong>3.92%</strong>입니다.<br>
+          ① 물가를 더한 값(6+2), ③ 빼는 대신 곱한 값(1.06×1.02−1 = 8.12%), ④ 5%−2%처럼 다른 금리를 쓴 값입니다.
+        </div>
+      </div>
 
       <div class="q-item" data-ans="2">
-        <div class="q-num">문항 1 · 채권가격과 금리</div>
+        <div class="q-num">문항 2 · 채권 가격 계산</div>
+        <div class="q-text">액면가 10,000원, 표면금리 연 4%(연 1회 지급), 만기 3년인 채권의 시장금리가 5%일 때 가격에 가장 가까운 값은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 9,000원</button>
+          <button class="choice-btn" data-idx="1">② 10,000원</button>
+          <button class="choice-btn" data-idx="2">③ 9,728원</button>
+          <button class="choice-btn" data-idx="3">④ 10,283원</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          400÷1.05 + 400÷1.1025 + 10,400÷1.157625 = 380.95 + 362.81 + 8,983.91 = <strong>약 9,728원</strong>입니다. 시장금리가 표면금리보다 높으므로 할인 발행됩니다.<br>
+          ② 표면금리와 시장금리가 같을 때(액면발행)의 가격입니다. ④ 시장금리가 3%로 내려갈 때의 가격(10,283원)입니다. ① 할인 폭을 과대하게 잡은 값입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 3 · 가격과 YTM의 방향</div>
         <div class="q-text">시장금리가 3%에서 4%로 오를 때 기존 채권에 일어나는 일로 옳은 것은?</div>
         <div class="choices">
           <button class="choice-btn" data-idx="0">① 채권 가격이 오르고 YTM도 오른다.</button>
@@ -2091,42 +2328,141 @@
         </div>
         <div class="q-exp">
           <strong>정답 ③</strong><br>
-          기존 채권의 이자는 고정인데 새 채권이 더 높은 이자를 주므로 기존 채권 가격이 내려가야 수익률이 시장과 맞춰집니다. 가격이 내리면 YTM은 올라갑니다.
-        </div>
-      </div>
-
-      <div class="q-item" data-ans="1">
-        <div class="q-num">문항 2 · 듀레이션 계산</div>
-        <div class="q-text">수정듀레이션이 6인 채권의 금리가 0.5%p 상승할 때 예상 가격 변화율은?</div>
-        <div class="choices">
-          <button class="choice-btn" data-idx="0">① +3%</button>
-          <button class="choice-btn" data-idx="1">② −3%</button>
-          <button class="choice-btn" data-idx="2">③ −6%</button>
-          <button class="choice-btn" data-idx="3">④ +6%</button>
-        </div>
-        <div class="q-exp">
-          <strong>정답 ②</strong><br>
-          가격변화율 ≈ −수정듀레이션 × Δy = −6 × 0.005 = −0.03, 즉 3% 하락입니다. 금리가 오르면 가격은 내려가고, 민감도는 듀레이션에 비례합니다.
-        </div>
-      </div>
-
-      <div class="q-item" data-ans="3">
-        <div class="q-num">문항 3 · 환헤지와 환노출</div>
-        <div class="q-text">미국 주식 ETF에 투자한 투자자에게 원/달러 환율이 1,300원에서 1,400원으로 올랐다. 환헤지(H)와 환노출(UH) 상품의 원화 수익률에 대한 설명으로 옳은 것은?</div>
-        <div class="choices">
-          <button class="choice-btn" data-idx="0">① 환노출 상품이 환차익을 얻고, 환헤지 상품은 환율 영향을 받지 않는다.</button>
-          <button class="choice-btn" data-idx="1">② 환헤지 상품이 더 큰 환차익을 얻는다.</button>
-          <button class="choice-btn" data-idx="2">③ 두 상품 모두 환율 상승의 영향을 받지 않는다.</button>
-          <button class="choice-btn" data-idx="3">④ 환노출 상품은 원화 약세로 원화 환산 수익이 커지고, 환헤지 상품은 그 효과가 제거된다.</button>
-        </div>
-        <div class="q-exp">
-          <strong>정답 ④</strong><br>
-          원화 약세(환율 상승)는 달러 자산의 원화 환산 가치를 높입니다. 환노출은 이를 그대로 반영하고, 환헤지는 환율 변동을 상쇄합니다. ①은 같은 내용을 반대로 쓴 것입니다.
+          기존 채권의 이자는 고정인데 새 채권이 더 높은 이자를 주므로, 기존 채권 가격이 내려가야 수익률이 시장과 맞춰집니다. 가격이 내리면 YTM은 올라갑니다.<br>
+          ① 가격과 YTM을 같은 방향으로 본 대표적 오류입니다. ② 수익률과 가격의 관계를 뒤집은 값, ④ 고정금리 채권 가격이 시장금리에 반응하지 않는다는 오해입니다.
         </div>
       </div>
 
       <div class="q-item" data-ans="0">
-        <div class="q-num">문항 4 · 경기순환과 자산</div>
+        <div class="q-num">문항 4 · 현재수익률과 YTM</div>
+        <div class="q-text">할인 발행된 채권에서 표면금리·현재수익률·YTM의 크기 순서로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 표면금리 &lt; 현재수익률 &lt; YTM</button>
+          <button class="choice-btn" data-idx="1">② YTM &lt; 현재수익률 &lt; 표면금리</button>
+          <button class="choice-btn" data-idx="2">③ 현재수익률 &lt; 표면금리 &lt; YTM</button>
+          <button class="choice-btn" data-idx="3">④ 세 값이 모두 같다</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ①</strong><br>
+          가격이 액면가보다 낮으면 이자(400원)를 싼 가격으로 나누므로 현재수익률(4.11%)이 표면금리(4%)보다 큽니다. 만기에 액면가를 돌려받는 자본이득까지 넣은 YTM(5%)이 가장 큽니다.<br>
+          ② 할증 발행 채권의 순서입니다. ③ 현재수익률이 표면금리보다 작아질 수 없습니다. ④ 세 값이 같아지는 것은 액면발행일 때뿐입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 5 · 수정듀레이션</div>
+        <div class="q-text">수정듀레이션이 4.5인 채권의 시장금리가 0.8%p 상승할 때 예상 가격 변화율은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① +3.6%</button>
+          <button class="choice-btn" data-idx="1">② −3.6%</button>
+          <button class="choice-btn" data-idx="2">③ −5.6%</button>
+          <button class="choice-btn" data-idx="3">④ +0.8%</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          ΔP/P ≈ −D<sub>mod</sub> × Δy = −4.5 × 0.008 = −0.036, 즉 <strong>3.6% 하락</strong>입니다.<br>
+          ① 부호를 반대로 본 값, ③ 듀레이션과 금리 변화를 더한 값, ④ 금리 변화율만 쓴 값입니다. 금리가 오르면 채권 가격은 내려갑니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="3">
+        <div class="q-num">문항 6 · 제로쿠폰채의 듀레이션</div>
+        <div class="q-text">만기 5년, YTM 4%인 제로쿠폰채의 맥컬레이 듀레이션과 수정듀레이션으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 맥컬레이 4.81년, 수정 5.00</button>
+          <button class="choice-btn" data-idx="1">② 맥컬레이 2.50년, 수정 2.40</button>
+          <button class="choice-btn" data-idx="2">③ 둘 다 5.00</button>
+          <button class="choice-btn" data-idx="3">④ 맥컬레이 5.00년, 수정 4.81</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ④</strong><br>
+          제로쿠폰채는 중간 현금흐름이 없어 맥컬레이 듀레이션 = 만기 = <strong>5년</strong>입니다. 수정듀레이션은 5 ÷ 1.04 = <strong>4.81</strong>입니다.<br>
+          ① 두 값을 뒤바꾼 선지, ② 이표채의 대략적인 값을 넣은 선지, ③ 수정듀레이션에도 (1+y) 나눗셈이 필요하다는 점을 놓친 선지입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 7 · 듀레이션이 커지는 조건</div>
+        <div class="q-text">듀레이션을 크게 만드는 조건으로 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 만기가 짧고 표면금리가 높고 YTM이 높을 때</button>
+          <button class="choice-btn" data-idx="1">② 만기가 길고 표면금리가 낮고 YTM이 낮을 때</button>
+          <button class="choice-btn" data-idx="2">③ 만기가 길고 표면금리가 높고 YTM이 높을 때</button>
+          <button class="choice-btn" data-idx="3">④ 만기와 무관하게 신용등급이 낮을 때</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          현금 회수가 늦을수록(만기 김), 중간 이자가 적을수록(표면금리 낮음), 할인율이 작을수록(먼 현금흐름의 가치가 큼) 듀레이션이 커집니다.<br>
+          ①은 정반대 조합입니다. ③ 표면금리·YTM이 높으면 회수가 빨라져 듀레이션이 줄어듭니다. ④ 신용등급은 듀레이션의 직접 변수가 아닙니다(스프레드로 YTM을 바꿔 간접 영향을 줄 뿐).
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 8 · 금리 하락기의 채권 전략</div>
+        <div class="q-text">금리가 앞으로 하락할 것으로 예상될 때 가장 유리한 포지션은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 듀레이션이 짧은 단기채</button>
+          <button class="choice-btn" data-idx="1">② 변동금리부 채권</button>
+          <button class="choice-btn" data-idx="2">③ 듀레이션이 긴 장기채</button>
+          <button class="choice-btn" data-idx="3">④ 현금 보유</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          금리가 내리면 가격은 오르고, 듀레이션이 길수록 가격 상승 폭이 큽니다(ΔP/P ≈ −D<sub>mod</sub> × Δy에서 Δy가 음수).<br>
+          ①②④ 가격 상승의 혜택이 작거나 없는 포지션입니다. 변동금리부 채권은 금리가 내리면 이자도 함께 줄어듭니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 9 · 신용스프레드</div>
+        <div class="q-text">같은 만기 회사채와 국채의 신용스프레드가 150bp에서 300bp로 확대되었다. 이에 대한 해석으로 가장 옳은 것은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 회사채의 신용위험이 낮아졌다는 신호다.</button>
+          <button class="choice-btn" data-idx="1">② 국채의 부도 위험이 커졌다는 신호다.</button>
+          <button class="choice-btn" data-idx="2">③ 경기 악화·위험 회피로 회사채 요구수익률이 상대적으로 높아졌다는 신호다.</button>
+          <button class="choice-btn" data-idx="3">④ 금리가 하락해 채권 가격이 모두 올랐다는 신호다.</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          스프레드 확대는 투자자들이 회사채를 더 위험하게 보고 더 높은 금리를 요구한다는 뜻입니다. 경기 둔화·위험 회피 국면에서 흔히 나타납니다.<br>
+          ① 신용위험이 커진 것입니다. ② 스프레드는 회사채 쪽 위험을 재는 값입니다. ④ 스프레드 확대는 회사채 가격에 불리한 방향입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="2">
+        <div class="q-num">문항 10 · 원화 수익률 계산</div>
+        <div class="q-text">미국 주식에 투자해 달러 기준 12%의 수익을 냈다. 같은 기간 원/달러 환율이 1,250원에서 1,300원으로 올랐다면 원화 기준 수익률은?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 12.0%</button>
+          <button class="choice-btn" data-idx="1">② 16.0%</button>
+          <button class="choice-btn" data-idx="2">③ 약 16.5%</button>
+          <button class="choice-btn" data-idx="3">④ 약 8.0%</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ③</strong><br>
+          환율변화율 = 1,300 ÷ 1,250 − 1 = +4%. 원화수익률 = 1.12 × 1.04 − 1 = <strong>16.48%</strong>입니다.<br>
+          ② 12 + 4로 더한 근사값입니다(실제 문제에서는 곱셈을 씁니다). ① 환율을 무시한 값, ④ 원화 강세로 잘못 본 값입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="1">
+        <div class="q-num">문항 11 · 환헤지 비용</div>
+        <div class="q-text">한국 금리 3%, 미국 금리 5%일 때 달러 자산에 환헤지를 하면 헤지 비용은 대략 얼마인가?</div>
+        <div class="choices">
+          <button class="choice-btn" data-idx="0">① 0%</button>
+          <button class="choice-btn" data-idx="1">② 연 약 2%</button>
+          <button class="choice-btn" data-idx="2">③ 연 약 8%</button>
+          <button class="choice-btn" data-idx="3">④ 연 약 5%</button>
+        </div>
+        <div class="q-exp">
+          <strong>정답 ②</strong><br>
+          환헤지 비용은 대략 두 나라 금리차에서 나옵니다. 5% − 3% = <strong>연 2%</strong>입니다. 금리가 높은 통화(달러)는 선물환에서 할인되어 매도되기 때문입니다.<br>
+          ① 금리차가 있으면 비용도 생깁니다. ③ 두 금리를 더한 값, ④ 미국 금리만 본 값입니다.
+        </div>
+      </div>
+
+      <div class="q-item" data-ans="0">
+        <div class="q-num">문항 12 · 경기순환과 자산</div>
         <div class="q-text">전통적인 경기순환 국면과 상대적으로 유리한 자산의 연결로 가장 옳은 것은?</div>
         <div class="choices">
           <button class="choice-btn" data-idx="0">① 회복기 — 주식</button>
@@ -2136,10 +2472,36 @@
         </div>
         <div class="q-exp">
           <strong>정답 ①</strong><br>
-          회복기에는 경기 개선 기대로 주식이 유리하고, 확장 후반에는 원자재, 후퇴기에는 채권, 침체기에는 현금이 상대적으로 방어적입니다.
+          회복기에는 경기 개선 기대로 주식이 유리하고, 확장 후반에는 원자재, 후퇴기에는 채권, 침체기에는 현금이 상대적으로 방어적입니다.<br>
+          ② 확장기에 현금은 기회비용이 가장 큰 자산입니다. ③ 후퇴기의 원자재는 수요 둔화로 약합니다. ④ 침체기의 성장주는 이익 전망이 가장 크게 깎입니다.
         </div>
       </div>
     </div>
+
+    <section class="zoom answer-key" id="t4-answers">
+      <h2>4장 정답 및 해설 요약</h2>
+      <p class="ak-note">화면에서는 각 문제의 선택지를 누르면 선지별 해설이 열립니다. 종이로 풀었을 때를 위해 정답과 한 줄 이유, 다시 읽을 자리를 여기에 모았습니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>문항</th><th>정답</th><th>한 줄 이유</th><th>다시 읽을 곳</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>②</td><td>6 − 2 ≈ 4%, 정확히 (1.06÷1.02)−1 = 3.92%</td><td>0단계 ①</td></tr>
+            <tr><td>2</td><td>③</td><td>400/1.05 + 400/1.1025 + 10,400/1.157625 ≈ 9,728원</td><td>3단계</td></tr>
+            <tr><td>3</td><td>③</td><td>금리↑ → 기존 채권 가격↓ → YTM↑</td><td>3단계</td></tr>
+            <tr><td>4</td><td>①</td><td>할인 발행: 표면금리 &lt; 현재수익률 &lt; YTM</td><td>3단계</td></tr>
+            <tr><td>5</td><td>②</td><td>−4.5 × 0.008 = −3.6%</td><td>5단계</td></tr>
+            <tr><td>6</td><td>④</td><td>제로쿠폰 D<sub>Mac</sub> = 만기 5년, D<sub>mod</sub> = 5÷1.04 ≈ 4.81</td><td>5단계</td></tr>
+            <tr><td>7</td><td>②</td><td>만기 길고 표면금리·YTM 낮을수록 듀레이션↑</td><td>5단계</td></tr>
+            <tr><td>8</td><td>③</td><td>금리 하락기에는 듀레이션 긴 장기채가 유리</td><td>5·6단계</td></tr>
+            <tr><td>9</td><td>③</td><td>스프레드 확대 = 신용위험·위험 회피 증가</td><td>4단계</td></tr>
+            <tr><td>10</td><td>③</td><td>1.12 × (1,300÷1,250) − 1 = 16.48%</td><td>7·8단계</td></tr>
+            <tr><td>11</td><td>②</td><td>헤지 비용 ≈ 5% − 3% = 연 2%</td><td>7단계</td></tr>
+            <tr><td>12</td><td>①</td><td>회복기 주식 → 확장 후반 원자재 → 후퇴기 채권 → 침체기 현금</td><td>1단계</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ak-note"><strong>채점 후 할 일</strong> — 틀린 문항의 '다시 읽을 곳'으로 돌아가 그 단계만 다시 읽고, 다음 날 같은 12문항을 다시 풀어 <strong>2회 연속 만점</strong>이 되면 4장은 통과입니다. 계산 문제를 틀렸다면 ① 할인 계수 (1+y)<sup>t</sup>를 썼는지 ② 금리와 가격의 <strong>부호</strong>가 반대인지 ③ 환율은 <strong>곱셈</strong>으로 합쳤는지 순서대로 확인하세요.</p>
+    </section>
 
     <div class="foot-nav">
       <button class="jump-link" data-open="view-ch03">← 3장 · 분산·위험·성과</button>
